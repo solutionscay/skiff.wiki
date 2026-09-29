@@ -9,8 +9,8 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 ## Tree contents
 
 - **Worktree** (`.wt-pick`, `data-wt`) — a row for one Git worktree. Enter on it starts a new session there.
-- **Session** (`.session-row`, `data-session`) — one agent/terminal instance, backed by a PTY that `skiffd` owns. A session keeps running even if no pane shows it.
 - **Group** (`.group-pick`, `data-group`) — a saved split layout of two or more sessions (what the tree shows as, for example, "2 side by side"). Opening a group is what turns it into a split in the terminal area.
+- **Session** (`.session-row`, `data-session`) — one agent/terminal instance, backed by a PTY that `skiffd` owns. A session keeps running even if no pane shows it.
 
 ## Terminal area contents
 
