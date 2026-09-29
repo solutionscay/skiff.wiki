@@ -1,5 +1,3 @@
-# Glossary
-
 Names match the code (`apps/desktop/src`), so a term here should always be grep-able. Read this before changing anything that touches the sidebar, the session tree, or keyboard navigation.
 
 ## Screen areas
