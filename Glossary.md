@@ -28,6 +28,14 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 ## The current keybinding scheme
 
 - **Plain Up/Down/Home/End**, focus in the session list: move the roving item in the tree; opening follows after the reveal pause, or immediately on Enter.
+- **Left/Right** on a worktree row: collapse or expand it.
+- **Shift+Up/Down** on a session row: extend a multi-selection. Enter splits the selection into a group; Escape clears it.
+- **Delete/Backspace** on a session or group row: ask to end or remove it.
+- **F2**, focus on a session or group row: rename it in place. Enter saves and Escape cancels; either one gives the keys back to the row.
+- **Ctrl+Shift+Up/Down** (`session-next`/`session-prev`): step to the next or previous session in the tree from anywhere, and give the keys to its terminal. Use this to move and type.
+- **Ctrl+Shift+R** (`rename`): rename from anywhere. In the session list it renames the row with the keys; in a terminal it renames the focused pane's session. After Enter or Escape the keys go back to where they were.
+- **Ctrl+Shift+J** (`next-waiting`): jump to the next session that waits for input.
 - **Ctrl+Arrow** (`focus-left/right/up/down` in `keys.ts`): move the focused pane to its geometric neighbor within a split. Works from any region, but its natural use is inside a split, panning between panes. Chosen over Ctrl+Alt+Arrow because GNOME and KDE bind that combo to workspace-switching and eat it before the app sees it — see [issue #22](https://github.com/solutionscay/skiff/issues/22) for the fuller keybinding audit this left open. Ctrl+Left/Right does shadow the shell's own word-jump inside a pane; `[keys]` in `projects.toml` can remap it.
 - **F6 / Shift+F6** (`region-next`/`region-prev`): step through the four regions above, in order.
 - **Ctrl+Shift+L** (`focus-list`): jump into the session list, or back to the terminal — a two-region shortcut for keyboards without F6.
+- **F1** (`shortcuts`): the shortcut sheet, built from the live keymap, so `[keys]` overrides show there.
