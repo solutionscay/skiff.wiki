@@ -1,69 +1,90 @@
-Skiff does not show files or diffs itself. It hands them to the tools you choose in **Settings › Open with**. This page lists commands that work in each row.
+Skiff does not show files or diffs itself. It hands them to apps you choose in **Settings › Open with**. This page lists standalone apps that work in each row, on Linux and macOS.
 
 ## How it works
 
-- Each row holds one command. An empty row uses the default.
-- In the file rows, `{path}` becomes the file. Without `{path}`, the file goes at the end of the command.
-- In the Diffs row, `{target}` becomes what to compare. Without `{target}`, it goes at the end.
-- The settings go in `~/.config/skiff/projects.toml`, under `[open]`:
+- Each row holds one command. Leave a row empty to use the default.
+- In the file rows, `{path}` becomes the file. If the command has no `{path}`, Skiff adds the file at the end.
+- In the Diffs row, `{target}` becomes what to compare. If the command has no `{target}`, Skiff adds it at the end.
+- Skiff saves the rows in `~/.config/skiff/projects.toml`, under `[open]`:
 
 ```toml
 [open]
 diff = "git diff --color=always"
-text = "code -g {path}"
-markdown = "typora"
-html = "firefox-esr"
+text = "gnome-text-editor {path}"
+markdown = "typora {path}"
+html = "firefox {path}"
 ```
+
+On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so it works without a command-line helper.
 
 ## Which row a file uses
 
 1. `.md` and `.markdown` files use **Markdown**.
 2. `.html` and `.htm` files use **HTML**.
-3. Other text files use **Text files**. A file is text when its first 8 KB have no NUL byte. Git uses the same test.
-4. All other files, and files whose row is empty, open in the operating system's default app.
+3. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
+4. Other files, and files whose row is empty, open in the system's default app.
 
-This applies to a double-click in **Files**, and to **Open file** in **Changes**.
+This applies when you double-click a file in **Files**, and to **Open file** in **Changes**.
 
 ## Diffs
 
-A double-click on a file in **Changes** shows its diff in the peek, over the terminals. **Esc** closes the peek. The command must print the diff. Tools that open their own window do not work in this row.
+Double-click a file in **Changes** to see its diff in the peek, over the terminals. Press **Esc** to close it. The command must print the diff to the terminal. Apps that open their own window do not work in this row.
 
-| Tool | Command | Notes |
-|---|---|---|
-| Git (default) | `git diff --color=always` | Nothing to install. |
-| difftastic | `git -c diff.external=difft diff --ext-diff` | Compares code structure, not lines. The install is large (about 115 MB). |
-| delta | `git diff --color=always {target} \| delta --width=$COLUMNS` | Line diff with syntax colors. |
-| delta, side by side | `git diff --color=always {target} \| delta --side-by-side --width=$COLUMNS` | Two columns. Needs a wide peek. |
+| Tool | OS | Command | Install |
+|---|---|---|---|
+| [Git](https://git-scm.com/) (default) | Linux, macOS | `git diff --color=always` | Comes with git |
+| [difftastic](https://difftastic.wilfred.me.uk/) | Linux | `git -c diff.external=difft diff --ext-diff` | `apt install difftastic` |
+| [difftastic](https://difftastic.wilfred.me.uk/) | macOS | `git -c diff.external=/opt/homebrew/bin/difft diff --ext-diff` | `brew install difftastic` |
+| [delta](https://github.com/dandavison/delta) | Linux | `git diff --color=always {target} \| delta --width=$COLUMNS` | `apt install git-delta` |
+| [delta](https://github.com/dandavison/delta) | macOS | `git diff --color=always {target} \| /opt/homebrew/bin/delta --width=$COLUMNS` | `brew install git-delta` |
 
-With delta, `{target}` must come before the pipe. `$COLUMNS` is the width of the peek.
+difftastic compares the structure of the code instead of single lines. The download is large, about 115 MB.
+
+To show delta in two columns, add `--side-by-side`. Put `{target}` before the pipe. `$COLUMNS` is the width of the peek.
+
+On macOS, Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools their full path, as shown above.
 
 ## Text files
 
-| Editor | Command | Notes |
+| App | OS | Command |
 |---|---|---|
-| VS Code | `code -g {path}` | `-g` accepts `file:line`. |
-| Cursor | `cursor -g {path}` | Same flags as VS Code. |
-| Zed | `zed {path}` | Not tested. |
-| Sublime Text | `subl {path}` | Not tested. |
-| GNOME Text Editor | `gnome-text-editor {path}` | |
+| [GNOME Text Editor](https://apps.gnome.org/TextEditor/) | Linux | `gnome-text-editor {path}` |
+| [Kate](https://kate-editor.org/) | Linux | `kate {path}` |
+| [gedit](https://gedit-text-editor.org/) | Linux | `gedit {path}` |
+| [Sublime Text](https://www.sublimetext.com/) | Linux | `subl {path}` |
+| [Sublime Text](https://www.sublimetext.com/) | macOS | `open -a "Sublime Text" {path}` |
+| [BBEdit](https://www.barebones.com/products/bbedit/) | macOS | `open -a BBEdit {path}` |
+| [CotEditor](https://coteditor.com/) | macOS | `open -a CotEditor {path}` |
+| TextEdit (built in) | macOS | `open -a TextEdit {path}` |
 
 ## Markdown
 
-| App | Command | Notes |
+| App | OS | Command |
 |---|---|---|
-| Typora | `typora {path}` | Edits in place, with the formatting shown. |
-| Apostrophe | `apostrophe {path}` | GNOME Markdown editor. |
-| Your text editor | same as the Text files row | Plain text. |
+| [Typora](https://typora.io/) | Linux | `typora {path}` |
+| [Typora](https://typora.io/) | macOS | `open -a Typora {path}` |
+| [MarkText](https://github.com/marktext/marktext) | Linux | `marktext {path}` |
+| [MarkText](https://github.com/marktext/marktext) | macOS | `open -a MarkText {path}` |
+| [Apostrophe](https://apps.gnome.org/Apostrophe/) | Linux | `apostrophe {path}` |
+| [Ghostwriter](https://ghostwriter.kde.org/) | Linux | `ghostwriter {path}` |
+| [iA Writer](https://ia.net/writer) | macOS | `open -a "iA Writer" {path}` |
+| [Marked 2](https://marked2app.com/) (viewer) | macOS | `open -a "Marked 2" {path}` |
+
+Typora, iA Writer and Marked 2 are paid. The others are free.
 
 ## HTML
 
-| Browser | Command |
-|---|---|
-| Firefox | `firefox-esr {path}` (Debian) or `firefox {path}` |
-| Chrome | `google-chrome {path}` |
-| Vivaldi | `vivaldi {path}` |
-| System default | leave the row empty |
+| Browser | OS | Command |
+|---|---|---|
+| [Firefox](https://www.mozilla.org/firefox/) | Linux | `firefox {path}` (on Debian: `firefox-esr {path}`) |
+| [Firefox](https://www.mozilla.org/firefox/) | macOS | `open -a Firefox {path}` |
+| [Chrome](https://www.google.com/chrome/) | Linux | `google-chrome {path}` |
+| [Chrome](https://www.google.com/chrome/) | macOS | `open -a "Google Chrome" {path}` |
+| [Vivaldi](https://vivaldi.com/) | Linux | `vivaldi {path}` |
+| [Vivaldi](https://vivaldi.com/) | macOS | `open -a Vivaldi {path}` |
+| Safari (built in) | macOS | `open -a Safari {path}` |
+| System default | Linux, macOS | Leave the row empty |
 
 ## When a command fails
 
-If the program does not start, Skiff shows the error when you open the file. A misspelled program name is the usual cause. For Diffs, the peek closes and Skiff shows the error.
+If the app does not start, Skiff shows the error when you open the file. The usual cause is a misspelled command. For Diffs, the peek closes and Skiff shows the error.
