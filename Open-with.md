@@ -34,19 +34,19 @@ difftastic compares the structure of the code instead of single lines. The downl
 
 **Linux**
 
-| Tool | Command | Install |
-|---|---|---|
-| [Git](https://git-scm.com/) (default) | `git diff --color=always` | Comes with git |
-| [difftastic](https://difftastic.wilfred.me.uk/) | `git -c diff.external=difft diff --ext-diff` | `apt install difftastic` |
-| [delta](https://github.com/dandavison/delta) | `git diff --color=always {target} \| delta --width=$COLUMNS` | `apt install git-delta` |
+| Tool | Command | Install | Price |
+|---|---|---|---|
+| [Git](https://git-scm.com/) (default) | `git diff --color=always` | Comes with git | Free |
+| [difftastic](https://difftastic.wilfred.me.uk/) | `git -c diff.external=difft diff --ext-diff` | `apt install difftastic` | Free |
+| [delta](https://github.com/dandavison/delta) | `git diff --color=always {target} \| delta --width=$COLUMNS` | `apt install git-delta` | Free |
 
 **macOS**
 
-| Tool | Command | Install |
-|---|---|---|
-| [Git](https://git-scm.com/) (default) | `git diff --color=always` | Comes with git |
-| [difftastic](https://difftastic.wilfred.me.uk/) | `git -c diff.external=/opt/homebrew/bin/difft diff --ext-diff` | `brew install difftastic` |
-| [delta](https://github.com/dandavison/delta) | `git diff --color=always {target} \| /opt/homebrew/bin/delta --width=$COLUMNS` | `brew install git-delta` |
+| Tool | Command | Install | Price |
+|---|---|---|---|
+| [Git](https://git-scm.com/) (default) | `git diff --color=always` | Comes with git | Free |
+| [difftastic](https://difftastic.wilfred.me.uk/) | `git -c diff.external=/opt/homebrew/bin/difft diff --ext-diff` | `brew install difftastic` | Free |
+| [delta](https://github.com/dandavison/delta) | `git diff --color=always {target} \| /opt/homebrew/bin/delta --width=$COLUMNS` | `brew install git-delta` | Free |
 
 Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools their full path, as shown above.
 
@@ -54,43 +54,41 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 
 **Linux**
 
-| App | Command |
-|---|---|
-| [GNOME Text Editor](https://apps.gnome.org/TextEditor/) | `gnome-text-editor {path}` |
-| [Kate](https://kate-editor.org/) | `kate {path}` |
-| [gedit](https://gedit-text-editor.org/) | `gedit {path}` |
-| [Sublime Text](https://www.sublimetext.com/) | `subl {path}` |
+| App | Command | Price |
+|---|---|---|
+| [GNOME Text Editor](https://apps.gnome.org/TextEditor/) | `gnome-text-editor {path}` | Free |
+| [Kate](https://kate-editor.org/) | `kate {path}` | Free |
+| [gedit](https://gedit-text-editor.org/) | `gedit {path}` | Free |
+| [Sublime Text](https://www.sublimetext.com/) | `subl {path}` | Paid (free to evaluate) |
 
 **macOS**
 
-| App | Command |
-|---|---|
-| [BBEdit](https://www.barebones.com/products/bbedit/) | `open -a BBEdit {path}` |
-| [CotEditor](https://coteditor.com/) | `open -a CotEditor {path}` |
-| [Sublime Text](https://www.sublimetext.com/) | `open -a "Sublime Text" {path}` |
-| TextEdit (built in) | `open -a TextEdit {path}` |
+| App | Command | Price |
+|---|---|---|
+| [BBEdit](https://www.barebones.com/products/bbedit/) | `open -a BBEdit {path}` | Free, paid upgrade |
+| [CotEditor](https://coteditor.com/) | `open -a CotEditor {path}` | Free |
+| [Sublime Text](https://www.sublimetext.com/) | `open -a "Sublime Text" {path}` | Paid (free to evaluate) |
+| TextEdit (built in) | `open -a TextEdit {path}` | Built in |
 
 ## Markdown
 
-Typora, iA Writer and Marked 2 are paid. The others are free.
-
 **Linux**
 
-| App | Command |
-|---|---|
-| [Typora](https://typora.io/) | `typora {path}` |
-| [MarkText](https://github.com/marktext/marktext) | `marktext {path}` |
-| [Apostrophe](https://apps.gnome.org/Apostrophe/) | `apostrophe {path}` |
-| [Ghostwriter](https://ghostwriter.kde.org/) | `ghostwriter {path}` |
+| App | Command | Price |
+|---|---|---|
+| [Typora](https://typora.io/) | `typora {path}` | Paid (trial) |
+| [MarkText](https://github.com/marktext/marktext) | `marktext {path}` | Free |
+| [Apostrophe](https://apps.gnome.org/Apostrophe/) | `apostrophe {path}` | Free |
+| [Ghostwriter](https://ghostwriter.kde.org/) | `ghostwriter {path}` | Free |
 
 **macOS**
 
-| App | Command |
-|---|---|
-| [Typora](https://typora.io/) | `open -a Typora {path}` |
-| [MarkText](https://github.com/marktext/marktext) | `open -a MarkText {path}` |
-| [iA Writer](https://ia.net/writer) | `open -a "iA Writer" {path}` |
-| [Marked 2](https://marked2app.com/) (viewer) | `open -a "Marked 2" {path}` |
+| App | Command | Price |
+|---|---|---|
+| [Typora](https://typora.io/) | `open -a Typora {path}` | Paid (trial) |
+| [MarkText](https://github.com/marktext/marktext) | `open -a MarkText {path}` | Free |
+| [iA Writer](https://ia.net/writer) | `open -a "iA Writer" {path}` | Paid (trial) |
+| [Marked 2](https://marked2app.com/) (viewer) | `open -a "Marked 2" {path}` | Paid (trial) |
 
 ## HTML
 
@@ -98,20 +96,20 @@ Leave the row empty to use the system's default browser.
 
 **Linux**
 
-| Browser | Command |
-|---|---|
-| [Firefox](https://www.mozilla.org/firefox/) | `firefox {path}` (on Debian: `firefox-esr {path}`) |
-| [Chrome](https://www.google.com/chrome/) | `google-chrome {path}` |
-| [Vivaldi](https://vivaldi.com/) | `vivaldi {path}` |
+| Browser | Command | Price |
+|---|---|---|
+| [Firefox](https://www.mozilla.org/firefox/) | `firefox {path}` (on Debian: `firefox-esr {path}`) | Free |
+| [Chrome](https://www.google.com/chrome/) | `google-chrome {path}` | Free |
+| [Vivaldi](https://vivaldi.com/) | `vivaldi {path}` | Free |
 
 **macOS**
 
-| Browser | Command |
-|---|---|
-| [Firefox](https://www.mozilla.org/firefox/) | `open -a Firefox {path}` |
-| [Chrome](https://www.google.com/chrome/) | `open -a "Google Chrome" {path}` |
-| [Vivaldi](https://vivaldi.com/) | `open -a Vivaldi {path}` |
-| Safari (built in) | `open -a Safari {path}` |
+| Browser | Command | Price |
+|---|---|---|
+| [Firefox](https://www.mozilla.org/firefox/) | `open -a Firefox {path}` | Free |
+| [Chrome](https://www.google.com/chrome/) | `open -a "Google Chrome" {path}` | Free |
+| [Vivaldi](https://vivaldi.com/) | `open -a Vivaldi {path}` | Free |
+| Safari (built in) | `open -a Safari {path}` | Built in |
 
 ## When a command fails
 
