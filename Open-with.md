@@ -32,7 +32,7 @@ Double-click a file in **Changes** to see its diff in the peek, over the termina
 
 difftastic compares the structure of the code instead of single lines. The download is large, about 115 MB. To show delta in two columns, add `--side-by-side`. Put `{target}` before the pipe. `$COLUMNS` is the width of the peek.
 
-### Linux
+**Linux**
 
 | Tool | Command | Install |
 |---|---|---|
@@ -40,7 +40,7 @@ difftastic compares the structure of the code instead of single lines. The downl
 | [difftastic](https://difftastic.wilfred.me.uk/) | `git -c diff.external=difft diff --ext-diff` | `apt install difftastic` |
 | [delta](https://github.com/dandavison/delta) | `git diff --color=always {target} \| delta --width=$COLUMNS` | `apt install git-delta` |
 
-### macOS
+**macOS**
 
 | Tool | Command | Install |
 |---|---|---|
@@ -52,7 +52,7 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 
 ## Text files
 
-### Linux
+**Linux**
 
 | App | Command |
 |---|---|
@@ -61,7 +61,7 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 | [gedit](https://gedit-text-editor.org/) | `gedit {path}` |
 | [Sublime Text](https://www.sublimetext.com/) | `subl {path}` |
 
-### macOS
+**macOS**
 
 | App | Command |
 |---|---|
@@ -74,7 +74,7 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 
 Typora, iA Writer and Marked 2 are paid. The others are free.
 
-### Linux
+**Linux**
 
 | App | Command |
 |---|---|
@@ -83,7 +83,7 @@ Typora, iA Writer and Marked 2 are paid. The others are free.
 | [Apostrophe](https://apps.gnome.org/Apostrophe/) | `apostrophe {path}` |
 | [Ghostwriter](https://ghostwriter.kde.org/) | `ghostwriter {path}` |
 
-### macOS
+**macOS**
 
 | App | Command |
 |---|---|
@@ -96,7 +96,7 @@ Typora, iA Writer and Marked 2 are paid. The others are free.
 
 Leave the row empty to use the system's default browser.
 
-### Linux
+**Linux**
 
 | Browser | Command |
 |---|---|
@@ -104,7 +104,7 @@ Leave the row empty to use the system's default browser.
 | [Chrome](https://www.google.com/chrome/) | `google-chrome {path}` |
 | [Vivaldi](https://vivaldi.com/) | `vivaldi {path}` |
 
-### macOS
+**macOS**
 
 | Browser | Command |
 |---|---|
