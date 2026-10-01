@@ -25,7 +25,7 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 
 - **Region** — one of the three Tab stops F6/Shift+F6 cycle through: rail, the session list, the terminal. The + and ⋯ buttons are not stops; their actions are in the Ctrl+Shift+M menus. A keyboard-navigation concept, not a visual container — the sidebar is one region even though it holds worktrees, groups, and sessions.
 - **Current row / roving item** (`S.roveKey`, `.current`, `currentRow()`) — the one highlighted row in the tree, which also holds the list's one tab stop (roving tabindex pattern). Ctrl+Shift+Up/Down moves it and opens what it lands on right away.
-- **Rail level** (`S.atRail`) — after Ctrl+Shift+Left, the keys are on the rail: no row is lit, no pane is framed, the panes stay as they were. Ctrl+Shift+Up/Down then steps projects; Ctrl+Shift+Right goes back into the list. Focus landing anywhere outside the rail and its menus ends it.
+- **Rail level** (`S.atRail`) — after Ctrl+Shift+Left, the keys are on the rail: no row is lit, no pane is framed, the panes stay as they were. Ctrl+Shift+Up/Down then steps projects; Ctrl+Shift+Right goes back into the list. Focus landing anywhere outside the rail, its menus and its dialogs ends it.
 - **Row keeps the keys** — after opening a session from the tree (by click, Enter, or Ctrl+Shift+Up/Down), DOM focus stays on the tree row, not the terminal. Typed characters, plain arrows included, still reach the terminal: `passToTerminal()` in `keyboard.ts` forwards them and moves the keys there. This is deliberate, so Delete/Escape/F2 keep acting on the row.
 
 ## The current keybinding scheme
