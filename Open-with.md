@@ -28,9 +28,7 @@ This applies when you double-click a file in **Files**, and to **Open file** in 
 
 ## Diffs
 
-Double-click a file in **Changes** to see its diff in the peek, over the terminals. Press **Esc** to close it. The command must print the diff to the terminal. Apps that open their own window do not work in this row.
-
-difftastic compares the structure of the code instead of single lines. The download is large, about 115 MB. To show delta in two columns, add `--side-by-side`. Put `{target}` before the pipe. `$COLUMNS` is the width of the peek.
+Click a file in **Changes** to see its diff in the peek, over the terminals. Press **Esc** to close it. The command must print the diff to the terminal. Apps that open their own window do not work in this row.
 
 **Linux**
 
