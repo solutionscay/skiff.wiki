@@ -35,28 +35,11 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 
 ## The current keybinding scheme
 
-Skiff uses Ctrl+Shift+letter (⌘+Shift on macOS) and leaves bare Ctrl to the terminal. `[keys]` in `projects.toml` overrides any action; F1 shows the live keymap.
+Skiff uses Ctrl+Shift+letter (⌘+Shift on macOS) and leaves bare Ctrl to the terminal. `[keys]` in `projects.toml` overrides any action. **F1** (`shortcuts`) shows the full live keymap, overrides included. This page names only the keys that move you around.
 
-- **Ctrl+Shift+Up/Down** (`session-next`/`session-prev`): the next or previous row in the tree — project, worktree, group, session, Changes or Files — from anywhere, opening it. On the rail, the next or previous project. In focus mode or maximize, the next or previous pane of the view. Plain Up/Down/Home/End do not move rows.
-- **Ctrl+Shift+Left/Right** (`list-project`/`list-back`): to the rail level and back into the list.
-- **Enter / Space** on a project, worktree, Changes/Files header or folder: open or close it. **Left/Right** close/open the same rows.
-- **Enter** on a session or group row: open it now.
-- **Ctrl+Shift+M** (`project-menu`): the menu of the highlighted row (project, worktree, group, session, Changes or Files); on the rail, the project menu. The Menu key and Shift+F10 open the same row menu.
-- **Ctrl+Shift+T** (`new-session`): start a session in the highlighted row's worktree, as its + does; else in the focused pane's worktree.
-- **Ctrl+Shift+N** (`new-worktree`), **Ctrl+Shift+O** (`add-project`).
-- **Shift+Up/Down** on a session row: extend a multi-selection. Enter splits the selection into a group; Escape clears it.
-- **Delete/Backspace** on a session or group row: ask to end or remove it. On a project row or rail icon: ask to close or remove the project.
-- **F2**, focus on a session or group row: rename it in place. Enter saves and Escape cancels; either one gives the keys back to the row.
-- **Ctrl+Shift+R** (`rename`): rename from anywhere. In the session list it renames the row with the keys; in a terminal it renames the focused pane's session. After Enter or Escape the keys go back to where they were.
-- **Ctrl+Shift+X** (`theme`): the theme of the highlighted target. A session row or the focused terminal gets a session theme, a group row a group theme; on the rail or a project, worktree, Changes or Files row, the project theme. Each picker names its scope in its title. The app theme is in Settings › Appearance.
-- **Ctrl+Shift+W** (`close-pane`): close the focused pane; the session keeps running. With DOM focus on a session row, take it out of its group; on a group row, ungroup.
-- **Ctrl+Shift+D / S** (`split-right`/`split-down`): add a pane right of or below the focused one.
-- **Ctrl+Shift+E** (`focus-mode`) and **Ctrl+Shift+Enter** (`maximize`): the two modes above.
-- **Ctrl+Shift+P** (`palette`): the palette.
-- **Ctrl+Shift+Z / Y / K / G / H** (`project-folder`, `project-copy-path`, `project-color`, `project-changes`, `project-files`): show the project in the file manager, copy its path, pick its color, show or hide Changes, show or hide Files.
-- **Ctrl+Shift+J** (`next-waiting`): jump to the next session that waits for input. **Ctrl+Shift+B** (`back`): back to the last session.
-- **Ctrl+Shift+Alt+Arrow** (`focus-left/right/up/down`): move the focused pane to its geometric neighbor within a split. Alt keeps Ctrl+Shift+Arrow free for list moves and terminal selection, and avoids Ctrl+Alt+Arrow, which GNOME and KDE take for workspace switching — see [issue #22](https://github.com/solutionscay/skiff/issues/22).
-- **Ctrl+Shift+1…9**: select project 1 through 9.
-- **F6 / Shift+F6** (`region-next`/`region-prev`): step through the three regions above, in order.
-- **F1** (`shortcuts`): the shortcut sheet, built from the live keymap, so `[keys]` overrides show there.
-- Copy, paste, find, font size, Settings and Quit (`copy`, `paste`, `find`, `font-bigger`, `font-smaller`, `font-reset`, `settings`, `quit`) are Ctrl+Shift+C, V, F, =, -, 0, comma and Q. On macOS, copy and paste are ⌘+C and ⌘+V.
+- **Ctrl+Shift+Up/Down** (`session-next`/`session-prev`): the next or previous row in the tree — project, worktree, group, session, Changes or Files — from anywhere, opening it. On the rail, the next or previous project. In focus mode or maximize, the next or previous pane of the view. In Settings, the next or previous section. Plain Up/Down/Home/End do not move rows.
+- **Ctrl+Shift+Left/Right** (`list-project`/`list-back`): to the rail level and back into the list. In Settings, to the section tabs and into the section.
+- **F6 / Shift+F6** (`region-next`/`region-prev`): step through the three regions, in order.
+- **Ctrl+Shift+M** (`project-menu`): the menu of the highlighted row; on the rail, the project menu. The Menu key and Shift+F10 open the same row menu.
+- **Ctrl+Shift+P** (`palette`): every command, session and project by name.
+- **Ctrl+Shift+Alt+Arrow** (`focus-left/right/up/down`): move pane focus within a split. Alt keeps Ctrl+Shift+Arrow free for list moves and terminal selection, and avoids Ctrl+Alt+Arrow, which GNOME and KDE take for workspace switching — see [issue #22](https://github.com/solutionscay/skiff/issues/22).
