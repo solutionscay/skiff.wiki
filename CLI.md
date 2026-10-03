@@ -55,6 +55,21 @@ A group is a named layout with up to four terminal panes. A terminal can belong 
 | `skiff agents [--json]` | List known agents and whether each is installed and enabled. |
 | `skiff projects [--json]` | List projects from `projects.toml`. This command does not need a running daemon. |
 
+## Theme commands
+
+`skiff theme ls [--json]` lists available built-in and imported themes. Use the theme ID, such as `builtin:ember`, in the commands below.
+
+| Command | Description |
+|---|---|
+| `skiff theme app set THEME` | Set the app theme. |
+| `skiff theme app clear` | Clear the app theme. The default applies. |
+| `skiff theme project set PROJECT THEME` | Set a project's theme. |
+| `skiff theme project clear PROJECT` | Clear a project's theme. The app theme applies. |
+| `skiff theme session set SESSION THEME` | Set a terminal theme override. `terminal` is an alias for `session`. |
+| `skiff theme session clear SESSION` | Clear a terminal theme override. The project or app theme applies. |
+
+A terminal theme overrides its project theme. A project theme overrides the app theme. Theme commands that change app or project settings write `projects.toml`. Terminal overrides are saved by `skiffd`.
+
 ## Socket selection
 
 Use `--socket PATH` before any command to select a daemon socket. Without it, `skiff` uses `SKIFF_SOCKET`, then the normal `skiffd` socket path.
