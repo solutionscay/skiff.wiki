@@ -24,11 +24,11 @@ On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so
 3. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
 4. Other files, and files whose row is empty, open in the system's default app.
 
-This applies when you double-click a file in **Files**, and to **Open file** in **Changes**.
+Select a file in **Files** to preview it. A terminal tool opens in the peek at once. An app with its own window waits: press **Enter** or the **Open in** button. Double-click a file, or press **Shift+Enter** on a change in **Changes**, to open it.
 
 ## Diffs
 
-Click a file in **Changes** to see its diff in the peek, over the terminals. Press **Esc** or **q** to close it. The command must print the diff to standard output. Apps that open their own window do not work in this row.
+Select a file in **Changes** to see its diff in the peek, over the terminals. Select the **Changes** row to see all changes. Press **Enter** to give the keys to the diff. Quit the diff command, or press any key after it ends, to close the peek. The command must print the diff to standard output. Apps that open their own window do not work in this row.
 
 Tracked files compare against HEAD, including staged and unstaged changes. An untracked file compares against an empty file. The whole-worktree diff leaves untracked files out.
 

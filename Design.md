@@ -12,7 +12,8 @@ Test every change with three questions:
 
 ## Product rules
 
-- **Panes are for sessions.** Files and viewers open in another app's window (Settings › Open with). Diffs use a read-only peek over the terminals. The Diffs command prints its output into the peek. The peek never adds a session pane.
+- **Panes are for sessions.** Diffs and terminal tools run in the peek over the terminals. Apps with a window of their own open outside Skiff (Settings › Open with). The peek never adds a session pane.
+- **The current row owns the main area.** A change, file or folder row shows its preview. A session or group row shows its panes. Enter goes into what shows. Space opens or closes.
 - **Sessions outlive the window.** `skiffd` owns every PTY. Closing a pane, a group or the window does not end a session. End and Kill ask first. Closing or removing a project also ends its sessions. Close asks when sessions run; Remove always asks.
 - **Hands off the agent setup.** Skiff installs no hooks or plugins and writes nothing into an agent's config or data folder. On request, Resume runs the agent's CLI resume command. An integration, if one exists, is a separate package that the user installs.
 - **Restore as shells.** After a daemon restart, each saved session comes back as a shell in its folder. Resume offers the agent's picker, a conversation list, or Continue latest. The user chooses how to resume. Reopening the window reconnects to live sessions.
