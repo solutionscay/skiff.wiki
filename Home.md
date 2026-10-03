@@ -4,3 +4,4 @@ Reference material for contributors, alongside the [README](https://github.com/s
 - [Open with](Open-with) — commands for Settings › Open with: diff viewers, editors, Markdown apps, and browsers.
 - [Design](Design): how Skiff looks and behaves. Visual, interaction and copy rules for UI changes.
 - [skiffd](skiffd): session lifetime, workspace restore, daemon updates, file paths, and development use.
+- [Skiff CLI](CLI): terminal and group commands for `skiffd`.
