@@ -52,6 +52,8 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 
 ## Text files
 
+Terminal editors open in the peek, over the terminals. The peek closes when you quit the editor.
+
 **Linux**
 
 | App | Command | Price |
@@ -60,6 +62,8 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 | [Kate](https://kate-editor.org/) | `kate {path}` | Free |
 | [gedit](https://gedit-text-editor.org/) | `gedit {path}` | Free |
 | [Sublime Text](https://www.sublimetext.com/) | `subl {path}` | Paid (free to evaluate) |
+| [micro](https://micro-editor.github.io/) (terminal) | `micro {path}` | Free |
+| [Neovim](https://neovim.io/) (terminal) | `nvim {path}` | Free |
 
 **macOS**
 
@@ -69,6 +73,10 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 | [CotEditor](https://coteditor.com/) | `open -a CotEditor {path}` | Free |
 | [Sublime Text](https://www.sublimetext.com/) | `open -a "Sublime Text" {path}` | Paid (free to evaluate) |
 | TextEdit (built in) | `open -a TextEdit {path}` | Built in |
+| [micro](https://micro-editor.github.io/) (terminal) | `/opt/homebrew/bin/micro {path}` | Free |
+| [Neovim](https://neovim.io/) (terminal) | `/opt/homebrew/bin/nvim {path}` | Free |
+
+Install micro and Neovim with `brew install micro neovim`. Give them their full Homebrew path, as in Diffs.
 
 ## Markdown
 
