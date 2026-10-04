@@ -4,7 +4,13 @@
 
 ## Install
 
-Build it from a checkout with `cargo install --path crates/skiff-cli`. The app packages do not include it yet.
+`skiff` ships with the app and updates with it.
+
+- The `.deb` and `.rpm` packages install it to `/usr/bin`.
+- The AppImage copies it to `~/.local/bin` when it starts.
+- The macOS app links it into `/usr/local/bin`, or `/opt/homebrew/bin` when it can write there. Otherwise, run Help › Install skiff command… once.
+
+To build it from a checkout, run `cargo install --path crates/skiff-cli`.
 
 A release build uses the installed daemon. A debug build uses the development daemon.
 
