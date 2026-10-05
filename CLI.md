@@ -111,6 +111,6 @@ skiff peek SESSION -n 80
 
 ## Agent skill
 
-The [skiff-cli skill](https://github.com/solutionscay/skiff/tree/main/.agents/skills/skiff-cli) teaches Claude Code and Codex to use the CLI. With it, you can ask an agent to "open a codex next to me" or "wait for the reviewer and summarize what it found".
+The [skiff-cli skill](https://github.com/solutionscay/skiff/tree/main/.agents/skills/skiff-cli) teaches any agent that reads skills to use the CLI. With it, you can ask an agent to "open a codex next to me" or "wait for the reviewer and summarize what it found".
 
-The app does not install the skill. Copy the `skiff-cli` folder into `~/.claude/skills/` for Claude Code, or `~/.codex/skills/` for Codex.
+The app does not install the skill. Copy the `skiff-cli` folder into your agent's skills folder, such as `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex.
