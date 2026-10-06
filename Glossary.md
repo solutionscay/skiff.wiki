@@ -39,8 +39,9 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 
 Skiff uses Ctrl+Shift+letter (⌘+Shift on macOS) and leaves bare Ctrl to the terminal. `[keys]` in `projects.toml` overrides any action. **F1** (`shortcuts`) shows the full live keymap, overrides included. This page names only the keys that move you around.
 
-- **Ctrl+Shift+Up/Down** (`session-next`/`session-prev`): the next or previous row in the tree — project, worktree, group, session, Changes or Files — from anywhere, opening it. A change, file or folder row shows its preview, and the preview takes the keys. On the rail, the next or previous project. In focus mode or maximize, the next or previous pane of the view. In Settings, the next or previous section. Plain Up/Down/Home/End do not move rows.
+- **Ctrl+Shift+Up/Down** (`session-next`/`session-prev`): the next or previous row in the tree — project, worktree, group, session, Changes or Files — from anywhere, opening it. A change or file row shows its preview, and the preview takes the keys. Changes, Files and folder rows keep the keys, so Space and Left/Right open and close them; Enter goes into their preview. On the rail, the next or previous project. In focus mode or maximize, the next or previous pane of the view. In Settings, the next or previous section. Plain Up/Down/Home/End do not move rows.
 - **Ctrl+Shift+Left/Right** (`list-project`/`list-back`): to the rail level and back into the list. In Settings, to the section tabs and into the section.
+- **Ctrl+Shift+Home** (`list-main`): to the current project's main worktree row, from the rail, any row, a terminal or a preview.
 - **F6 / Shift+F6** (`region-next`/`region-prev`): step through the three regions, in order.
 - **Ctrl+Shift+M** (`project-menu`): the menu of the highlighted row; on the rail, the project menu. The Menu key and Shift+F10 open the same row menu.
 - **Ctrl+Shift+P** (`palette`): every command, session and project by name.
