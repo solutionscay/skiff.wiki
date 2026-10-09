@@ -2,7 +2,8 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 
 ## Screen areas
 
-- **Rail** (`#rail`) — the far-left strip of project icons, with + at the bottom (add a project, or reopen a closed one). One tab stop; Ctrl+Shift+Up/Down steps between projects. Plain arrows do nothing here.
+- **Rail** (`#rail`) — the far-left strip of project chips, with + at the bottom (add a project, or reopen a closed one). A chip shows the project's initials: the first three letters of its name, or `short` in `projects.toml`, set with Initials… in the project menu. One tab stop; Ctrl+Shift+Up/Down steps between projects and skips Other. Plain arrows do nothing here.
+- **Other** (`.rail-other`) — the last chip, shown only while a session's folder is under no project worktree (for example, one the `skiff` command started in a stray folder). It is not a project: no project menu, no settings, and the cycle keys skip it. A click still opens it.
 - **Sidebar / session list / tree** (`#sidebar-scroll`) — the panel next to the rail: the project row, then worktrees, groups, sessions, and the Changes and Files sections for the selected project. "The tree" and "the session list" mean this same panel.
 - **Terminal area / canvas** (`host`, the layout tree in `layout.ts`) — everything to the right of the sidebar: one pane, or several arranged in a split.
 
