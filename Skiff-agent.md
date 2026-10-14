@@ -50,14 +50,19 @@ Each row has a row ID and an 8-character uid. Skiff never gives either one again
 | State | Meaning |
 |---|---|
 | `sent` | The task went to the pane. |
-| `pending` | The task is not delivered yet. For example, the pane was working. |
-| `blocked` | The pane needs the person. |
+| `pending` | The task is not delivered yet. For example, the pane was working. `skiff ledger send` sends it. |
+| `blocked` | The pane needs the person. `ledger send` sets it when the text went in but no turn started. |
 | `done` | The task is complete. |
-| `interrupted` | Shown only, never stored. The pane restarted after the send. |
+| `interrupted` | Shown only, never stored. The pane restarted after the send. `ledger send` can send the task again. |
+| `gone` | Shown only, never stored. The task is open, and its pane no longer exists. |
 
-Each pane has a process generation: the start time of its process. A reload keeps it. A restore runs a new shell under the old pane ID, so the generation changes. `ledger add` stores the generation. `ledger update` stores it again when it sets the state `sent` or a new pane. When the generation of a `sent` or `blocked` task is old, `ls` and `show` print `interrupted`.
+Each pane has a process generation: the start time of its process. A reload keeps it. A restore runs a new shell under the old pane ID, so the generation changes. `ledger add` stores the generation. `ledger send` stores it again after a send, and `ledger update` when it sets the state `sent` or a new pane. When the generation of a `sent` or `blocked` task is old, `ls` and `show` print `interrupted`.
 
-A plan is a row with no pane. Use `--parent` to put tasks under it. `ls` shows each plan's tasks under it. The watcher ignores plans.
+A plan is a row with no pane. Use `--parent` to put tasks under it. `ls` shows each plan's tasks under it. A plan with tasks shows `done` when every task is `done`, and `sent` while one is open. The watcher ignores plans.
+
+### Sending a task
+
+`skiff ledger add --pane PANE --task TEXT --send --enter` adds a task and sends it in one step. `skiff ledger send UID --enter` sends a `pending` or `interrupted` task. Both send the task text with its result path, run every `skiff send` check, and exit with the same code. The task becomes `sent` on exit 0 and `blocked` on exit 8. A refusal leaves it as it was. See [CLI](CLI#ledger-send).
 
 `--ref` stores free text, such as a URL or a ticket key. Skiff does not read it. The ledger does not need a tracker, git, or a network.
 
@@ -86,6 +91,8 @@ When `add` gets no `--result`, it stores and prints a path in `results/` beside 
 |---|---|
 | Waits for an approval or rings the bell | You get a desktop notification. The agent gets nothing. |
 | Ends a turn | The agent gets a line. |
+| Goes idle after a prompt, with no turn | The agent gets a line. |
+| Is idle with a `pending` task | The agent gets a line that names the oldest pending uid and the command that sends it. This occurs once for each idle stretch. |
 | Exits, or its agent exits | The agent gets a line. |
 | Is gone | The agent gets a line. |
 | Restarted after the send | The agent gets a line that names the task's uid as interrupted. This occurs once for each watcher run. The watcher then stops following that pane for the task. |
@@ -94,6 +101,12 @@ A line looks like this:
 
 ```
 [watch] pane reviewer 3f2a9c1b is idle. Read it, then mark it seen.
+```
+
+A line for a pending task looks like this:
+
+```
+[watch] pane reviewer 3f2a9c1b is idle: task 7c2e91ab is pending: skiff ledger send 7c2e91ab --enter. Read it, then mark it seen.
 ```
 
 Lines that wait are joined into one line. A newer fact for a pane replaces an older one. An idle line is dropped when its pane works or waits again.
@@ -108,6 +121,8 @@ The watcher types a line only when all of these are true:
 - A known agent is in front. A shell in front holds the line.
 - The agent's input box shows and is empty. A draft holds the line.
 - No busy line, such as "esc to interrupt", shows.
+
+Just before it types a line, the watcher reads the ledger again and drops a pending line whose task is no longer pending. `ledger send` refuses a task that is not pending, so a row that changes after that read is safe.
 
 The watcher types the line and presses Enter in one request. `skiffd` refuses the request if the person typed in the pane after the watcher checked it. Then the line stays held. Keys that arrive during the Enter delay wait until after the Enter.
 

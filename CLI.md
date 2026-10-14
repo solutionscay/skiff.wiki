@@ -14,7 +14,7 @@ To build it from a checkout, run `cargo install --path crates/skiff-cli`.
 
 A release build uses the installed daemon. A debug build uses the development daemon.
 
-Run `skiff status` first. If it reports that `skiffd` is not running, open Skiff or start the daemon.
+Run `skiff status` first. If it reports that `skiffd` is not running, open Skiff or start the daemon. Its first line shows the version and the path of the `skiff` you ran. It warns when another `skiff` comes first on `PATH`, or when the running `skiffd` is not the version this `skiff` was built for.
 
 ## Session names
 
@@ -47,7 +47,27 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 | `skiff events [SESSION...] [--json] [--timeout SECONDS]` | Print one line for each state change, exit, or removal. |
 | `skiff kill SESSION...` | Stop sessions and remove them. |
 
+`skiff send` checks the session before it types anything. A refusal types nothing.
+
+| Exit | Meaning |
+|---|---|
+| 0 | Sent. |
+| 1 | Error, for example no such session. |
+| 3 | The session is waiting for a person (an approval prompt or a bell). |
+| 4 | The session is working. |
+| 5 | A shell, or a program Skiff cannot identify, is in front. `--shell` sends anyway. |
+| 6 | The session is done. |
+| 7 | The session is your own (`SKIFF_SESSION`). |
+| 8 | `--enter` went to a known agent, but no turn started within 5 seconds. The text can be in its input box. |
+| 9 | A known agent shows text in its input box or its busy line ("esc to interrupt"), or the session took input after the check. |
+
+For a known agent, `send` reads the screen first. It types the text only if no key reached the session since that check, so text a person types at the same time is never mixed with it.
+
 `skiff wait` exits with code 0 when every session reaches the selected state. It exits with code 1 on timeout, 2 if a session ends or is removed first, and 3 if a session is waiting for a person.
+
+With `--for idle`, a known agent that is quiet but still shows its busy line does not count as idle. `wait` reads its screen again every 2 seconds until the line goes.
+
+In a Skiff terminal (`SKIFF_SESSION` is set), or when standard output is not a terminal, `wait` stops after 45 seconds when you give no `--timeout`, and a longer `--timeout` is cut to 60 seconds. An agent's shell tool stops a call after about a minute.
 
 `idle` means the terminal has been quiet for a short time. Read the screen with `skiff peek` before you treat an agent as complete. A program started in a terminal returns to an interactive shell when it exits, so it normally becomes `idle`. A terminal becomes `done` only when its shell exits.
 
@@ -114,7 +134,7 @@ A group is a named layout with up to four terminal panes. A terminal can belong 
 
 | Command | Description |
 |---|---|
-| `skiff status` | Show the daemon version, protocol, process ID, and socket path. |
+| `skiff status` | Show the version and path of this `skiff`, and the daemon version, protocol, process ID, and socket path. Warn on a `PATH` or version mismatch. |
 | `skiff daemon reload [--binary PATH]` | Move `skiffd` onto a new binary. Every session keeps its process, screen, and scrollback. The command then checks that each session survived. |
 | `skiff daemon stop` | Stop `skiffd`. It saves the workspace and ends every session. The command waits until the socket stops answering. |
 
@@ -130,6 +150,8 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff skipper --no-attach` | Find or start the Skiff agent, then print its session ID. |
 | `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
 | `skiff ledger add --pane PANE --task TEXT [options]` | Add a task. It prints the row ID, the uid, and the result path. |
+| `skiff ledger add --pane PANE --task TEXT --send [--enter]` | Add the task as `pending` and send it at once, as `ledger send` does. |
+| `skiff ledger send ID [--enter] [--shell] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
 | `skiff ledger add --plan --task TEXT [options]` | Add a plan: a row with no pane that holds tasks. |
 | `skiff ledger update ID [options]` | Change a row. Only the given fields change. |
 | `skiff ledger ls [--state STATE] [--json]` | List rows, oldest first. Each plan's tasks show under it. |
@@ -157,14 +179,33 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `--task TEXT` | `add`, `update` | The task text. |
 | `--plan` | `add` | Make a plan. A plan has no pane. |
 | `--parent ID` | `add`, `update` | Put the task under this plan. Give its row ID or uid. |
-| `--state STATE` | `add`, `update`, `ls` | `sent`, `pending`, `blocked`, or `done`. The default for `add` is `sent`. `ls` also takes `interrupted`. |
+| `--state STATE` | `add`, `update`, `ls` | `sent`, `pending`, `blocked`, or `done`. The default for `add` is `sent`. `ls` also takes `interrupted` and `gone`. |
 | `--project NAME` | `add`, `update` | The default is the project that holds the pane's folder. |
 | `--result PATH` | `add`, `update` | Where the child writes its result. The default is a path in `results/`. |
 | `--ref TEXT` | `add`, `update` | Free text that names the work somewhere else, such as a URL or a ticket key. Skiff stores it and never reads it. |
+| `--send` | `add` | Add the task as `pending` and send it. It cannot go with `--plan` or `--state`. |
+| `--enter` | `add --send`, `send` | Press Enter after the text. |
+| `--shell` | `add --send`, `send` | As `skiff send --shell`. |
 
 `ID` is the row number or the 8-character uid that `add` prints. Skiff never gives a row number or a uid again, also after `rm`.
 
 `ls` and `show` print `interrupted` in place of `sent` or `blocked` when the task's pane restarted after the send. `LIVE` stays `yes`. A restore runs a new shell under the old pane ID, so the task's process is gone.
+
+They print `gone` in place of an open state when the task's pane no longer exists. `LIVE` is `no`.
+
+A plan with tasks shows `done` when every task is `done`, and `sent` while one is open. A plan with no task shows the state it was given. Neither `interrupted`, `gone`, nor a plan's state is stored. `--json` keeps the stored `state` of a task, with `live` and `interrupted` beside it.
+
+### Ledger send
+
+`skiff ledger send` sends only a `pending` task, or one that shows `interrupted`, whose pane exists. In other cases it exits with code 1 and sends nothing. With no text, it sends the task text and its result path on one line. `-` reads the text from standard input.
+
+It runs every `skiff send` check and exits with the same code. Then it records the outcome:
+
+| `send` exit | The task becomes |
+|---|---|
+| 0 | `sent`, with the pane's current program recorded |
+| 8 | `blocked`: the text can be in the input box |
+| any refusal | no change |
 
 `rm` refuses a plan that still has tasks. Remove the tasks first.
 
