@@ -33,7 +33,6 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 
 | Command | Description |
 |---|---|
-| `skiff status` | Show the daemon version, protocol, process ID, and socket path. |
 | `skiff ls [--json]` | List sessions. |
 | `skiff new [--name NAME] [--cwd DIR]` | Start a shell session. |
 | `skiff new -- CMD [ARGS...]` | Start a program in a terminal. |
@@ -41,15 +40,26 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 | `skiff send SESSION TEXT [--enter]` | Type text into a terminal. `--enter` sends Enter after the text. |
 | `skiff send SESSION - --enter < FILE` | Send standard input to a terminal. |
 | `skiff peek SESSION [-n LINES]` | Print the terminal screen. `-n` includes recent history. |
-| `skiff attach SESSION` | Connect this terminal to a session. Press `Ctrl+\\` to detach. |
+| `skiff attach SESSION` | Run a session in this terminal. Press `Ctrl+\` to detach. |
 | `skiff rename SESSION NAME` | Set the session name. An empty name clears it. |
 | `skiff seen SESSION` | Clear the session unread state. |
-| `skiff wait SESSION... --for STATE [--timeout SECONDS]` | Wait for `idle`, `waiting`, `done`, or `any-not-working`. |
+| `skiff wait SESSION... --for STATE [--any] [--timeout SECONDS]` | Wait for `idle`, `waiting`, `done`, or `any-not-working`. |
+| `skiff events [SESSION...] [--json] [--timeout SECONDS]` | Print one line for each state change, exit, or removal. |
 | `skiff kill SESSION...` | Stop sessions and remove them. |
 
-`skiff wait` exits with code 0 when every session reaches the selected state. It exits with code 1 on timeout, and 2 if a session ends or is removed first.
+`skiff wait` exits with code 0 when every session reaches the selected state. It exits with code 1 on timeout, 2 if a session ends or is removed first, and 3 if a session is waiting for a person.
 
 `idle` means the terminal has been quiet for a short time. Read the screen with `skiff peek` before you treat an agent as complete. A program started in a terminal returns to an interactive shell when it exits, so it normally becomes `idle`. A terminal becomes `done` only when its shell exits.
+
+## Attach and detach
+
+`skiff attach SESSION` runs a session in this terminal. The session keeps running in `skiffd`.
+
+- Press `Ctrl+\` to detach. The session continues.
+- While you are attached, the session takes the size of this terminal. The pane in the app shows the same size.
+- `attach` needs a terminal on standard input and standard output.
+
+`skiff skipper` attaches in the same way. See [Skiff agent commands](#skiff-agent-commands).
 
 ## Group commands
 
@@ -66,6 +76,64 @@ A group is a named layout with up to four terminal panes. A terminal can belong 
 | `skiff group delete GROUP...` | Delete groups. Their terminals keep running. |
 
 `SIDE` is `left`, `right`, `up`, or `down`. `--of SESSION` selects the pane to split. Adding a terminal to another group removes it from its previous group.
+
+## Daemon commands
+
+| Command | Description |
+|---|---|
+| `skiff status` | Show the daemon version, protocol, process ID, and socket path. |
+| `skiff daemon reload [--binary PATH]` | Move `skiffd` onto a new binary. Every session keeps its process, screen, and scrollback. The command then checks that each session survived. |
+| `skiff daemon stop` | Stop `skiffd`. It saves the workspace and ends every session. The command waits until the socket stops answering. |
+
+`skiffd` ignores SIGTERM and SIGINT from a process in one of its own sessions, and logs the sender's process ID and command line. So a `pkill` or `kill` in a pane cannot stop the daemon that runs the pane. From a pane, use `skiff daemon stop`. A signal from outside the session tree, such as from systemd or a shell outside Skiff, stops the daemon as before.
+
+## Skiff agent commands
+
+The Skiff agent is one agent session in a folder of its own. It sends tasks to other sessions and records them in a ledger. See [Skiff agent](Skiff-agent) for the folder, the watcher, and the ledger.
+
+| Command | Description |
+|---|---|
+| `skiff skipper` | Attach to the Skiff agent. If it does not run, start it first. Press `Ctrl+\` to detach. The agent keeps running. |
+| `skiff skipper --no-attach` | Find or start the Skiff agent, then print its session ID. |
+| `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
+| `skiff ledger add --pane PANE --task TEXT [options]` | Add a task. It prints the row ID, the uid, and the result path. |
+| `skiff ledger add --plan --task TEXT [options]` | Add a plan: a row with no pane that holds tasks. |
+| `skiff ledger update ID [options]` | Change a row. Only the given fields change. |
+| `skiff ledger ls [--state STATE] [--json]` | List rows, oldest first. Each plan's tasks show under it. |
+| `skiff ledger show ID [--json]` | Show one row. |
+| `skiff ledger rm ID` | Remove one row. Its result file stays. |
+
+`skiff skipper` reads `[skiff_agent]` in `projects.toml`. The Skiff agent must be on in Settings › Skiff agent. The command does these steps:
+
+1. It connects to `skiffd`. If no daemon runs, it starts one, as the app does. A lock beside the socket lets only one `skiff skipper` start the daemon.
+2. It finds the Skiff agent's session. `skiffd` marks that session, so the app and the CLI find the same one. Two calls at the same time start one session.
+3. If no session runs, it sets up the folder and starts the configured agent with the configured name.
+4. If the session is a bare shell, it starts the agent again. When Settings continues on restore, the agent continues its last conversation. Otherwise it starts a new one.
+5. It starts `skiff watch` for the session, unless a watcher already runs for this daemon.
+6. It attaches, unless you give `--no-attach`.
+
+`skiff skipper` works from an SSH login. The daemon and the watcher that it starts do not belong to the login, so a logout does not stop them. See [Skiff agent](Skiff-agent#runs-apart-from-the-login).
+
+`skiff skipper` refuses a daemon with an older protocol. Run `skiff daemon reload` first.
+
+### Ledger options
+
+| Option | Command | Meaning |
+|---|---|---|
+| `--pane PANE` | `add`, `update` | The pane that has the task: an ID, a unique prefix, or a name. The pane must exist. |
+| `--task TEXT` | `add`, `update` | The task text. |
+| `--plan` | `add` | Make a plan. A plan has no pane. |
+| `--parent ID` | `add`, `update` | Put the task under this plan. Give its row ID or uid. |
+| `--state STATE` | `add`, `update`, `ls` | `sent`, `pending`, `blocked`, or `done`. The default for `add` is `sent`. `ls` also takes `interrupted`. |
+| `--project NAME` | `add`, `update` | The default is the project that holds the pane's folder. |
+| `--result PATH` | `add`, `update` | Where the child writes its result. The default is a path in `results/`. |
+| `--ref TEXT` | `add`, `update` | Free text that names the work somewhere else, such as a URL or a ticket key. Skiff stores it and never reads it. |
+
+`ID` is the row number or the 8-character uid that `add` prints. Skiff never gives a row number or a uid again, also after `rm`.
+
+`ls` and `show` print `interrupted` in place of `sent` or `blocked` when the task's pane restarted after the send. `LIVE` stays `yes`. A restore runs a new shell under the old pane ID, so the task's process is gone.
+
+`rm` refuses a plan that still has tasks. Remove the tasks first.
 
 ## Configuration commands
 
@@ -92,6 +160,8 @@ A terminal theme overrides its project theme. A project theme overrides the app 
 ## Socket selection
 
 Use `--socket PATH` before any command to select a daemon socket. Without it, `skiff` uses `SKIFF_SOCKET`, then the normal `skiffd` socket path.
+
+The normal socket path is the same from the desktop and from an SSH login. On Linux, Skiff uses `$XDG_RUNTIME_DIR`. If that variable is not set, it uses `/run/user/<uid>` when that folder exists. On macOS, it uses the per-user temporary folder that the desktop gets as `$TMPDIR`. See [skiffd](skiffd#files-and-paths).
 
 ## Examples
 
