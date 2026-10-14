@@ -53,13 +53,46 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 
 ## Attach and detach
 
-`skiff attach SESSION` runs a session in this terminal. The session keeps running in `skiffd`.
+`skiff attach SESSION` runs a session in this terminal. The session keeps running in `skiffd`. `attach` needs a terminal on standard input and standard output. `skiff skipper` attaches in the same way. See [Skiff agent commands](#skiff-agent-commands).
 
-- Press `Ctrl+\` to detach. The session continues.
-- While you are attached, the session takes the size of this terminal. The pane in the app shows the same size.
-- `attach` needs a terminal on standard input and standard output.
+Press `Ctrl+\` to detach. The session continues.
 
-`skiff skipper` attaches in the same way. See [Skiff agent commands](#skiff-agent-commands).
+### Detach hint
+
+After the session's screen first draws, `attach` shows one line on the bottom row, in reverse video:
+
+```
+attached to NAME (ID). Ctrl-\ detaches.
+```
+
+`ID` is the first 8 characters of the session ID. After 3 seconds, `attach` gets a new screen from `skiffd`, and the redraw removes the line. The line does not go to the session.
+
+### Terminal size
+
+While you are attached, the session takes the size of this terminal. The pane in the app shows the same size. When this terminal changes size, the session changes with it.
+
+`attach` records the pane's size before it starts. It sets that size again when the attach ends in one of these ways:
+
+- You press `Ctrl+\`.
+- `attach` gets SIGTERM, SIGHUP, SIGINT, or SIGQUIT. For example, you close the terminal or the SSH connection drops.
+- An error stops `attach`.
+
+`attach` does not set the size again in these cases:
+
+- The session exits, or someone removes it.
+- `skiffd` stops.
+- The last size that `skiffd` reported is not a size that this `attach` set. Another client, such as the app, sized the pane, and the pane keeps that size.
+- The size did not change.
+
+### Ctrl+C guard
+
+`Ctrl+C` goes to the session. A second `Ctrl+C` within 2 seconds of the last one that went through is held back, so a quick double press does not stop the agent. The bottom row then shows this line for 3 seconds:
+
+```
+Ctrl-C held back. Ctrl-\ detaches. Press Ctrl-C again to send it.
+```
+
+The next `Ctrl+C` goes through, at any time. After that, the count starts again. The guard also applies to `Ctrl+C` in the kitty keyboard protocol form.
 
 ## Group commands
 
