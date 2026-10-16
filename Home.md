@@ -7,3 +7,4 @@ Reference material for contributors, alongside the [README](https://github.com/s
 - [skiffd](skiffd): session lifetime, workspace restore, daemon updates, file paths, and development use.
 - [Skiff CLI](CLI): terminal, group, daemon, and Skiff agent commands for `skiffd`.
 - [Skiff agent](Skiff-agent): the coordinator session, its folder, the task ledger, and the watcher.
+- [Remote control](Remote-control): use Skipper from a phone over SSH, for example with Termius.
