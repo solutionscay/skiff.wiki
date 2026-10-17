@@ -180,7 +180,7 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `--task TEXT` | `add`, `update` | The task text. |
 | `--plan` | `add` | Make a plan. A plan has no pane. |
 | `--parent ID` | `add`, `update` | Put the task under this plan. Give its row ID or uid. |
-| `--state STATE` | `add`, `update`, `ls` | `sent`, `pending`, `blocked`, or `done`. The default for `add` is `sent`. `ls` also takes `interrupted` and `gone`. |
+| `--state STATE` | `add`, `update`, `ls` | `sent`, `pending`, `blocked`, or `done`. For `add`, a task defaults to `pending` and a plan to `sent`. `ls` also takes `interrupted` and `gone`. |
 | `--project NAME` | `add`, `update` | The default is the project that holds the pane's folder. |
 | `--result PATH` | `add`, `update` | Where the child writes its result. The default is a path in `results/`. |
 | `--ref TEXT` | `add`, `update` | Free text that names the work somewhere else, such as a URL or a ticket key. Skiff stores it and never reads it. |
