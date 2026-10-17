@@ -101,7 +101,7 @@ When `add` gets no `--result`, it stores and prints a path in `results/` beside 
 
 `skiff watch` follows the panes of the open tasks in the ledger: rows in the state `sent`, `pending`, or `blocked`. Skiff starts it when it starts or finds the Skiff agent's session. You do not start it yourself.
 
-The agent icon on the Skiff agent's row shows the watcher. While the watcher runs and the agent is idle, the icon is teal and turns slowly. When no watcher runs, or its last line failed, the icon is red and still. With reduced motion, the icon does not turn.
+The agent icon on the Skiff agent's row shows the watcher. While the watcher runs, the icon is teal. It turns slowly only while the agent is idle and another session works or waits: the turn means the watcher has work to watch. With nothing to watch, the icon is teal and still. When no watcher runs, or its last line failed, the icon is red and still. With reduced motion, the icon does not turn.
 
 | The pane | Result |
 |---|---|
