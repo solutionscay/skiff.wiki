@@ -198,7 +198,7 @@ Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The 
 
 `skiff watch` follows the panes of the open tasks in the ledger: rows in the state `sent`, `pending`, or `blocked`. Skiff starts it when it starts or finds the Skiff agent's session. You do not start it yourself.
 
-The agent icon on the Skiff agent's row shows the watcher. While the watcher runs, the icon is teal. It turns slowly only while the agent is idle and another session works or waits: the turn means the watcher has work to watch. With nothing to watch, the icon is teal and still. When no watcher runs, or its last line failed, the icon is red and still. With reduced motion, the icon does not turn.
+The agent icon on the Skiff agent's row shows the watcher. While the watcher runs, the icon is teal. It turns slowly only while the agent is idle and the watcher follows at least one pane with an open ledger task (sent, pending or blocked): the turn means the watcher has work to watch. Panes you started by hand are not followed. With nothing to follow, the icon is teal and still. An older `skiff watch` does not report what it follows, so its icon stays still too. When no watcher runs, or its last line failed, the icon is red and still. With reduced motion, the icon does not turn.
 
 | The pane | Result |
 |---|---|
