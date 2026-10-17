@@ -39,6 +39,7 @@ Packages include the daemon. You do not need to start it separately for normal u
 | Daemon state | App behavior |
 |---|---|
 | Same version and protocol | Uses the daemon. |
+| Older version that supports reload, and the bundled `skiffd` can adopt its sessions | Moves the daemon onto the bundled `skiffd` in place, with no prompt. The daemon keeps its pid, and every session keeps running. |
 | Older version or different protocol, with no live sessions | Replaces the daemon automatically if it can identify and stop the process. |
 | Older version or different protocol, with live sessions | Shows a warning and a `Restart skiffd` button. A different protocol can cause parts of the app to fail. |
 | Newer version with the same protocol | Uses the daemon and shows a version warning. |
@@ -111,6 +112,8 @@ A rebuild does not replace a running daemon. To use a new build:
 2. Run `skiff daemon reload` to move the development daemon onto the new build. Every session keeps running.
 3. If the reload refuses, run `skiff daemon stop`. This ends every session of the development daemon.
 4. Restart or reload the development app.
+
+`pnpm tauri dev` builds `skiffd` only when it starts. When the app rebuilds after that, `target/debug/skiffd` stays as it was. If that `skiffd` is no newer than the daemon that runs, the app keeps the daemon and shows no `Restart skiffd` button, because a restart would start the same old build. The app logs a line that names the binary and tells you to run `cargo build -p skiffd`. If the protocol is different, the app still shows the warning.
 
 A debug `skiff` uses the development socket by default. Use `--socket PATH` to select a different daemon.
 

@@ -25,7 +25,21 @@ For 15 seconds after Skiff types a start line, a second open types nothing.
 
 ## The folder
 
-The folder is `~/skiff-agent`. To use a different folder, set `folder` under `[skiff_agent]` in `projects.toml` by hand. Skiff refuses a folder that is the home folder, the root, in the config folder, or in or above a project. An agent reads instruction files in the folders above its own, so these folders would mix with other work.
+The default folder is `~/skiff-agent`. Settings › Skiff agent › Folder shows the path, with Copy path. A line under the path shows only when the folder cannot be used.
+
+To use a different folder, select **Change…** in Settings › Skiff agent › Folder, or run `skiff skipper --move-to PATH`. Add `--dry-run` to see what the command would do. Both end the Skiff agent's session first, because it works in the old folder. You can also set `folder` under `[skiff_agent]` in `projects.toml` by hand.
+
+The folder at the new path decides what Skiff does:
+
+| The folder | Result |
+|---|---|
+| New or empty | Skiff copies the current folder into it, or starts a new ledger. Skiff checks the copy before it switches. |
+| A Skiff folder (it has the `.skiff-agent` marker) | Skiff switches to it as it is. Skiff does not copy and never merges two ledgers. |
+| Any other folder | Skiff refuses it, with one line that tells why. |
+
+The old folder keeps every file and gets `MOVED.md`. Skiff never deletes it. If the change fails before Skiff writes `projects.toml`, the config and the old folder stay as they were. The conversation does not move: the agent starts a new one in the new folder.
+
+Skiff refuses a folder that is the root, the home folder, in the config folder, a project or in or above a project, or in a Git repository. An agent reads instruction files in the folders above its own, so these folders would mix with other work. Skiff also refuses an agent's own home (such as `~/.claude` or `~/.codex`) and a Hermes profile, because Skiff does not write in an agent's setup. A dot-folder such as `~/.skiff-agent` is a usual folder.
 
 Setup writes only the parts that are missing. It keeps your edits. The folder must be new, empty, or one that setup made before.
 
@@ -86,6 +100,8 @@ When `add` gets no `--result`, it stores and prints a path in `results/` beside 
 ## The watcher
 
 `skiff watch` follows the panes of the open tasks in the ledger: rows in the state `sent`, `pending`, or `blocked`. Skiff starts it when it starts or finds the Skiff agent's session. You do not start it yourself.
+
+The agent icon on the Skiff agent's row shows the watcher. While the watcher runs and the agent is idle, the icon is teal and turns slowly. When no watcher runs, or its last line failed, the icon is red and still. With reduced motion, the icon does not turn.
 
 | The pane | Result |
 |---|---|
