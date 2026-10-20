@@ -24,7 +24,14 @@ On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so
 3. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
 4. Other files, and files whose row is empty, open in the system's default app.
 
-Select a file in **Files** to preview it. A terminal tool opens in the peek at once. An app with its own window waits: press **Enter** or the **Open in** button. Double-click a file, or press **Shift+Enter** on a change in **Changes**, to open it.
+Select a file in **Files** to preview it. The **OPENS IN** column of each row tells what a selection does:
+
+- **Peek**: the command runs in the peek at once. Use it for a terminal tool.
+- **External app**: Skiff waits. Press **Enter** or the **Open in** button. Use it for an app with its own window.
+
+Double-click a file, or press **Shift+Enter** on a change in **Changes**, to open it. Diffs always open in the peek.
+
+`skiff open-with ls` shows the same rows, and `skiff open-with set KEY --peek` or `--app` sets the column. See [CLI](CLI#open-with-commands).
 
 ## Diffs
 
@@ -122,3 +129,9 @@ Leave the row empty to use the system's default browser.
 ## When a command fails
 
 If the app does not start, Skiff shows the error when you open the file. The usual cause is a misspelled command. For Diffs, the peek closes and Skiff shows the error.
+
+If the shell cannot find the program (exit 127), the peek closes and Skiff shows "<program> not found", with **Find a tool**, which opens this page. Skiff takes the name from the shell's message, so in a pipeline it names the program that is missing.
+
+## A slow terminal tool
+
+Skiff starts each command in a hidden terminal. A command that stays quiet for 3 seconds is treated as an app with its own window, but Skiff keeps its hidden terminal. If the command then takes the terminal, it shows in the peek. This occurs only if its row is still selected and nothing else opened since. In other cases the command ends. A kept command that exits ends with no message.

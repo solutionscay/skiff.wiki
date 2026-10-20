@@ -155,9 +155,13 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff ledger send ID [--enter] [--shell] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
 | `skiff ledger add --plan --task TEXT [options]` | Add a plan: a row with no pane that holds tasks. |
 | `skiff ledger update ID [options]` | Change a row. Only the given fields change. |
-| `skiff ledger ls [--state STATE] [--json]` | List rows, oldest first. Each plan's tasks show under it. |
-| `skiff ledger show ID [--json]` | Show one row. |
-| `skiff ledger rm ID` | Remove one row. Its result file stays. |
+| `skiff ledger ls [--state STATE] [--all \| --closed \| --unreported] [--json]` | List the work that is not closed: working first, then open, oldest first. Each plan's tasks show under it. The task text shows on one line. |
+| `skiff ledger show ID [--json]` | Show one row, with the full task text. |
+| `skiff ledger report ID... \| --all` | Mark done tasks as told to the person. A plan's ID marks its done tasks. |
+| `skiff ledger close ID...` | Close work on the person's word: a plan, or a task with no plan. Every task must be `done`. |
+| `skiff ledger reopen ID...` | Open closed work again. |
+| `skiff ledger prune [--older-than AGE] [--yes]` | Remove closed work and its tasks. The default age is `7d`. Without `--yes`, print the rows and change nothing. |
+| `skiff ledger rm ID` | Remove one row now. Its result file stays. For complete work, use `close`, then `prune`. |
 
 `skiff skipper` reads `[skiff_agent]` in `projects.toml`. The Skiff agent must be on in Settings › Skiff agent. The command does these steps:
 
@@ -179,8 +183,15 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `--pane PANE` | `add`, `update` | The pane that has the task: an ID, a unique prefix, or a name. The pane must exist. |
 | `--task TEXT` | `add`, `update` | The task text. |
 | `--plan` | `add` | Make a plan. A plan has no pane. |
-| `--parent ID` | `add`, `update` | Put the task under this plan. Give its row ID or uid. |
+| `--parent ID` | `add`, `update` | The work the task joins: a plan, a task in a plan, or a task with no plan. A task with no plan gets a new plan around it. Closed work opens again. Give the row ID or uid. |
+| `--title TEXT` | `add`, `update` | A short title for the Ledger panel, 3 to 6 words. The default comes from the task text. |
+| `--type TYPE` | `add`, `update` | The task type, from `skiff agents`. Skiff stores it and never acts on it. |
 | `--state STATE` | `add`, `update`, `ls` | `sent`, `pending`, `blocked`, or `done`. For `add`, a task defaults to `pending` and a plan to `sent`. `ls` also takes `interrupted` and `gone`. |
+| `--all` | `ls` | Every row, closed work included. |
+| `--closed` | `ls` | Only closed work. It replaces `--reported`. |
+| `--unreported` | `ls` | Only done tasks not reported yet, under their plans. |
+| `--json` | `ls`, `show` | Print JSON. `ls --json` adds `bucket` (`working`, `open` or `finished`) and `closed_at`. |
+| `--person` | every `ledger` command | From a shell outside Skiff: the caller is a person, not an agent. See [The owner](Skiff-agent#the-owner). |
 | `--project NAME` | `add`, `update` | The default is the project that holds the pane's folder. |
 | `--result PATH` | `add`, `update` | Where the child writes its result. The default is a path in `results/`. |
 | `--ref TEXT` | `add`, `update` | Free text that names the work somewhere else, such as a URL or a ticket key. Skiff stores it and never reads it. |
@@ -210,12 +221,30 @@ It runs every `skiff send` check and exits with the same code. Then it records t
 
 `rm` refuses a plan that still has tasks. Remove the tasks first.
 
+### Ledger owner
+
+`add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse a caller that is not the Skiff agent's session that owns the ledger. The refusal names the owner and its socket and exits with code 1. A shell pane in Skiff can change rows. A shell outside Skiff, such as an SSH login, needs `--person`. See [Skiff agent › The owner](Skiff-agent#the-owner).
+
 ## Configuration commands
 
 | Command | Description |
 |---|---|
 | `skiff agents [--json]` | List known agents and whether each is installed and enabled. |
 | `skiff projects [--json]` | List projects from `projects.toml`. This command does not need a running daemon. |
+
+## Open with commands
+
+These commands read and set the rows of Settings › Open with. See [Open with](Open-with).
+
+| Command | Description |
+|---|---|
+| `skiff open-with ls [--json]` | List each key, its command, and where it opens (OPENS IN). `--json` adds `opens`. |
+| `skiff open-with set KEY [COMMAND] [--peek \| --app]` | Set a key's command, where it opens, or both. |
+| `skiff open-with clear KEY` | Clear a key. The default applies. |
+
+`KEY` is `diff`, `text`, `markdown` or `html`. Quote the command as one argument.
+
+OPENS IN tells what a selection does. `peek` runs the command in the peek. `app` shows an Open button. An explicit open always runs the command. `diff` always opens in the peek, so `set diff` refuses `--peek` and `--app`. A change applies to the next file or diff that the app opens.
 
 ## Theme commands
 

@@ -137,7 +137,7 @@ skiff ledger ls --state pending
 skiff ledger show UID
 ```
 
-- `ledger ls` shows the tasks, oldest first. The tasks of a plan show below the plan.
+- `ledger ls` shows the work that is not closed: working first, then open, oldest first. The tasks of a plan show below the plan. `ls --closed` shows the closed work.
 - The LIVE column shows if the pane of the task still exists.
 - `--state` shows only the tasks in one state.
 - `ledger show` takes the row number or the 8-character uid.
@@ -147,9 +147,11 @@ skiff ledger show UID
 | `sent` | The task went to its pane. |
 | `pending` | The task did not go to its pane, because the pane was working. |
 | `blocked` | The pane needs a person. |
-| `done` | The task is closed. |
+| `done` | The task is complete. |
 | `interrupted` | The pane started again after the send. The process of the task stopped. |
 | `gone` | The pane does not exist now. |
+
+An SSH shell is outside Skiff. In it, a `skiff ledger` command that changes a row refuses, because Skiff cannot tell you from an agent. Add `--person` to change a row yourself, for example `skiff ledger close UID --person`. Usually you ask Skipper to do it.
 
 To read the pane of a task, get the pane id from `skiff ledger show UID`. Then run `skiff peek` on that id.
 

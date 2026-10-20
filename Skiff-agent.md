@@ -72,7 +72,31 @@ Each row has a row ID and an 8-character uid. Skiff never gives either one again
 
 Each pane has a process generation: the start time of its process. A reload keeps it. A restore runs a new shell under the old pane ID, so the generation changes. `ledger add` stores the generation. `ledger send` stores it again after a send, and `ledger update` when it sets the state `sent` or a new pane. When the generation of a `sent` or `blocked` task is old, `ls` and `show` print `interrupted`.
 
-A plan is a row with no pane. Use `--parent` to put tasks under it. `ls` shows each plan's tasks under it. A plan with tasks shows `done` when every task is `done`, and `sent` while one is open. The watcher ignores plans.
+A plan is a row with no pane. Use `--parent` to put tasks under it. `--parent` takes the plan or any task in it. It also takes a task with no plan: Skiff then puts a new plan around that task. `ls` shows each plan's tasks under it. A plan with tasks shows `done` when every task is `done`, and `sent` while one is open. The watcher ignores plans.
+
+### Work
+
+Work is a plan with its tasks, or a task with no plan. Each piece of work is in one of three groups:
+
+| Group | Meaning |
+|---|---|
+| Working | An agent is on one of its tasks: the task is `sent`, and its pane works or ended its turn. |
+| Open | The work is not closed, and no agent is on it. |
+| Finished | The work is closed. |
+
+`skiff ledger close ID` closes work when the person says it is complete. It takes a plan, or a task with no plan. It refuses work with a task that is not `done`, and then changes nothing. It refuses a task in a plan: close the plan. Close also marks the work's done tasks as reported. `skiff ledger reopen ID` opens closed work again. Work also opens again when you add a task to it, move a task into it, or set one of its tasks from `done` to a different state.
+
+`ls` lists the work that is not closed: working first, then open. `ls --closed` lists only closed work. `ls --all` lists every row. `--json` adds `bucket` (`working`, `open` or `finished`) and `closed_at` to each row. `--reported` is gone: use `--closed`.
+
+`skiff ledger report ID` marks a done task as told to the person. A plan's ID marks its done tasks. `ls --unreported` lists the done tasks that the agent did not report yet.
+
+`skiff ledger prune` removes closed work and its tasks. Open work stays. By default it removes work closed more than 7 days ago. `--older-than` sets a different age, such as `12h`. Without `--yes`, it prints the rows and changes nothing. Prune keeps the result files.
+
+### The owner
+
+Only the Skiff agent's session that owns the ledger can change it. `add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse other callers. The refusal names the owner and its socket. `ls` and `show` work from anywhere.
+
+A shell pane in Skiff is a person, so it can change rows. A shell outside Skiff, such as a plain terminal or an SSH login, has no `SKIFF_SESSION`. Skiff cannot tell a person there from an agent, so it refuses that shell too. A person there adds `--person`. Inside Skiff, `--person` has no effect.
 
 ### Sending a task
 
@@ -96,6 +120,20 @@ When `add` gets no `--result`, it stores and prints a path in `results/` beside 
 
 - An old `ledger.md` beside the ledger is imported on first use. Skiff keeps it as `ledger.md.bak`.
 - A version 1 ledger changes to version 2 on first open, in one transaction. Each row keeps its ID and gets a uid.
+
+## The Ledger panel
+
+The Ledger panel shows the ledger at the right of the Skiff agent's pane. It shows only while that pane is the one pane on screen. Focus mode keeps it. Maximize hides it. When you maximize from focus mode, a second press goes back to focus mode.
+
+The panel has three sections: Working, Open and Finished. A section shows only when it has work.
+
+- **Working** holds work with a `sent` task whose pane works or ended its turn.
+- **Open** holds the rest of the work that is not closed. Rows that need the person come first and turn amber. Done tasks come next.
+- **Finished** holds the last 20 pieces of closed work, newest first. A plan counts as one.
+
+A click on a row opens its pane or its result. The panel does not change the ledger. Only the agent changes rows.
+
+Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. The fold slides in 180 ms. Skiff keeps the fold on this computer.
 
 ## The watcher
 
