@@ -85,7 +85,11 @@ Work is a plan with its tasks, or a task with no plan. Each piece of work is in 
 | Open | The work is not closed, and no agent is on it. |
 | Finished | The work is closed. |
 
-`skiff ledger close ID` closes work when the person says it is complete. It takes a plan, or a task with no plan. It refuses work with a task that is not `done`, and then changes nothing. It refuses a task in a plan: close the plan. Close also marks the work's done tasks as reported. `skiff ledger reopen ID` opens closed work again. Work also opens again when you add a task to it, move a task into it, or set one of its tasks from `done` to a different state.
+Skiff closes work by itself when every task in it is `done` and reported. This applies to the tasks of a plan, a hand-off and its tasks, and a task with no plan. A plan with no task stays open. The close has the same effect as `skiff ledger close`. Skiff checks after each `skiff ledger` command that changes the ledger, and prints one line to stderr for each piece of work it closes.
+
+`skiff ledger close ID` closes work when the person says it is complete, also before its tasks are reported. It takes a plan, or a task with no plan. It refuses work with a task that is not `done`, and then changes nothing. It refuses a task in a plan: close the plan. Close also marks the work's done tasks as reported.
+
+`skiff ledger reopen ID` opens closed work again. The work then stays open, also when every task in it is done and reported. Use it for work that waits on the person. Reopen also works on open work, so that it does not close by itself. The work can close by itself again after one of its tasks changes state, or after you add a task to it or move a task into it. Work also opens again when you add a task to it, move a task into it, or set one of its tasks from `done` to a different state.
 
 `ls` lists the work that is not closed: working first, then open. `ls --closed` lists only closed work. `ls --all` lists every row. `--json` adds `bucket` (`working`, `open` or `finished`) and `closed_at` to each row. `--reported` is gone: use `--closed`.
 
@@ -124,6 +128,7 @@ When `add` gets no `--result`, it stores and prints a path in `results/` beside 
 
 - An old `ledger.md` beside the ledger is imported on first use. Skiff keeps it as `ledger.md.bak`.
 - A version 1 ledger changes to version 2 on first open, in one transaction. Each row keeps its ID and gets a uid.
+- A version 9 ledger changes to version 10 on the first `skiff ledger` command. No work is marked as reopened, so done and reported work closes at the next command that changes the ledger. The app reads a version 10 ledger only. Until a command updates the file, the panel shows an error.
 
 ## The Ledger panel
 
@@ -134,6 +139,8 @@ The panel has three sections: Working, Open and Finished. A section shows only w
 - **Working** holds work with a `sent` task whose pane works or ended its turn.
 - **Open** holds the rest of the work that is not closed. Rows that need the person come first and turn amber. Done tasks come next.
 - **Finished** holds the last 100 pieces of closed work, newest first. A plan counts as one.
+
+Each row goes in the section of its work, as `skiff ledger ls` gives it in `bucket`. The tasks of closed work show in Finished under their plan or hand-off.
 
 A click on a row opens its pane or its result. The panel does not change the ledger. Only the agent changes rows.
 

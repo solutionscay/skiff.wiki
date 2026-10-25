@@ -162,8 +162,8 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff ledger ls [--state STATE] [--all \| --closed \| --unreported] [--json]` | List the work that is not closed: working first, then open, oldest first. Each plan's tasks show under it. The task text shows on one line. |
 | `skiff ledger show ID [--json]` | Show one row, with the full task text. |
 | `skiff ledger report ID... \| --all` | Mark done tasks as told to the person. A plan's ID marks its done tasks. |
-| `skiff ledger close ID...` | Close work on the person's word: a plan, or a task with no plan. Every task must be `done`. |
-| `skiff ledger reopen ID...` | Open closed work again. |
+| `skiff ledger close ID...` | Close work on the person's word: a plan, or a task with no plan. Every task must be `done`. Work whose tasks are all done and reported closes by itself. |
+| `skiff ledger reopen ID...` | Open closed work again, and keep it open until one of its tasks changes state. Use it for work that waits on the person. |
 | `skiff ledger prune [--older-than AGE] [--yes]` | Remove closed work and its tasks. The default age is `7d`. Without `--yes`, print the rows and change nothing. |
 | `skiff ledger rm ID` | Remove one row now. Its result file stays. For complete work, use `close`, then `prune`. |
 
