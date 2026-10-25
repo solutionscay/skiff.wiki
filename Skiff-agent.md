@@ -1,4 +1,4 @@
-The Skiff agent is one agent session in a folder of its own. It sends tasks to sessions in your Skiff projects, follows them, and reports the results to you. Its default name is Skipper.
+The Skiff agent is one agent session in a folder of its own. It sends tasks to sessions in your Skiff projects, follows them, and reports the results to you. Its default name is Skipper. A project can also have a Skipper of its own. See [Project Skippers](#project-skippers).
 
 Turn it on in Settings › Skiff agent. Settings also selects the agent it runs, its name, and whether it continues its last conversation after a restore.
 
@@ -19,6 +19,7 @@ If the session is a bare shell, an open starts the agent in it again. This occur
 |---|---|
 | Claude Code, opencode, Grok, Gemini | `<command> --continue` |
 | Codex | `<command> resume --last` |
+| Hermes | `<command> --resume latest --in .` |
 | A custom agent | No continue line. A new conversation starts. |
 
 For 15 seconds after Skiff types a start line, a second open types nothing.
@@ -68,7 +69,7 @@ Each row has a row ID and an 8-character uid. Skiff never gives either one again
 | `blocked` | The pane needs the person. `ledger send` sets it when the text went in but no turn started. |
 | `done` | The task is complete. |
 | `interrupted` | Shown only, never stored. The pane restarted after the send. `ledger send` can send the task again. |
-| `gone` | Shown only, never stored. The task is open, and its pane no longer exists. |
+| `gone` | The task was open, and its pane no longer exists. `ls` sets the task `done`, then shows `gone`. The Ledger panel shows "pane gone". |
 
 Each pane has a process generation: the start time of its process. A reload keeps it. A restore runs a new shell under the old pane ID, so the generation changes. `ledger add` stores the generation. `ledger send` stores it again after a send, and `ledger update` when it sets the state `sent` or a new pane. When the generation of a `sent` or `blocked` task is old, `ls` and `show` print `interrupted`.
 
@@ -94,7 +95,9 @@ Work is a plan with its tasks, or a task with no plan. Each piece of work is in 
 
 ### The owner
 
-Only the Skiff agent's session that owns the ledger can change it. `add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse other callers. The refusal names the owner and its socket. `ls` and `show` work from anywhere.
+Each row has an owner: the Skipper, or a project for a project Skipper's rows. Only the owner can change a row. The Skipper's rows belong to the Skiff agent's session that owns the ledger. A project's rows belong to its project Skipper. A project Skipper can also set the state and result of a hand-off that it got.
+
+The rest of this section names the Skipper's rows. `add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse other callers. The refusal names the owner and its socket. `ls` and `show` work from anywhere.
 
 A shell pane in Skiff is a person, so it can change rows. A shell outside Skiff, such as a plain terminal or an SSH login, has no `SKIFF_SESSION`. Skiff cannot tell a person there from an agent, so it refuses that shell too. A person there adds `--person`. Inside Skiff, `--person` has no effect.
 
@@ -113,6 +116,7 @@ When `add` gets no `--result`, it stores and prints a path in `results/` beside 
 | A task with no plan | `results/<date>-<uid>-<slug>.md` |
 | A plan | The folder `results/<date>-<uid>-<slug>/`, with `plan.md` in it |
 | A task in a plan | `<uid>-<slug>.md` in the plan's folder |
+| A hand-off, or a project Skipper's row | The same names in `projects/<project>/results/` |
 
 `add` makes no file. `rm` deletes no file.
 
@@ -129,9 +133,13 @@ The panel has three sections: Working, Open and Finished. A section shows only w
 
 - **Working** holds work with a `sent` task whose pane works or ended its turn.
 - **Open** holds the rest of the work that is not closed. Rows that need the person come first and turn amber. Done tasks come next.
-- **Finished** holds the last 20 pieces of closed work, newest first. A plan counts as one.
+- **Finished** holds the last 100 pieces of closed work, newest first. A plan counts as one.
 
 A click on a row opens its pane or its result. The panel does not change the ledger. Only the agent changes rows.
+
+Ctrl+Shift+Right from Skipper's pane gives the keys to the panel. Ctrl+Shift+Up/Down, or the plain arrows, light a row. Enter or Ctrl+Shift+Enter opens the lit row. Ctrl+Shift+Left or Esc gives the keys back to the pane.
+
+The panel also shows beside a project Skipper's pane. The filter in its head shows all projects or one. The Skipper's panel opens on all. A project Skipper's panel opens on its project. A hand-off shows under its plan with the project's letters, and its tasks show one step in.
 
 Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. The fold slides in 180 ms. Skiff keeps the fold on this computer.
 
@@ -149,6 +157,7 @@ The agent icon on the Skiff agent's row shows the watcher. While the watcher run
 | Is idle with a `pending` task | The agent gets a line that names the oldest pending uid and the command that sends it. This occurs once for each idle stretch. |
 | Exits, or its agent exits | The agent gets a line. |
 | Is gone | The agent gets a line. |
+| Is a project Skipper that is idle, with a `pending` hand-off | The Skipper gets a line that names the hand-off. |
 | Restarted after the send | The agent gets a line that names the task's uid as interrupted. This occurs once for each watcher run. The watcher then stops following that pane for the task. |
 
 A line looks like this:
@@ -162,6 +171,8 @@ A line for a pending task looks like this:
 ```
 [watch] pane reviewer 3f2a9c1b is idle: task 7c2e91ab is pending: skiff ledger send 7c2e91ab --enter. Read it, then mark it seen.
 ```
+
+Each line goes to the Skipper that owns the task: the Skipper, or a project Skipper.
 
 Lines that wait are joined into one line. A newer fact for a pane replaces an older one. An idle line is dropped when its pane works or waits again.
 
@@ -187,10 +198,33 @@ After a wake, the watcher waits for a turn to start. If no turn starts, it logs 
 - One watcher runs for each daemon. A lock beside the socket, such as `skiffd.watch.lock`, enforces this.
 - The watcher logs one line for each action to a file beside the socket, such as `skiffd.watch.log`.
 - It continues after an app restart.
+- The lock records the build of `skiff` that runs the watcher. When the app finds a watcher from another build, it starts its own watcher in its place. This also occurs when the two builds have the same version. A watcher of a newer version stays.
+- `skiff status` shows a watcher line. The Skiff agent's menu has Start watcher and Open watch log when no watcher runs or its last line failed.
 - After a daemon reload or restart, it connects again. It stops if `skiffd` does not come back within 10 minutes.
 - It stops when the Skiff agent's session ends.
 - It keeps no state of its own. The ledger, the session list, and each pane's unread flag are its input.
 - `--no-notify` turns off desktop notifications. Notifications use `notify-send` on Linux and `osascript` on macOS. If the tool is missing, the log line is the only record.
+
+## Project Skippers
+
+A project Skipper is a Skipper for one project. It works in the project's folder and sends tasks only through `skiff`.
+
+1. Turn on **Settings › Skiff agent › Project Skippers**. It is off by default. The same block selects the agent that project Skippers run.
+2. In the project menu, select **Start project Skipper**.
+
+While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**. These show also when the Project Skippers switch is off.
+
+A new project Skipper gets `SKIPPER.md` as its first message. Its `SKIPPER.md` and its results are in `projects/<project>/` in the Skiff agent's folder.
+
+Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `skiff send` finds it. Skiff makes this name, so a project Skipper has no Rename. In its project block it is the first row and reads "Skipper". Everywhere else it reads "Skipper · gesher": the pane header, the window title, group headers, the Ledger, search and Mission control.
+
+The Skipper gives work to a project Skipper with `skiff ledger handoff PROJECT TASK`. The command adds a hand-off row, starts the project Skipper if none runs, and sends it the task. A busy project Skipper keeps the row `pending`, and the watcher names it when the project Skipper is idle. The project Skipper adds its own tasks under the hand-off with `--parent UID`, and reports with `skiff ledger update UID --state done --result PATH`. A project Skipper cannot hand off. See [CLI](CLI#skiff-agent-commands).
+
+## On a Host
+
+> **Draft for v2.** This section describes features that are not released yet.
+
+On a Host, the Skipper runs on the server, in a folder on the server. Settings › Skiff agent shows that Host's settings. **Change…** opens a folder picker on the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
 
 ## Runs apart from the login
 

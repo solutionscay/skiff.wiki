@@ -12,7 +12,7 @@
 
 To build it from a checkout, run `cargo install --path crates/skiff-cli`.
 
-A release build uses the installed daemon. A debug build uses the development daemon.
+Every build uses the same daemon. See [skiffd › Files and paths](skiffd#files-and-paths).
 
 Run `skiff status` first. If it reports that `skiffd` is not running, open Skiff or start the daemon. Its first line shows the version and the path of the `skiff` you ran. It warns when another `skiff` comes first on `PATH`, or when the running `skiffd` is not the version this `skiff` was built for.
 
@@ -123,10 +123,12 @@ A group is a named layout with up to four terminal panes. A terminal can belong 
 | `skiff group ls [--json]` | List groups and their terminal layouts. `skiff g ls` is an alias. |
 | `skiff group new [--name NAME] [SESSION...]` | Create a group. Without `--name`, it takes its agents' names. An empty group needs `--name`, and starts its sessions in `--cwd DIR` or the current folder. |
 | `skiff group new SESSION... --dir row` | Create a side-by-side group. Use `--dir col` for a vertical layout. |
-| `skiff group add GROUP SESSION [--split SIDE] [--of SESSION]` | Move a terminal into a group. The default side is `right`. |
+| `skiff group add GROUP SESSION [--split SIDE] [--of SESSION]` | Move a terminal into a group. |
 | `skiff group rm GROUP SESSION` | Remove a terminal from a group. The terminal keeps running. |
 | `skiff group rename GROUP NAME` | Rename a group. |
 | `skiff group delete GROUP...` | Delete groups. Their terminals keep running. |
+
+`skiff group add` and `skiff new --group` follow the group layout of the app: 2 side by side, then 1 and 2, then 2 by 2. A session fills an empty pane first. `--split` splits a pane in half on that side.
 
 `SIDE` is `left`, `right`, `up`, or `down`. `--of SESSION` selects the pane to split. Adding a terminal to another group removes it from its previous group.
 
@@ -134,7 +136,7 @@ A group is a named layout with up to four terminal panes. A terminal can belong 
 
 | Command | Description |
 |---|---|
-| `skiff status` | Show the version and path of this `skiff`, and the daemon version, protocol, process ID, and socket path. Warn on a `PATH` or version mismatch. |
+| `skiff status` | Show the version and path of this `skiff`, and the daemon version, protocol, process ID, socket path, and watcher. Warn on a `PATH` or version mismatch. |
 | `skiff daemon reload [--binary PATH]` | Move `skiffd` onto a new binary. Every session keeps its process, screen, and scrollback. The command then checks that each session survived. |
 | `skiff daemon stop` | Stop `skiffd`. It saves the workspace and ends every session. The command waits until the socket stops answering. |
 
@@ -148,10 +150,12 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 |---|---|
 | `skiff skipper` | Attach to the Skiff agent. If it does not run, start it first. Press `Ctrl+\` to detach. The agent keeps running. |
 | `skiff skipper --no-attach` | Find or start the Skiff agent, then print its session ID. |
+| `skiff skipper --project PROJECT` | Attach to the project Skipper of `PROJECT`. If it does not run, start it in the project's folder with `SKIPPER.md` as its first message. Needs Settings › Skiff agent › Project Skippers. |
 | `skiff skipper --move-to PATH [--empty] [--dry-run]` | Move the Skiff agent's folder, as Settings › Skiff agent › Folder › Change… does. A relative `PATH` is resolved against this shell's folder. `--empty` sets up a new ledger in place of a copy. `--dry-run` shows the preview and changes nothing. The command asks before it changes the folder, so it needs a terminal. See [Skiff agent › The folder](Skiff-agent#the-folder). |
 | `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
 | `skiff ledger add --pane PANE --task TEXT [options]` | Add a task. It prints the row ID, the uid, and the result path. |
 | `skiff ledger add --pane PANE --task TEXT --send [--enter]` | Add the task as `pending` and send it at once, as `ledger send` does. |
+| `skiff ledger handoff PROJECT TASK [--title TEXT] [--parent ID]` | Give a task to a project Skipper: add a hand-off row, start the project Skipper if none runs, and send it the task. Exits with the code of `send`. See [Project Skippers](Skiff-agent#project-skippers). |
 | `skiff ledger send ID [--enter] [--shell] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
 | `skiff ledger add --plan --task TEXT [options]` | Add a plan: a row with no pane that holds tasks. |
 | `skiff ledger update ID [options]` | Change a row. Only the given fields change. |
@@ -203,7 +207,7 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 
 `ls` and `show` print `interrupted` in place of `sent` or `blocked` when the task's pane restarted after the send. `LIVE` stays `yes`. A restore runs a new shell under the old pane ID, so the task's process is gone.
 
-They print `gone` in place of an open state when the task's pane no longer exists. `LIVE` is `no`.
+They print `gone` when the task's pane no longer exists. `ls` sets such a task `done` first. `LIVE` is `no`. A task sent on another daemon shows `elsewhere` in `LIVE`, with its socket. It is never `gone` here, and `send` refuses it.
 
 A plan with tasks shows `done` when every task is `done`, and `sent` while one is open. A plan with no task shows the state it was given. Neither `interrupted`, `gone`, nor a plan's state is stored. `--json` keeps the stored `state` of a task, with `live` and `interrupted` beside it.
 
@@ -223,7 +227,7 @@ It runs every `skiff send` check and exits with the same code. Then it records t
 
 ### Ledger owner
 
-`add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse a caller that is not the Skiff agent's session that owns the ledger. The refusal names the owner and its socket and exits with code 1. A shell pane in Skiff can change rows. A shell outside Skiff, such as an SSH login, needs `--person`. See [Skiff agent › The owner](Skiff-agent#the-owner).
+`add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse a caller that does not own the row: the Skiff agent's session that owns the ledger for the Skipper's rows, or the project Skipper for its project's rows. The refusal names the owner and its socket and exits with code 1. A shell pane in Skiff can change rows. A shell outside Skiff, such as an SSH login, needs `--person`. See [Skiff agent › The owner](Skiff-agent#the-owner).
 
 ## Configuration commands
 
@@ -263,7 +267,7 @@ A terminal theme overrides its project theme. A project theme overrides the app 
 
 ## Socket selection
 
-Use `--socket PATH` before any command to select a daemon socket. Without it, `skiff` uses `SKIFF_SOCKET`, then the normal `skiffd` socket path.
+Use `--socket PATH` before any command to select a daemon socket. Without it, `skiff` uses `SKIFF_SOCKET`, then the normal `skiffd` socket path. A socket other than the normal one uses its own settings, workspace and ledger. See [skiffd › Files and paths](skiffd#files-and-paths).
 
 The normal socket path is the same from the desktop and from an SSH login. On Linux, Skiff uses `$XDG_RUNTIME_DIR`. If that variable is not set, it uses `/run/user/<uid>` when that folder exists. On macOS, it uses the per-user temporary folder that the desktop gets as `$TMPDIR`. See [skiffd](skiffd#files-and-paths).
 

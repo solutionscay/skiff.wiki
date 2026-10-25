@@ -49,14 +49,18 @@ Save your work before you select `Restart skiffd`. The restart stops running ses
 
 ## Files and paths
 
-| File | Release build | Debug build |
-|---|---|---|
-| Socket | `<runtime dir>/skiff/skiffd.sock` | `<runtime dir>/skiff/skiffd-dev.sock` |
-| Log, when the app starts the daemon | Beside the socket: `skiffd.log` | Beside the socket: `skiffd-dev.log` |
-| Workspace | `<state dir>/skiff/workspace.json` | `<state dir>/skiff/workspace-dev.json` |
-| Settings | `<config dir>/skiff/projects.toml` | Same default file as the release build |
-| Watcher log and lock | Beside the socket: `skiffd.watch.log`, `skiffd.watch.lock` | `skiffd-dev.watch.log`, `skiffd-dev.watch.lock` |
-| Start lock for `skiff skipper` | Beside the socket: `skiffd.start.lock` | `skiffd-dev.start.lock` |
+One daemon runs on each computer. Release and debug builds use the same socket and the same files.
+
+| File | Path |
+|---|---|
+| Socket | `<runtime dir>/skiff/skiffd.sock` |
+| Log, when the app starts the daemon | Beside the socket: `skiffd.log` |
+| Workspace | `<state dir>/skiff/workspace.json` |
+| Settings | `<config dir>/skiff/projects.toml` |
+| Watcher log and lock | Beside the socket: `skiffd.watch.log`, `skiffd.watch.lock` |
+| Start lock for `skiff skipper` | Beside the socket: `skiffd.start.lock` |
+
+A daemon on another socket, set with `SKIFF_SOCKET`, does not use these files. It keeps its settings, workspace and Skiff agent folder in a folder beside its socket: `x.sock` uses `x.state`. A test daemon thus never reads or writes your sessions or your ledger. `SKIFF_REAL_STATE=1` makes it use your files.
 
 The runtime directory is the same from the desktop and from an SSH login:
 
@@ -68,7 +72,7 @@ On Linux, the default state directory is `$XDG_STATE_HOME`, or `~/.local/state` 
 
 On platforms without a state directory, Skiff uses the local data directory for the workspace. On macOS, the default workspace and settings files are under `~/Library/Application Support/skiff/`.
 
-When the app starts a new daemon, it moves the previous log to `skiffd.log.1` or `skiffd-dev.log.1`. A daemon started directly writes logs to standard error.
+When the app starts a new daemon, it moves the previous log to `skiffd.log.1`. A daemon started directly writes logs to standard error.
 
 ## Stop the daemon
 
@@ -85,7 +89,8 @@ Set these variables before you start the app or daemon. An existing daemon keeps
 | Variable | Purpose |
 |---|---|
 | `SKIFF_DAEMON` | Selects the daemon binary that the app starts. |
-| `SKIFF_SOCKET` | Selects the Unix socket path. The app and daemon must use the same path. |
+| `SKIFF_SOCKET` | Selects the Unix socket path. The app and daemon must use the same path. A socket other than the default gets its own state. |
+| `SKIFF_REAL_STATE=1` | On another socket, use your settings, workspace and ledger. |
 | `SKIFF_STATE` | Selects the workspace file. |
 | `SKIFF_CONFIG` | Selects the `projects.toml` settings file. |
 | `SKIFF_LEDGER` | Selects the Skiff agent's `ledger.db`. Read by `skiff ledger` and `skiff watch`. |
@@ -104,18 +109,15 @@ From the repository root, build the daemon with:
 cargo build -p skiffd
 ```
 
-`pnpm tauri dev` also builds it before the app starts. Debug builds use a separate socket and workspace, so they can run beside the installed app. They share the default settings file.
+`pnpm tauri dev` also builds it before the app starts. A debug build uses the same daemon as the installed app. When the debug build is newer, it moves the daemon onto its `skiffd` and keeps every session. A newer daemon stays as it is.
 
-A rebuild does not replace a running daemon. To use a new build:
+To run a test daemon beside your own, start it with `SKIFF_SOCKET` set to another path. It gets its own state. See [Files and paths](#files-and-paths).
 
-1. Save the work in the sessions that use the development daemon.
-2. Run `skiff daemon reload` to move the development daemon onto the new build. Every session keeps running.
-3. If the reload refuses, run `skiff daemon stop`. This ends every session of the development daemon.
-4. Restart or reload the development app.
+A rebuild does not replace a running daemon. To use a new build, run `skiff daemon reload`. Every session keeps running. If the reload refuses, run `skiff daemon stop`. This ends every session.
 
 `pnpm tauri dev` builds `skiffd` only when it starts. When the app rebuilds after that, `target/debug/skiffd` stays as it was. If that `skiffd` is no newer than the daemon that runs, the app keeps the daemon and shows no `Restart skiffd` button, because a restart would start the same old build. The app logs a line that names the binary and tells you to run `cargo build -p skiffd`. If the protocol is different, the app still shows the warning.
 
-A debug `skiff` uses the development socket by default. Use `--socket PATH` to select a different daemon.
+Use `--socket PATH` to select a different daemon.
 
 To run the debug daemon directly, use:
 
@@ -133,6 +135,7 @@ The app compares the daemon's protocol number with its own. `skiff skipper` refu
 |---|---|
 | 25 | A `submit` request types text and presses Enter in one step. `skiffd` refuses it when the person typed after the client's check. A `turn_ended` event marks the end of each turn. |
 | 26 | `skiffd` marks the Skiff agent's session. A `coordinator` request finds that session or starts it under one lock. A request that creates a session cannot set the mark. |
+| 27 | `skiff watch` registers with the daemon. The session list shows each watcher: its start time, its process IDs and its last failure. |
 
 `skiff daemon stop` uses a `shutdown` request.
 

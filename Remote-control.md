@@ -19,19 +19,7 @@ skiff status
 
 ## Select the daemon
 
-From SSH, `skiff` connects to the daemon of the installed app. You do not set anything.
-
-To connect to a dev build, give its socket:
-
-```sh
-export SKIFF_SOCKET=$XDG_RUNTIME_DIR/skiff/skiffd-dev.sock
-```
-
-To use a socket for one command only, put `--socket PATH` before the command:
-
-```sh
-skiff --socket $XDG_RUNTIME_DIR/skiff/skiffd-dev.sock ls
-```
+From SSH, `skiff` connects to the same daemon as the app. You do not set anything. One daemon runs on each computer.
 
 See [skiffd](skiffd#files-and-paths) for the socket paths on each system.
 
@@ -87,6 +75,12 @@ If you push `Ctrl+C` two times in 2 seconds, Skiff holds back the second one, so
 While you are attached, the pane in the app has the size of the phone's screen. When you detach, the pane gets its old size again. This also occurs if the SSH connection stops.
 
 A logout from SSH does not stop Skipper or `skiffd`.
+
+To open a project Skipper, give the project:
+
+```sh
+skiff skipper --project gesher
+```
 
 To get Skipper's session id and not attach:
 
