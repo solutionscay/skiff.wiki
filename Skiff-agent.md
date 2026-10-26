@@ -51,6 +51,7 @@ Setup writes only the parts that are missing. It keeps your edits. The folder mu
 | `.agents/skills/skiff-cli` | A link to Skiff's copy of the `skiff-cli` skill. |
 | `.claude` | A link to `.agents`, for Claude Code's skills. |
 | `results/` | Result files from child sessions. |
+| `cache/` | The [Images](Images) library: images dropped or pasted on a pane, and `images.json` with their names and pins. |
 | `ledger.db` | The task ledger. Skiff makes it on first use. |
 | `.skiff-agent` | The marker that tells setup the folder is the agent's. |
 
@@ -226,6 +227,24 @@ A new project Skipper gets `SKIPPER.md` as its first message. Its `SKIPPER.md` a
 Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `skiff send` finds it. Skiff makes this name, so a project Skipper has no Rename. In its project block it is the first row and reads "Skipper". Everywhere else it reads "Skipper · gesher": the pane header, the window title, group headers, the Ledger, search and Mission control.
 
 The Skipper gives work to a project Skipper with `skiff ledger handoff PROJECT TASK`. The command adds a hand-off row, starts the project Skipper if none runs, and sends it the task. A busy project Skipper keeps the row `pending`, and the watcher names it when the project Skipper is idle. The project Skipper adds its own tasks under the hand-off with `--parent UID`, and reports with `skiff ledger update UID --state done --result PATH`. A project Skipper cannot hand off. See [CLI](CLI#skiff-agent-commands).
+
+## Disk use
+
+Settings › Disk use counts the files in the Skiff agent's folder:
+
+| Row | Content |
+|---|---|
+| Images | The [Images](Images) library in `cache/`. **Flush images** removes every image that is not pinned. |
+| Pinned | The pinned images. |
+| Results | Result files, with a row for each Skipper. |
+| Closed work | Result files of closed work. **Flush done work…** removes them. |
+| Logs | The log files. |
+| Other | Every other file. Skiff never removes these. |
+| Total | The whole folder. |
+
+Flush done work… shows the counts first and asks. Then it counts again and removes only the files that are on both lists. Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay. A file that no ledger row names counts as Other.
+
+**Auto flush** removes images older than a number of days when Skiff starts. The default is 30 days. The value is `cache_days` under `[skiff_agent]` in `projects.toml`, and 0 turns it off. Auto flush also keeps pinned images.
 
 ## On a Host
 

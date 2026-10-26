@@ -13,6 +13,7 @@ diff = "git diff --color=always"
 text = "gnome-text-editor {path}"
 markdown = "typora {path}"
 html = "firefox {path}"
+image = "eog {path}"
 ```
 
 On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so it works without a command-line helper.
@@ -21,8 +22,9 @@ On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so
 
 1. `.md` and `.markdown` files use **Markdown**.
 2. `.html` and `.htm` files use **HTML**.
-3. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
-4. Other files, and files whose row is empty, open in the system's default app.
+3. Image files (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.tif`, `.tiff`, `.heic`, `.avif`, `.svg`) use **Images**. This row always opens an external app. The [Images](Images) library uses it too.
+4. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
+5. Other files, and files whose row is empty, open in the system's default app.
 
 Select a file in **Files** to preview it. The **OPENS IN** column of each row tells what a selection does:
 

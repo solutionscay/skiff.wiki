@@ -246,9 +246,9 @@ These commands read and set the rows of Settings › Open with. See [Open with](
 | `skiff open-with set KEY [COMMAND] [--peek \| --app]` | Set a key's command, where it opens, or both. |
 | `skiff open-with clear KEY` | Clear a key. The default applies. |
 
-`KEY` is `diff`, `text`, `markdown` or `html`. Quote the command as one argument.
+`KEY` is `diff`, `text`, `markdown`, `html` or `image`. Quote the command as one argument.
 
-OPENS IN tells what a selection does. `peek` runs the command in the peek. `app` shows an Open button. An explicit open always runs the command. `diff` always opens in the peek, so `set diff` refuses `--peek` and `--app`. A change applies to the next file or diff that the app opens.
+OPENS IN tells what a selection does. `peek` runs the command in the peek. `app` shows an Open button. An explicit open always runs the command. `diff` always opens in the peek and `image` always opens an app, so `set diff` and `set image` refuse `--peek` and `--app`. A change applies to the next file or diff that the app opens.
 
 ## Theme commands
 
