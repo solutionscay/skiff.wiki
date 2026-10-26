@@ -84,21 +84,6 @@ A Mac server runs Skiff as two LaunchAgents. Skiff keeps running after you log o
 
 A Mac that has the Skiff app uses that app's Skiff. Skiff does not install a second one there. Open the app on the Mac, then check again.
 
-## Headless install
-
-To install Skiff on a server without the app, run this command on the server:
-
-```sh
-curl -fsSL https://github.com/solutionscay/skiff/releases/latest/download/install.sh | sh
-```
-
-The script checks the download against its SHA-256 and its signature. It installs Skiff in your home folder and tells you if Skiff stops at logout. Then add the server in Settings › Hosts.
-
-| Option | Result |
-|---|---|
-| `--yes` | Update even when the sessions cannot be handed over. Those sessions end. |
-| `--uninstall` | Remove Skiff from the server. |
-
 ## Projects on a Host
 
 To add a project, select **Add project** while the window shows the Host. A folder picker opens on the Host's Git repositories.
