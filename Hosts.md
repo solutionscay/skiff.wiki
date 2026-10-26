@@ -107,5 +107,6 @@ Settings › Agents and Settings › Skiff agent show the settings of the Host i
 - The Skipper runs on the Host, in a folder on the Host. **Change…** opens the folder picker with **Use this folder**.
 - When the Skipper does not run, its row shows **Start Skipper**.
 - **Start project Skipper** shows when the Host's Skiff can start one.
+- **Start fleet Skipper** shows when the Host's Skiff can start one. The fleet Skipper, its takeover of project Skippers, and Rename fleet… run on that Host: its `projects.toml`, its ledger and its `skiffd`. A Host with an older Skiff has no fleet Skippers. Its fleet menu shows Rename fleet… and Remove fleet only.
 
 See [Skiff agent](Skiff-agent) and [Worktrees](Worktrees).
