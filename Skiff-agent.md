@@ -218,10 +218,10 @@ After a wake, the watcher waits for a turn to start. If no turn starts, it logs 
 
 A project Skipper is a Skipper for one project. It works in the project's folder and sends tasks only through `skiff`.
 
-1. Turn on **Settings › Skiff agent › Project and fleet Skippers**. It is off by default. The same block selects the agent that project Skippers run.
+1. Turn on **Settings › Skiff agent › Project and fleet Skippers**. It is off by default. The same block selects the agent that project Skippers and fleet Skippers run.
 2. In the project menu, select **Start project Skipper**.
 
-While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**. These show also when the Project Skippers switch is off.
+While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**. These show also when the Project and fleet Skippers switch is off.
 
 A new project Skipper gets `SKIPPER.md` as its first message. Its `SKIPPER.md` and its results are in `projects/<project>/` in the Skiff agent's folder.
 

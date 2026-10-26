@@ -15,7 +15,7 @@ When Skiff starts Claude Code, it gives it read access to the image folder.
 
 The pane header shows the newest image on the focused pane and on a hovered header. Click it to open the library under it. **Images…** in the palette and in the pane menu also opens it.
 
-The library lists every image in the cache, newest first. Each row shows the image, its name and the session that last got it. A pasted image has the name "Pasted image".
+The library lists every image in the cache. Pinned images come first, under **PINNED**. The other images follow, under **RECENT**. Each section shows the newest image first. With no pinned image, the list has no headings. Each row shows the image, its name and the session that last got it. A pasted image has the name "Pasted image".
 
 | Action | Key | Result |
 |---|---|---|
