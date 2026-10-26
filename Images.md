@@ -24,7 +24,6 @@ The library lists every image in the cache, newest first. Each row shows the ima
 | **Pin** / **Unpin** | P | Keep the image when Skiff flushes the cache. |
 | **Copy path** | C | Copy the image's path. |
 | × | Delete | Delete the image file. |
-| **Disk use…** | D | Open Settings › Disk use. |
 | | Up, Down | Light the next or previous row. |
 | | Esc | Close the library. |
 
