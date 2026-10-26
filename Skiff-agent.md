@@ -240,6 +240,8 @@ A fleet Skipper is a Skipper for all the projects of one fleet. It sends tasks t
 
 While one runs, the fleet menu has **Open fleet Skipper** and **Stop fleet Skipper…**.
 
+The fleet menu also has **Hide projects**. It hides the project rows of the fleet. These rows stay under the head: the fleet Skipper, each session that waits, and the session on screen. Each session row shows its project's name. The head shows the number of hidden sessions, for example "· 3". The fleet Skipper is not counted. While the projects are hidden, the item reads **Show projects**. Click it, or click the count, to show the projects again.
+
 | Item | Value |
 |---|---|
 | Folder | `fleets/<fleet>/` in the Skiff agent's folder, with `SKIPPER.md` and `results/`. The session starts there. |
