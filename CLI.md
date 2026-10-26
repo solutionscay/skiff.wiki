@@ -150,12 +150,13 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 |---|---|
 | `skiff skipper` | Attach to the Skiff agent. If it does not run, start it first. Press `Ctrl+\` to detach. The agent keeps running. |
 | `skiff skipper --no-attach` | Find or start the Skiff agent, then print its session ID. |
-| `skiff skipper --project PROJECT` | Attach to the project Skipper of `PROJECT`. If it does not run, start it in the project's folder with `SKIPPER.md` as its first message. Needs Settings › Skiff agent › Project Skippers. |
+| `skiff skipper --project PROJECT` | Attach to the project Skipper of `PROJECT`. If it does not run, start it in the project's folder with `SKIPPER.md` as its first message. Needs Settings › Skiff agent › Project and fleet Skippers. Refused when the project's fleet has a fleet Skipper. |
+| `skiff skipper --fleet FLEET [--yes]` | Attach to the fleet Skipper of `FLEET`. If it does not run, start it in `fleets/<fleet>/` with `SKIPPER.md` as its first message. When project Skippers run in the fleet, the command names them and asks y/N; the fleet Skipper then takes them over. `--yes` does not ask. See [Skiff agent › Fleet Skippers](Skiff-agent#fleet-skippers). |
 | `skiff skipper --move-to PATH [--empty] [--dry-run]` | Move the Skiff agent's folder, as Settings › Skiff agent › Folder › Change… does. A relative `PATH` is resolved against this shell's folder. `--empty` sets up a new ledger in place of a copy. `--dry-run` shows the preview and changes nothing. The command asks before it changes the folder, so it needs a terminal. See [Skiff agent › The folder](Skiff-agent#the-folder). |
 | `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
 | `skiff ledger add --pane PANE --task TEXT [options]` | Add a task. It prints the row ID, the uid, and the result path. |
 | `skiff ledger add --pane PANE --task TEXT --send [--enter]` | Add the task as `pending` and send it at once, as `ledger send` does. |
-| `skiff ledger handoff PROJECT TASK [--title TEXT] [--parent ID]` | Give a task to a project Skipper: add a hand-off row, start the project Skipper if none runs, and send it the task. Exits with the code of `send`. See [Project Skippers](Skiff-agent#project-skippers). |
+| `skiff ledger handoff SCOPE TASK [--title TEXT] [--parent ID]` | Give a task to a project Skipper or a fleet Skipper: add a hand-off row, start that Skipper if none runs, and send it the task. `SCOPE` is a project or a fleet. A name that is both is refused: use `project:NAME` or `fleet:NAME`. Exits with the code of `send`. See [Project Skippers](Skiff-agent#project-skippers) and [Fleet Skippers](Skiff-agent#fleet-skippers). |
 | `skiff ledger send ID [--enter] [--shell] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
 | `skiff ledger add --plan --task TEXT [options]` | Add a plan: a row with no pane that holds tasks. |
 | `skiff ledger update ID [options]` | Change a row. Only the given fields change. |
@@ -227,7 +228,7 @@ It runs every `skiff send` check and exits with the same code. Then it records t
 
 ### Ledger owner
 
-`add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse a caller that does not own the row: the Skiff agent's session that owns the ledger for the Skipper's rows, or the project Skipper for its project's rows. The refusal names the owner and its socket and exits with code 1. A shell pane in Skiff can change rows. A shell outside Skiff, such as an SSH login, needs `--person`. See [Skiff agent › The owner](Skiff-agent#the-owner).
+`add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse a caller that does not own the row: the Skiff agent's session that owns the ledger for the Skipper's rows, the project Skipper for its project's rows, or the fleet Skipper for the rows of `fleet:<fleet>`. A fleet Skipper's `add --pane` and `update --pane` refuse a pane outside its fleet. A project Skipper that a fleet Skipper took over is refused. The refusal names the owner and its socket and exits with code 1. A shell pane in Skiff can change rows. A shell outside Skiff, such as an SSH login, needs `--person`. See [Skiff agent › The owner](Skiff-agent#the-owner).
 
 ## Configuration commands
 

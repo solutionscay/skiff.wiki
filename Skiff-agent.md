@@ -100,7 +100,7 @@ Skiff closes work by itself when every task in it is `done` and reported. This a
 
 ### The owner
 
-Each row has an owner: the Skipper, or a project for a project Skipper's rows. Only the owner can change a row. The Skipper's rows belong to the Skiff agent's session that owns the ledger. A project's rows belong to its project Skipper. A project Skipper can also set the state and result of a hand-off that it got.
+Each row has an owner: the Skipper, a project for a project Skipper's rows, or `fleet:<fleet>` for a fleet Skipper's rows. Only the owner can change a row. The Skipper's rows belong to the Skiff agent's session that owns the ledger. A project's rows belong to its project Skipper, and a fleet's rows to its fleet Skipper. A project or fleet Skipper can also set the state and result of a hand-off that it got.
 
 The rest of this section names the Skipper's rows. `add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse other callers. The refusal names the owner and its socket. `ls` and `show` work from anywhere.
 
@@ -121,7 +121,8 @@ When `add` gets no `--result`, it stores and prints a path in `results/` beside 
 | A task with no plan | `results/<date>-<uid>-<slug>.md` |
 | A plan | The folder `results/<date>-<uid>-<slug>/`, with `plan.md` in it |
 | A task in a plan | `<uid>-<slug>.md` in the plan's folder |
-| A hand-off, or a project Skipper's row | The same names in `projects/<project>/results/` |
+| A hand-off to a project, or a project Skipper's row | The same names in `projects/<project>/results/` |
+| A hand-off to a fleet, or a fleet Skipper's row | The same names in `fleets/<fleet>/results/` |
 
 `add` makes no file. `rm` deletes no file.
 
@@ -147,7 +148,7 @@ A click on a row opens its pane or its result. The panel does not change the led
 
 Ctrl+Shift+Right from Skipper's pane gives the keys to the panel. Ctrl+Shift+Up/Down, or the plain arrows, light a row. Enter or Ctrl+Shift+Enter opens the lit row. Ctrl+Shift+Left or Esc gives the keys back to the pane.
 
-The panel also shows beside a project Skipper's pane. The filter in its head shows all projects or one. The Skipper's panel opens on all. A project Skipper's panel opens on its project. A hand-off shows under its plan with the project's letters, and its tasks show one step in.
+The panel also shows beside a project Skipper's pane and a fleet Skipper's pane. The filter in its head shows all projects, one fleet, or one project. The Skipper's panel opens on all. A fleet Skipper's panel opens on its fleet. A project Skipper's panel opens on its project. A fleet shows its Skipper's rows, the hand-offs to it, and the rows of its projects. A hand-off shows under its plan with the project's letters, and its tasks show one step in. A hand-off to a fleet shows the fleet's letters with no color. Its tasks show their project's letters.
 
 Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. The fold slides in 180 ms. Skiff keeps the fold on this computer.
 
@@ -217,16 +218,85 @@ After a wake, the watcher waits for a turn to start. If no turn starts, it logs 
 
 A project Skipper is a Skipper for one project. It works in the project's folder and sends tasks only through `skiff`.
 
-1. Turn on **Settings › Skiff agent › Project Skippers**. It is off by default. The same block selects the agent that project Skippers run.
+1. Turn on **Settings › Skiff agent › Project and fleet Skippers**. It is off by default. The same block selects the agent that project Skippers run.
 2. In the project menu, select **Start project Skipper**.
 
 While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**. These show also when the Project Skippers switch is off.
 
 A new project Skipper gets `SKIPPER.md` as its first message. Its `SKIPPER.md` and its results are in `projects/<project>/` in the Skiff agent's folder.
 
+A project in a fleet whose fleet Skipper runs has no project Skipper. Its menu has **Open fleet Skipper** in place of Start project Skipper. See [Fleet Skippers](#fleet-skippers).
+
 Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `skiff send` finds it. Skiff makes this name, so a project Skipper has no Rename. In its project block it is the first row and reads "Skipper". Everywhere else it reads "Skipper · gesher": the pane header, the window title, group headers, the Ledger, search and Mission control.
 
 The Skipper gives work to a project Skipper with `skiff ledger handoff PROJECT TASK`. The command adds a hand-off row, starts the project Skipper if none runs, and sends it the task. A busy project Skipper keeps the row `pending`, and the watcher names it when the project Skipper is idle. The project Skipper adds its own tasks under the hand-off with `--parent UID`, and reports with `skiff ledger update UID --state done --result PATH`. A project Skipper cannot hand off. See [CLI](CLI#skiff-agent-commands).
+
+## Fleet Skippers
+
+A fleet Skipper is a Skipper for all the projects of one fleet. It sends tasks to panes in any project of its fleet. It does not hand off.
+
+1. Turn on **Settings › Skiff agent › Project and fleet Skippers**.
+2. In the fleet menu, select **Start fleet Skipper**. The fleet head's ⋯, a right-click on the head and Ctrl+Shift+M open the fleet menu.
+
+While one runs, the fleet menu has **Open fleet Skipper** and **Stop fleet Skipper…**.
+
+| Item | Value |
+|---|---|
+| Folder | `fleets/<fleet>/` in the Skiff agent's folder, with `SKIPPER.md` and `results/`. The session starts there. |
+| Row owner | `fleet:<fleet>` |
+| Session name | `<fleet> Skipper`, for example `Harbor Skipper` |
+| Agent | The agent that Settings names for project Skippers, else the Skipper's agent |
+| In the tree | The first row under its fleet head. It reads "Skipper". |
+| Everywhere else | "Skipper · Harbor": the pane header, the window title, the Ledger and search. In Mission control, it is the first screen in its fleet's lane. |
+
+The scope is the fleet as `projects.toml` has it now. The ledger refuses a fleet Skipper's `add --pane` and `update --pane` when the pane is in a project outside the fleet. When a project joins or leaves the fleet, Skiff writes `SKIPPER.md` again, and the fleet Skipper gets one line:
+
+```
+[watch] Harbor changed: harbor-cli joined. Read SKIPPER.md again.
+```
+
+Open tasks in a project that left the fleet stay with the fleet Skipper.
+
+The Skipper gives work to a fleet Skipper with `skiff ledger handoff FLEET TASK`. A name that is a project and a fleet is refused. Then use `project:NAME` or `fleet:NAME`.
+
+### One Skipper per project
+
+While a fleet Skipper runs, no project of its fleet has a project Skipper.
+
+| Action | Result |
+|---|---|
+| `skiff ledger handoff PROJECT` for a project in that fleet | Refused. The message names the fleet and the command to use. |
+| `skiff skipper --project PROJECT` for a project in that fleet | Refused. The message gives `skiff skipper --fleet FLEET`. |
+| `skiff ledger handoff FLEET` while project Skippers run in the fleet and no fleet Skipper runs | Refused. The message names the project Skippers. |
+
+### Takeover
+
+A takeover occurs when a project with a project Skipper comes under a running fleet Skipper:
+
+- The project joins the fleet: **Add to fleet…**, **Move to fleet…**, or a drop on the fleet.
+- **Start fleet Skipper** in a fleet where project Skippers run.
+
+The confirm names each project Skipper, its open tasks and its hand-offs. Cancel changes nothing. On the confirm, Skiff does these steps in this order:
+
+1. The ledger. Each row of the project Skipper, open or closed, gets the owner `fleet:<fleet>`. Each open hand-off to the project gets the fleet Skipper as its pane, and the fleet as its scope. A `pending` or `blocked` hand-off becomes `pending`.
+2. The daemon. `skiffd` removes the project Skipper's mark and ends the session when it is idle. A bare shell ends at once. An agent that waits for the person ends after the person answers and its turn ends. Until then, it is a plain session in its project, and the ledger refuses its changes.
+3. `projects.toml`, when the project joins the fleet.
+
+The fleet Skipper gets one line that names the project, the open tasks and the hand-offs. The panes that the project Skipper started keep running. `projects/<project>/` keeps its files, and the result paths do not change.
+
+If a step fails, do the same move again.
+
+When a project leaves the fleet, it has no Skipper. Its rows stay with the fleet Skipper.
+
+`skiff skipper --fleet FLEET` in a terminal asks the same question, with y/N. `--yes` does not ask. With no terminal and no `--yes`, the command refuses.
+
+### Rename and remove
+
+**Rename fleet…** moves the folder, the owner of the rows, the result paths under the folder, the session name and the mark in one step. The fleet Skipper gets one line.
+
+**Remove fleet…** asks first when the fleet Skipper runs. The fleet Skipper stops. Its rows stay with the owner `fleet:<fleet>`.
+
+A fleet whose Skipper runs does not dissolve when a drag leaves one project in it.
 
 ## Disk use
 
