@@ -26,7 +26,7 @@ For 15 seconds after Skiff types a start line, a second open types nothing.
 
 ## The folder
 
-The default folder is `~/skiff-agent`. Settings › Skiff agent › Folder shows the path, with Copy path. A line under the path shows only when the folder cannot be used.
+The default folder is `~/skiff-agent`. Skiff makes it when the app starts, also when the Skiff agent is off. At start, Skiff makes only the folder, the `.skiff-agent` marker and `cache/`. When you turn the agent on, setup adds its files to the same folder. Settings › Skiff agent › Folder shows the path, with Copy path. A line under the path shows only when the folder cannot be used.
 
 To use a different folder, select **Change…** in Settings › Skiff agent › Folder, or run `skiff skipper --move-to PATH`. Add `--dry-run` to see what the command would do. Both end the Skiff agent's session first, because it works in the old folder. You can also set `folder` under `[skiff_agent]` in `projects.toml` by hand.
 
@@ -42,7 +42,7 @@ The old folder keeps every file and gets `MOVED.md`. Skiff never deletes it. If 
 
 Skiff refuses a folder that is the root, the home folder, in the config folder, a project or in or above a project, or in a Git repository. An agent reads instruction files in the folders above its own, so these folders would mix with other work. Skiff also refuses an agent's own home (such as `~/.claude` or `~/.codex`) and a Hermes profile, because Skiff does not write in an agent's setup. A dot-folder such as `~/.skiff-agent` is a usual folder.
 
-Setup writes only the parts that are missing. It keeps your edits. The folder must be new, empty, or one that setup made before.
+Setup writes only the parts that are missing. It keeps your edits. The folder must be new, empty, or a Skiff folder: one with the `.skiff-agent` marker.
 
 | Path | Content |
 |---|---|
@@ -53,7 +53,7 @@ Setup writes only the parts that are missing. It keeps your edits. The folder mu
 | `results/` | Result files from child sessions. |
 | `cache/` | The [Images](Images) library: images dropped or pasted on a pane, and `images.json` with their names and pins. |
 | `ledger.db` | The task ledger. Skiff makes it on first use. |
-| `.skiff-agent` | The marker that tells setup the folder is the agent's. |
+| `.skiff-agent` | The marker that tells Skiff the folder is the agent's. Skiff writes it when it makes the folder. |
 
 Skiff keeps its copy of the skill in `skills/skiff-cli` beside `projects.toml`. Each open replaces the copy when the skill built into Skiff is different.
 
@@ -315,6 +315,8 @@ Settings › Disk use counts the files in the Skiff agent's folder:
 | Total | The whole folder. |
 
 Flush done work… shows the counts first and asks. Then it counts again and removes only the files that are on both lists. Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay. A file that no ledger row names counts as Other.
+
+If Skiff cannot make the folder, Disk use shows one line: "Skiff cannot make the folder PATH."
 
 **Auto flush** removes images older than a number of days when Skiff starts. The default is 30 days. The value is `cache_days` under `[skiff_agent]` in `projects.toml`, and 0 turns it off. Auto flush also keeps pinned images.
 
