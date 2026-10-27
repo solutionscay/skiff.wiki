@@ -1,4 +1,4 @@
-You can use the [Skiff agent](Skiff-agent), Skipper, from a phone. Connect to the computer that runs Skiff with an SSH app, for example Termius. Then use the `skiff` command in the SSH shell. You see the same sessions as in the app.
+You can use the [Skiff agent](Skiff-agent), Admiral, from a phone. Connect to the computer that runs Skiff with an SSH app, for example Termius. Then use the `skiff` command in the SSH shell. You see the same sessions as in the app.
 
 ## Before you start
 
@@ -56,25 +56,25 @@ A session has one of these states:
 | `idle` | No output for some time. The task is possibly not done. |
 | `done` | The program exited. |
 
-## Open Skipper
+## Open Admiral
 
 ```sh
 skiff skipper
 ```
 
-The phone's terminal shows Skipper's session. You can read the screen and type, as in the app.
+The phone's terminal shows Admiral's session. You can read the screen and type, as in the app.
 
-- If Skipper does not run, the command starts it first.
+- If Admiral does not run, the command starts it first.
 - If `skiffd` does not run, the command starts it too.
-- If Skipper's pane shows only a shell, the command starts the agent in it again.
+- If Admiral's pane shows only a shell, the command starts the agent in it again.
 
-To detach, push `Ctrl+\`. Skipper continues to run.
+To detach, push `Ctrl+\`. Admiral continues to run.
 
 If you push `Ctrl+C` two times in 2 seconds, Skiff holds back the second one, so the agent does not stop by accident. Push `Ctrl+C` again to send it.
 
 While you are attached, the pane in the app has the size of the phone's screen. When you detach, the pane gets its old size again. This also occurs if the SSH connection stops.
 
-A logout from SSH does not stop Skipper or `skiffd`.
+A logout from SSH does not stop Admiral or `skiffd`.
 
 To open a project Skipper, give the project:
 
@@ -82,31 +82,31 @@ To open a project Skipper, give the project:
 skiff skipper --project gesher
 ```
 
-To get Skipper's session id and not attach:
+To get Admiral's session id and not attach:
 
 ```sh
 skiff skipper --no-attach
 ```
 
-## Read Skipper's screen
+## Read Admiral's screen
 
 To read the screen and not attach, use `peek`:
 
 ```sh
-skiff peek Skipper
-skiff peek Skipper -n 40
+skiff peek Admiral
+skiff peek Admiral -n 40
 ```
 
-Use Skipper's name or the id from `skiff skipper --no-attach`. With `-n 40`, `peek` shows the last 40 lines. `peek` does not type into the session.
+Use Admiral's name or the id from `skiff skipper --no-attach`. With `-n 40`, `peek` shows the last 40 lines. `peek` does not type into the session.
 
-## Send a message to Skipper
+## Send a message to Admiral
 
-1. Read the screen with `skiff peek Skipper`.
-2. Make sure that Skipper is idle and that its input box is empty.
+1. Read the screen with `skiff peek Admiral`.
+2. Make sure that Admiral is idle and that its input box is empty.
 3. Send the message:
 
 ```sh
-skiff send Skipper "List the open tasks and their state." --enter
+skiff send Admiral "List the open tasks and their state." --enter
 ```
 
 `--enter` pushes Enter after the text.
@@ -114,7 +114,7 @@ skiff send Skipper "List the open tasks and their state." --enter
 For a long message, write it in a file on the computer. Then send the file:
 
 ```sh
-skiff send Skipper - --enter < prompt.md
+skiff send Admiral - --enter < prompt.md
 ```
 
 If the text starts with `-`, put `--` before the text.
@@ -123,7 +123,7 @@ Skiff does not keep a refused message for later. A refused send types nothing. R
 
 ## Follow the tasks in the ledger
 
-The ledger is Skipper's list of tasks. Read it with these commands:
+The ledger is Admiral's list of tasks. Read it with these commands:
 
 ```sh
 skiff ledger ls
@@ -145,7 +145,7 @@ skiff ledger show UID
 | `interrupted` | The pane started again after the send. The process of the task stopped. |
 | `gone` | The pane does not exist now. |
 
-An SSH shell is outside Skiff. In it, a `skiff ledger` command that changes a row refuses, because Skiff cannot tell you from an agent. Add `--person` to change a row yourself, for example `skiff ledger close UID --person`. Usually you ask Skipper to do it.
+An SSH shell is outside Skiff. In it, a `skiff ledger` command that changes a row refuses, because Skiff cannot tell you from an agent. Add `--person` to change a row yourself, for example `skiff ledger close UID --person`. Usually you ask Admiral to do it.
 
 To read the pane of a task, get the pane id from `skiff ledger show UID`. Then run `skiff peek` on that id.
 
@@ -169,7 +169,7 @@ skiff events
 | 1 | An error occurred. For example, no session has that name. | Do a check of the name or id with `skiff ls`. |
 | 3 | The session is `waiting`, with an approval prompt or a bell. | Attach with `skiff skipper` or `skiff attach S`. Answer the prompt. |
 | 4 | The session is `working`. | Read the screen again later. Do not send again at once. |
-| 5 | A shell, or a program that Skiff does not know, shows in the pane. | If Skipper shows a shell, run `skiff skipper`. Use `--shell` only to type a shell command. |
+| 5 | A shell, or a program that Skiff does not know, shows in the pane. | If Admiral shows a shell, run `skiff skipper`. Use `--shell` only to type a shell command. |
 | 6 | The session is `done`. Its program exited. | Start a new session. |
 | 8 | The text went to a known agent, but no turn started in 5 seconds. | Run `skiff peek S`. The text can be in the input box. |
 | 9 | The agent's input box has text, or the agent is busy. Skiff typed nothing. | Read the screen. Clear the text in the pane, or wait until the agent is not busy. |

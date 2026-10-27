@@ -7,7 +7,7 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 
 ## Tree contents
 
-- **Skiff agent row** (`.skiff-agent-row`, `app/skiffAgent.ts`) — one fixed row above the Projects head, always shown. Its session is left out of the tree below. With no session, a click or Enter starts one. See [Skiff agent](Skiff-agent).
+- **Skiff agent row** (`.skiff-agent-row`, `app/skiffAgent.ts`) — one fixed row above the Projects head, always shown. It reads the main Skipper's name: Admiral, or the name in Settings › Skippers. Its session is left out of the tree below. With no session, a click or Enter starts one. See [Skiff agent](Skiff-agent).
 - **Project Skipper** (`projectSkipperOf()` in `app/skiffAgent.ts`) — a Skipper for one project, in that project's folder. It is the first row in its project block and reads "Skipper", with the counts of the tasks it owns. Everywhere else it reads "Skipper · <project>". Its session name is `<project> Skipper`, and it has no Rename. See [Skiff agent › Project Skippers](Skiff-agent#project-skippers).
 - **Fleet Skipper** (`fleetSkipperOf()` in `app/skiffAgent.ts`) — a Skipper for all the projects of one fleet. It is the first row under its fleet head and reads "Skipper", with the counts of the tasks it owns. Everywhere else it reads "Skipper · <fleet>". Its session name is `<fleet> Skipper`, and it has no Rename. While it runs, no project of its fleet has a project Skipper. See [Skiff agent › Fleet Skippers](Skiff-agent#fleet-skippers).
 - **Takeover** (`fleet::takeover()` in `skiff-client`) — a project with a project Skipper comes under a running fleet Skipper. After one confirm, the fleet Skipper owns the project Skipper's rows, and the project Skipper ends when it is idle.

@@ -229,7 +229,7 @@ It runs every `skiff send` check and exits with the same code. Then it records t
 
 ### Ledger owner
 
-`add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse a caller that does not own the row: the Skiff agent's session that owns the ledger for the Skipper's rows, the project Skipper for its project's rows, or the fleet Skipper for the rows of `fleet:<fleet>`. A fleet Skipper's `add --pane` and `update --pane` refuse a pane outside its fleet. A project Skipper that a fleet Skipper took over is refused. The refusal names the owner and its socket and exits with code 1. A shell pane in Skiff can change rows. A shell outside Skiff, such as an SSH login, needs `--person`. See [Skiff agent › The owner](Skiff-agent#the-owner).
+`add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse a caller that does not own the row: the Skiff agent's session that owns the ledger for Admiral's rows, the project Skipper for its project's rows, or the fleet Skipper for the rows of `fleet:<fleet>`. A fleet Skipper's `add --pane` and `update --pane` refuse a pane outside its fleet. A project Skipper that a fleet Skipper took over is refused. The refusal names the owner and its socket and exits with code 1. A shell pane in Skiff can change rows. A shell outside Skiff, such as an SSH login, needs `--person`. See [Skiff agent › The owner](Skiff-agent#the-owner).
 
 ## Configuration commands
 

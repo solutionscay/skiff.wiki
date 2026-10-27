@@ -1,4 +1,4 @@
-The Skiff agent is one agent session in a folder of its own. It sends tasks to sessions in your Skiff projects, follows them, and reports the results to you. Its default name is Skipper. A project can also have a Skipper of its own. See [Project Skippers](#project-skippers).
+The Skiff agent is one agent session in a folder of its own. It sends tasks to sessions in your Skiff projects, follows them, and reports the results to you. It is the main Skipper. Its default name is Admiral. A project can also have a Skipper of its own. See [Project Skippers](#project-skippers).
 
 Its row is always at the top of the tree. No Skipper starts by itself: the first click on the row starts it. Settings › Skippers sets its name, its agent and model, and whether it continues its last conversation after a restore.
 
@@ -7,10 +7,10 @@ Its row is always at the top of the tree. No Skipper starts by itself: the first
 | Row | Content |
 |---|---|
 | Folder | The path, with Copy path, Show in file manager and Change…. See [The folder](#the-folder). |
-| Name | The Skipper's name. The default is Skipper. |
+| Name | The main Skipper's name. The default is Admiral. A stored name `Skipper` is the old default and also shows as Admiral. Project and fleet Skipper names keep `Skipper`, for example `gesher Skipper`. |
 | Agent | The agent, then the model. An empty model is the agent's default. A custom agent takes its model in its command. A change applies at the next start. |
 | Continue on restore | The continue line and its switch. |
-| Project and fleet Skippers › Agent | One agent and model for project and fleet Skippers. The default is Same as Skipper. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper. |
+| Project and fleet Skippers › Agent | One agent and model for project and fleet Skippers. The default is Same as Admiral. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper. |
 | Instructions | One file per Skipper. See [Instructions](#instructions). |
 
 The keys are `name`, `agent`, `model`, `continue_on_restore`, `project_agent` and `project_model` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
@@ -21,13 +21,13 @@ Each Skipper reads one file that you own. Skiff writes it once from a template a
 
 | Scope | File | Read by |
 |---|---|---|
-| Skipper, and every Skipper | `AGENTS.md` | The Skipper, from its folder. A fleet Skipper, from the folder above its own. A project Skipper, on its first message. |
+| Admiral, and every Skipper | `AGENTS.md` | Admiral, from its folder. A fleet Skipper, from the folder above its own. A project Skipper, on its first message. |
 | A fleet | `fleets/<fleet>/SKIPPER.md` | The fleet Skipper, on its first message. |
 | A project | `projects/<project>/SKIPPER.md` | The project Skipper, on its first message. |
 
 `AGENTS.md` is the base of every Skipper. A `SKIPPER.md` holds only the section for its fleet or project. The first message of a project or fleet Skipper is: "Read `~/skiff-agent/AGENTS.md`, then `<folder>/SKIPPER.md`. `SKIPPER.md` wins where the two differ. Then do the First steps." The fleet file names no project. The fleet Skipper reads its projects from `skiff projects --json` at the start of each turn.
 
-The table lists the Skipper, then each fleet, then each open project, in tree order. The head shows the number of files and of edited files. Each row has a status:
+The table lists Admiral, then each fleet, then each open project, in tree order. The head shows the number of files and of edited files. Each row has a status:
 
 | Status | Meaning |
 |---|---|
@@ -86,7 +86,7 @@ Setup writes only the parts that are missing. It keeps your edits. The folder mu
 
 | Path | Content |
 |---|---|
-| `AGENTS.md` | The Skipper's instructions, with its name, and the base of every Skipper. See [Instructions](#instructions). |
+| `AGENTS.md` | Admiral's instructions, with its name, and the base of every Skipper. See [Instructions](#instructions). |
 | `CLAUDE.md`, `GEMINI.md` | Links to `AGENTS.md`. |
 | `.agents/skills/skiff-cli` | A link to Skiff's copy of the `skiff-cli` skill. |
 | `.claude` | A link to `.agents`, for Claude Code's skills. |
@@ -141,9 +141,9 @@ Skiff closes work by itself when every task in it is `done` and reported. This a
 
 ### The owner
 
-Each row has an owner: the Skipper, a project for a project Skipper's rows, or `fleet:<fleet>` for a fleet Skipper's rows. Only the owner can change a row. The Skipper's rows belong to the Skiff agent's session that owns the ledger. A project's rows belong to its project Skipper, and a fleet's rows to its fleet Skipper. A project or fleet Skipper can also set the state and result of a hand-off that it got.
+Each row has an owner: Admiral, a project for a project Skipper's rows, or `fleet:<fleet>` for a fleet Skipper's rows. Only the owner can change a row. Admiral's rows belong to the Skiff agent's session that owns the ledger. A project's rows belong to its project Skipper, and a fleet's rows to its fleet Skipper. A project or fleet Skipper can also set the state and result of a hand-off that it got.
 
-The rest of this section names the Skipper's rows. `add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse other callers. The refusal names the owner and its socket. `ls` and `show` work from anywhere.
+The rest of this section names Admiral's rows. `add`, `send`, `update`, `report`, `close`, `reopen`, `prune` and `rm` refuse other callers. The refusal names the owner and its socket. `ls` and `show` work from anywhere.
 
 A shell pane in Skiff is a person, so it can change rows. A shell outside Skiff, such as a plain terminal or an SSH login, has no `SKIFF_SESSION`. Skiff cannot tell a person there from an agent, so it refuses that shell too. A person there adds `--person`. Inside Skiff, `--person` has no effect.
 
@@ -187,9 +187,9 @@ Each row goes in the section of its work, as `skiff ledger ls` gives it in `buck
 
 A click on a row opens its pane or its result. The panel does not change the ledger. Only the agent changes rows.
 
-Ctrl+Shift+Right from Skipper's pane gives the keys to the panel. Ctrl+Shift+Up/Down, or the plain arrows, light a row. Enter or Ctrl+Shift+Enter opens the lit row. Ctrl+Shift+Left or Esc gives the keys back to the pane.
+Ctrl+Shift+Right from Admiral's pane gives the keys to the panel. Ctrl+Shift+Up/Down, or the plain arrows, light a row. Enter or Ctrl+Shift+Enter opens the lit row. Ctrl+Shift+Left or Esc gives the keys back to the pane.
 
-The panel also shows beside a project Skipper's pane and a fleet Skipper's pane. The filter in its head shows all projects, one fleet, or one project. The Skipper's panel opens on all. A fleet Skipper's panel opens on its fleet. A project Skipper's panel opens on its project. A fleet shows its Skipper's rows, the hand-offs to it, and the rows of its projects. A hand-off shows under its plan with the project's letters, and its tasks show one step in. A hand-off to a fleet shows the fleet's letters with no color. Its tasks show their project's letters.
+The panel also shows beside a project Skipper's pane and a fleet Skipper's pane. The filter in its head shows all projects, one fleet, or one project. Admiral's panel opens on all. A fleet Skipper's panel opens on its fleet. A project Skipper's panel opens on its project. A fleet shows its Skipper's rows, the hand-offs to it, and the rows of its projects. A hand-off shows under its plan with the project's letters, and its tasks show one step in. A hand-off to a fleet shows the fleet's letters with no color. Its tasks show their project's letters.
 
 Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. The fold slides in 180 ms. Skiff keeps the fold on this computer.
 
@@ -222,7 +222,7 @@ A line for a pending task looks like this:
 [watch] pane reviewer 3f2a9c1b is idle: task 7c2e91ab is pending: skiff ledger send 7c2e91ab --enter. Read it, then mark it seen.
 ```
 
-Each line goes to the Skipper that owns the task: the Skipper, or a project Skipper.
+Each line goes to the Skipper that owns the task: Admiral, or a project or fleet Skipper.
 
 Lines that wait are joined into one line. A newer fact for a pane replaces an older one. An idle line is dropped when its pane works or waits again.
 
@@ -259,7 +259,7 @@ After a wake, the watcher waits for a turn to start. If no turn starts, it logs 
 
 A project Skipper is a Skipper for one project. It works in the project's folder and sends tasks only through `skiff`.
 
-In the project menu, select **Start project Skipper**. A hand-off from the Skipper also starts one when none runs. Settings › Skippers › Project and fleet Skippers selects the agent and model that project and fleet Skippers run.
+In the project menu, select **Start project Skipper**. A hand-off from Admiral also starts one when none runs. Settings › Skippers › Project and fleet Skippers selects the agent and model that project and fleet Skippers run.
 
 While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**.
 
@@ -269,7 +269,7 @@ A project in a fleet whose fleet Skipper runs has no project Skipper. Its menu h
 
 Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `skiff send` finds it. Skiff makes this name, so a project Skipper has no Rename. In its project block it is the first row and reads "Skipper". Everywhere else it reads "Skipper · gesher": the pane header, the window title, group headers, the Ledger, search and Mission control.
 
-The Skipper gives work to a project Skipper with `skiff ledger handoff PROJECT TASK`. The command adds a hand-off row, starts the project Skipper if none runs, and sends it the task. A busy project Skipper keeps the row `pending`, and the watcher names it when the project Skipper is idle. The project Skipper adds its own tasks under the hand-off with `--parent UID`, and reports with `skiff ledger update UID --state done --result PATH`. A project Skipper cannot hand off. See [CLI](CLI#skiff-agent-commands).
+Admiral gives work to a project Skipper with `skiff ledger handoff PROJECT TASK`. The command adds a hand-off row, starts the project Skipper if none runs, and sends it the task. A busy project Skipper keeps the row `pending`, and the watcher names it when the project Skipper is idle. The project Skipper adds its own tasks under the hand-off with `--parent UID`, and reports with `skiff ledger update UID --state done --result PATH`. A project Skipper cannot hand off. See [CLI](CLI#skiff-agent-commands).
 
 ## Fleet Skippers
 
@@ -286,7 +286,7 @@ The fleet menu also has **Hide projects**. It hides the project rows of the flee
 | Folder | `fleets/<fleet>/` in the Skiff agent's folder, with `SKIPPER.md` and `results/`. The session starts there. |
 | Row owner | `fleet:<fleet>` |
 | Session name | `<fleet> Skipper`, for example `Harbor Skipper` |
-| Agent | The agent and model that Settings › Skippers names for project and fleet Skippers, else the Skipper's agent |
+| Agent | The agent and model that Settings › Skippers names for project and fleet Skippers, else Admiral's agent |
 | In the tree | The first row under its fleet head. It reads "Skipper". |
 | Everywhere else | "Skipper · Harbor": the pane header, the window title, the Ledger and search. In Mission control, it is the first screen in its fleet's lane. |
 
@@ -298,7 +298,7 @@ The scope is the fleet as `projects.toml` has it now. The ledger refuses a fleet
 
 Open tasks in a project that left the fleet stay with the fleet Skipper.
 
-The Skipper gives work to a fleet Skipper with `skiff ledger handoff FLEET TASK`. A name that is a project and a fleet is refused. Then use `project:NAME` or `fleet:NAME`.
+Admiral gives work to a fleet Skipper with `skiff ledger handoff FLEET TASK`. A name that is a project and a fleet is refused. Then use `project:NAME` or `fleet:NAME`.
 
 ### One Skipper per project
 
@@ -341,7 +341,7 @@ A fleet whose Skipper runs does not dissolve when a drag leaves one project in i
 
 ## Task types
 
-Settings › Task types names the agent and the model that Skipper starts for each kind of task. Skipper picks the type and runs `skiff new --type TYPE`. Skiff reads no task text.
+Settings › Task types names the agent and the model that Admiral starts for each kind of task. Admiral picks the type and runs `skiff new --type TYPE`. Skiff reads no task text.
 
 | Column | Content |
 |---|---|
@@ -394,7 +394,7 @@ If Skiff cannot make the folder, Disk use shows one line: "Skiff cannot make the
 
 > **Draft for v2.** This section describes features that are not released yet.
 
-On a Host, the Skipper runs on the server, in a folder on the server. Settings › Skippers and Settings › Task types show that Host's settings and files, with the Host's name under the head. **Change…** opens a folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
+On a Host, Admiral runs on the server, in a folder on the server. Settings › Skippers and Settings › Task types show that Host's settings and files, with the Host's name under the head. **Change…** opens a folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
 
 ## Runs apart from the login
 

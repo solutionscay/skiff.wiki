@@ -8,6 +8,6 @@ Reference material for contributors, alongside the [README](https://github.com/s
 - [skiffd](skiffd): session lifetime, workspace restore, daemon updates, file paths, and development use.
 - [Skiff CLI](CLI): terminal, group, daemon, and Skiff agent commands for `skiffd`.
 - [Skiff agent](Skiff-agent): the coordinator session, its folder, the task ledger, project Skippers, and the watcher.
-- [Remote control](Remote-control): use Skipper from a phone over SSH, for example with Termius.
+- [Remote control](Remote-control): use Admiral from a phone over SSH, for example with Termius.
 - [Hosts](Hosts) (draft for v2): run sessions on a server over SSH. Add the server, fix the checks, install Skiff there.
 - [Worktrees](Worktrees) (draft for v2): new worktrees from a branch with no worktree, and the From list.
