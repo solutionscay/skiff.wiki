@@ -37,6 +37,7 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 | `skiff new [--name NAME] [--cwd DIR]` | Start a shell session. |
 | `skiff new -- CMD [ARGS...]` | Start a program in a terminal. |
 | `skiff new --agent ID [--name NAME]` | Start an installed agent. Use `skiff agents` to list IDs. |
+| `skiff new --type TYPE [--model MODEL] [--cwd DIR]` | Start a [task type](Skiff-agent#task-types): its agent, its model and its instruction file. A type whose agent cannot take its file exits 1 and starts nothing. |
 | `skiff send SESSION TEXT [--enter]` | Type text into a terminal. `--enter` sends Enter after the text. |
 | `skiff send SESSION - --enter < FILE` | Send standard input to a terminal. |
 | `skiff peek SESSION [-n LINES]` | Print the terminal screen. `-n` includes recent history. |
@@ -234,7 +235,7 @@ It runs every `skiff send` check and exits with the same code. Then it records t
 
 | Command | Description |
 |---|---|
-| `skiff agents [--json]` | List known agents and whether each is installed and enabled. |
+| `skiff agents [--json]` | List known agents and whether each is installed and enabled, then the task types with the size of each instruction file and the command each one starts. |
 | `skiff projects [--json]` | List projects from `projects.toml`. This command does not need a running daemon. |
 
 ## Open with commands

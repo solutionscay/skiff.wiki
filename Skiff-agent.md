@@ -52,6 +52,7 @@ Setup writes only the parts that are missing. It keeps your edits. The folder mu
 | `.claude` | A link to `.agents`, for Claude Code's skills. |
 | `results/` | Result files from child sessions. |
 | `cache/` | The [Images](Images) library: images dropped or pasted on a pane, and `images.json` with their names and pins. |
+| `types/` | One instruction file per [task type](#task-types): `types/<type>.md`. Edit in Settings › Task types makes it. |
 | `ledger.db` | The task ledger. Skiff makes it on first use. |
 | `.skiff-agent` | The marker that tells Skiff the folder is the agent's. Skiff writes it when it makes the folder. |
 
@@ -299,6 +300,37 @@ When a project leaves the fleet, it has no Skipper. Its rows stay with the fleet
 **Remove fleet…** asks first when the fleet Skipper runs. The fleet Skipper stops. Its rows stay with the owner `fleet:<fleet>`.
 
 A fleet whose Skipper runs does not dissolve when a drag leaves one project in it.
+
+## Task types
+
+Settings › Task types names the agent and the model that Skipper starts for each kind of task. Skipper picks the type and runs `skiff new --type TYPE`. Skiff reads no task text.
+
+| Column | Content |
+|---|---|
+| TYPE | The name: lowercase letters, digits and `-`. |
+| AGENT | An agent from Settings › Agents. |
+| MODEL | Empty: the agent's default. A custom agent takes its model in its command. |
+| INSTRUCTIONS | The size of the type's instruction file, or none. Then **Edit**. |
+| COMMAND | The command line the type starts, or the row's error. |
+
+Each type has one instruction file, `types/<type>.md` in the agent folder. You own the text. Skiff owns the name:
+
+- **Edit** opens the file as Settings › Open with › Text files says. When there is no file, Edit first writes one line, `# <type>`. That line alone counts as none.
+- An empty file is none. To remove the instructions, empty the file.
+- A rename of the type renames the file. A remove of the type keeps the file, and a new type with the same name finds it again.
+
+The agent gets the file when the type starts. The file adds to the agent's own prompt. The project's `AGENTS.md` or `CLAUDE.md` still applies, and Skiff writes nothing into the project or the agent's config.
+
+| Agent | How it gets the file |
+|---|---|
+| claude | `--append-system-prompt-file <file>` |
+| codex | `-c developer_instructions=<text of the file>`. 64 KiB at most. |
+| grok | `--rules <text of the file>`. 64 KiB at most. |
+| opencode | `OPENCODE_CONFIG_CONTENT='{"instructions":["<file>"]}'`. opencode adds it to the `instructions` of its own config. |
+| kimi | `--agent-file <wrapper>`. Skiff writes the wrapper in `cache/types/`: kimi's own prompt, then the file. |
+| gemini, hermes, custom agents | None. The COMMAND cell shows "gemini cannot take an instruction file. Empty the file or change the agent." `skiff new --type` exits 1 and starts nothing. |
+
+The COMMAND cell shows the flag and the file, not the text. A type with no file starts the plain command.
 
 ## Disk use
 
