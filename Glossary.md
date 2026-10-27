@@ -37,6 +37,15 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 - **Maximize** (`S.maximized`, `modes.ts`) — only the focused pane shows, with the same chrome hidden. Ctrl+Shift+Up/Down step to the next or previous pane of the view and maximize it in its place; Ctrl+Shift+Left/Right do nothing. Going to another view ends it. Maximize hides the Ledger panel. Pressed again after focus mode, it goes back to focus mode.
 - **Mission control** (`#mission-control`, `workspace/missionControl.ts`, `missionMotion.ts`) — a board over the whole window with every session's screen, read-only text from `skiffd`. One lane per fleet, in tree order; projects in no fleet share a lane named Projects. Each project's part of a lane takes its project theme. Ctrl+Shift+A opens it with the focused session lit. A fleet head does not open it. The lit screen (`.mission-tile.lit`) is the one Enter, a click or Ctrl+Shift+Enter acts on. The search cell holds Running / All: Running (the default) shows only sessions that work or wait, and the choice is stored in `[appearance] mission_filter`. While it is open, it holds the keys as a dialog does. See [Mission control](Mission-control).
 
+## Hosts (v2)
+
+> **Draft for v2.** These terms come from the Host contract, `docs/v2/Host-API.md` on the `v2/m0-host-contract` branch. That file stays the contract until v2 graduates. See [Hosts](Hosts).
+
+- **Host** (`HostId` in `crates/skiff-host-api`) — the machine and account that own host-scoped data: projects, fleets, worktrees, Git, files and images, sessions and groups, the ledger, Skipper, task types and agents. Its opaque `HostId` is its durable identity. It never comes from a hostname, an endpoint, a socket or a PID. If data would differ on another Host, it comes from that Host.
+- **Endpoint** (`Endpoint` in `crates/skiff-host-api`) — a way to reach a Host: `Local { socket }` or `Ssh { hostname, account, port, socket }`. A Host can have more than one endpoint.
+- **Selected Host** — the one Host whose data an app window shows. A window shows no data from other Hosts.
+- **Capability** (`Capability` in `crates/skiff-host-api`) — `{ name, version }`, the major contract of one feature, written `name@version`, for example `sessions@1` or `session_terminal@1`. The app shows a feature only when the Host has its capability. Unknown names and majors are kept as metadata and ignored, unless an operation needs them.
+
 ## Keyboard concepts
 
 - **Region** — one of the Tab stops F6/Shift+F6 cycle through: the tree and the terminal. The + and ⋯ buttons are not stops; their actions are in the Ctrl+Shift+M menus. A keyboard-navigation concept, not a visual container — the tree is one region even though it holds fleets, projects, worktrees, groups, and sessions.
