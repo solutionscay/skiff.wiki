@@ -102,9 +102,11 @@ New session on a Host opens a menu of folders on that Host: the focused session'
 
 ## Skipper and agents on a Host
 
-Settings › Agents and Settings › Skiff agent show the settings of the Host in the window. Changes go to that Host. A Host with an older Skiff shows them read-only.
+Settings › Agents, Settings › Skippers and Settings › Task types show the settings of the Host in the window. Changes go to that Host. A Host with an older Skiff shows them read-only.
 
 - The Skipper runs on the Host, in a folder on the Host. **Change…** opens the folder picker with **Use this folder**.
+- **Edit** on an instruction file copies the Host's file to `hosts/<host>/skiff-agent/<same path>` beside `projects.toml` on this computer, and opens the copy in an app as Settings › Open with › Text files says. When Text files opens in the peek, the copy opens in the default app: the peek runs on the Host. Each save of the copy goes back to the Host. When the file changed on the Host after Edit copied it, the Host refuses the save. The copy stays, and the row shows one line: "Changed on <host> after you opened it. Your copy was not sent. Edit opens the file on <host> again."
+- **Reset…** runs on the Host. A Host whose Skiff cannot send its files shows the Instructions rows with their status and no buttons.
 - When the Skipper does not run, its row shows **Start Skipper**.
 - **Start project Skipper** shows when the Host's Skiff can start one.
 - **Start fleet Skipper** shows when the Host's Skiff can start one. The fleet Skipper, its takeover of project Skippers, and Rename fleet… run on that Host: its `projects.toml`, its ledger and its `skiffd`. A Host with an older Skiff has no fleet Skippers. Its fleet menu has no fleet Skipper items.

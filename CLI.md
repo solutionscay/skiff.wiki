@@ -151,9 +151,9 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 |---|---|
 | `skiff skipper` | Attach to the Skiff agent. If it does not run, start it first. Press `Ctrl+\` to detach. The agent keeps running. |
 | `skiff skipper --no-attach` | Find or start the Skiff agent, then print its session ID. |
-| `skiff skipper --project PROJECT` | Attach to the project Skipper of `PROJECT`. If it does not run, start it in the project's folder with `SKIPPER.md` as its first message. Needs Settings › Skiff agent › Project and fleet Skippers. Refused when the project's fleet has a fleet Skipper. |
-| `skiff skipper --fleet FLEET [--yes]` | Attach to the fleet Skipper of `FLEET`. If it does not run, start it in `fleets/<fleet>/` with `SKIPPER.md` as its first message. When project Skippers run in the fleet, the command names them and asks y/N; the fleet Skipper then takes them over. `--yes` does not ask. See [Skiff agent › Fleet Skippers](Skiff-agent#fleet-skippers). |
-| `skiff skipper --move-to PATH [--empty] [--dry-run]` | Move the Skiff agent's folder, as Settings › Skiff agent › Folder › Change… does. A relative `PATH` is resolved against this shell's folder. `--empty` sets up a new ledger in place of a copy. `--dry-run` shows the preview and changes nothing. The command asks before it changes the folder, so it needs a terminal. See [Skiff agent › The folder](Skiff-agent#the-folder). |
+| `skiff skipper --project PROJECT` | Attach to the project Skipper of `PROJECT`. If it does not run, start it in the project's folder. Its first message names `AGENTS.md` and `SKIPPER.md`. Refused when the project's fleet has a fleet Skipper. |
+| `skiff skipper --fleet FLEET [--yes]` | Attach to the fleet Skipper of `FLEET`. If it does not run, start it in `fleets/<fleet>/`. Its first message names `AGENTS.md` and `SKIPPER.md`. When project Skippers run in the fleet, the command names them and asks y/N; the fleet Skipper then takes them over. `--yes` does not ask. See [Skiff agent › Fleet Skippers](Skiff-agent#fleet-skippers). |
+| `skiff skipper --move-to PATH [--empty] [--dry-run]` | Move the Skiff agent's folder, as Settings › Skippers › Folder › Change… does. A relative `PATH` is resolved against this shell's folder. `--empty` sets up a new ledger in place of a copy. `--dry-run` shows the preview and changes nothing. The command asks before it changes the folder, so it needs a terminal. See [Skiff agent › The folder](Skiff-agent#the-folder). |
 | `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
 | `skiff ledger add --pane PANE --task TEXT [options]` | Add a task. It prints the row ID, the uid, and the result path. |
 | `skiff ledger add --pane PANE --task TEXT --send [--enter]` | Add the task as `pending` and send it at once, as `ledger send` does. |
@@ -169,11 +169,11 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff ledger prune [--older-than AGE] [--yes]` | Remove closed work and its tasks. The default age is `7d`. Without `--yes`, print the rows and change nothing. |
 | `skiff ledger rm ID` | Remove one row now. Its result file stays. For complete work, use `close`, then `prune`. |
 
-`skiff skipper` reads `[skiff_agent]` in `projects.toml`. The Skiff agent must be on in Settings › Skiff agent. The command does these steps:
+`skiff skipper` reads `[skiff_agent]` in `projects.toml`. The command does these steps:
 
 1. It connects to `skiffd`. If no daemon runs, it starts one, as the app does. A lock beside the socket lets only one `skiff skipper` start the daemon.
 2. It finds the Skiff agent's session. `skiffd` marks that session, so the app and the CLI find the same one. Two calls at the same time start one session.
-3. If no session runs, it sets up the folder and starts the configured agent with the configured name.
+3. If no session runs, it sets up the folder and starts the configured agent and model with the configured name.
 4. If the session is a bare shell, it starts the agent again. When Settings continues on restore, the agent continues its last conversation. Otherwise it starts a new one.
 5. It starts `skiff watch` for the session, unless a watcher already runs for this daemon.
 6. It attaches, unless you give `--no-attach`.

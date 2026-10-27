@@ -1,6 +1,46 @@
 The Skiff agent is one agent session in a folder of its own. It sends tasks to sessions in your Skiff projects, follows them, and reports the results to you. Its default name is Skipper. A project can also have a Skipper of its own. See [Project Skippers](#project-skippers).
 
-Turn it on in Settings › Skiff agent. Settings also selects the agent it runs, its name, and whether it continues its last conversation after a restore.
+Its row is always at the top of the tree. No Skipper starts by itself: the first click on the row starts it. Settings › Skippers sets its name, its agent and model, and whether it continues its last conversation after a restore.
+
+## Settings › Skippers
+
+| Row | Content |
+|---|---|
+| Folder | The path, with Copy path, Show in file manager and Change…. See [The folder](#the-folder). |
+| Name | The Skipper's name. The default is Skipper. |
+| Agent | The agent, then the model. An empty model is the agent's default. A custom agent takes its model in its command. A change applies at the next start. |
+| Continue on restore | The continue line and its switch. |
+| Project and fleet Skippers › Agent | One agent and model for project and fleet Skippers. The default is Same as Skipper. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper. |
+| Instructions | One file per Skipper. See [Instructions](#instructions). |
+
+The keys are `name`, `agent`, `model`, `continue_on_restore`, `project_agent` and `project_model` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
+
+## Instructions
+
+Each Skipper reads one file that you own. Skiff writes it once from a template and never writes over your edit.
+
+| Scope | File | Read by |
+|---|---|---|
+| Skipper, and every Skipper | `AGENTS.md` | The Skipper, from its folder. A fleet Skipper, from the folder above its own. A project Skipper, on its first message. |
+| A fleet | `fleets/<fleet>/SKIPPER.md` | The fleet Skipper, on its first message. |
+| A project | `projects/<project>/SKIPPER.md` | The project Skipper, on its first message. |
+
+`AGENTS.md` is the base of every Skipper. A `SKIPPER.md` holds only the section for its fleet or project. The first message of a project or fleet Skipper is: "Read `~/skiff-agent/AGENTS.md`, then `<folder>/SKIPPER.md`. `SKIPPER.md` wins where the two differ. Then do the First steps." The fleet file names no project. The fleet Skipper reads its projects from `skiff projects --json` at the start of each turn.
+
+The table lists the Skipper, then each fleet, then each open project, in tree order. The head shows the number of files and of edited files. Each row has a status:
+
+| Status | Meaning |
+|---|---|
+| none | There is no file. |
+| template | The file is what Skiff last wrote. |
+| edited | You changed the file. |
+| edited · template changed | You changed the file, and the template is newer than Skiff's last write. |
+
+Skiff keeps the hash of each file as it last wrote it, in the `.skiff-agent` marker. A file that Skiff did not write and that is not the template shows edited · template changed.
+
+- **Edit** opens the file as Settings › Open with › Text files says. When there is no file, Edit writes it from the template first, with its folder. In the peek, Settings closes, and it opens again on the Skippers tab when the peek ends. With an app, the status updates when you come back to Skiff.
+- **Reset…** shows on an edited file only. It asks first, with the file's date and size. Reset writes the template again and keeps the old file as `<name>.bak`. The next reset replaces the `.bak`. A running Skipper reads the file at its next start.
+- At a Skipper's next start, Skiff writes again each of its files whose status is template, so a new template reaches them. An edited file stays as it is.
 
 ## Open it
 
@@ -26,9 +66,9 @@ For 15 seconds after Skiff types a start line, a second open types nothing.
 
 ## The folder
 
-The default folder is `~/skiff-agent`. Skiff makes it when the app starts, also when the Skiff agent is off. At start, Skiff makes only the folder, the `.skiff-agent` marker and `cache/`. When you turn the agent on, setup adds its files to the same folder. Settings › Skiff agent › Folder shows the path, with Copy path. A line under the path shows only when the folder cannot be used.
+The default folder is `~/skiff-agent`. Skiff makes it when the app starts. At start, Skiff makes only the folder, the `.skiff-agent` marker and `cache/`. The first start of a Skipper adds its files to the same folder. Settings › Skippers › Folder shows the path, with Copy path. A line under the path shows only when the folder cannot be used.
 
-To use a different folder, select **Change…** in Settings › Skiff agent › Folder, or run `skiff skipper --move-to PATH`. Add `--dry-run` to see what the command would do. Both end the Skiff agent's session first, because it works in the old folder. You can also set `folder` under `[skiff_agent]` in `projects.toml` by hand.
+To use a different folder, select **Change…** in Settings › Skippers › Folder, or run `skiff skipper --move-to PATH`. Add `--dry-run` to see what the command would do. Both end the Skiff agent's session first, because it works in the old folder. You can also set `folder` under `[skiff_agent]` in `projects.toml` by hand.
 
 The folder at the new path decides what Skiff does:
 
@@ -46,7 +86,7 @@ Setup writes only the parts that are missing. It keeps your edits. The folder mu
 
 | Path | Content |
 |---|---|
-| `AGENTS.md` | The agent's instructions, with its name. Edit this file. |
+| `AGENTS.md` | The Skipper's instructions, with its name, and the base of every Skipper. See [Instructions](#instructions). |
 | `CLAUDE.md`, `GEMINI.md` | Links to `AGENTS.md`. |
 | `.agents/skills/skiff-cli` | A link to Skiff's copy of the `skiff-cli` skill. |
 | `.claude` | A link to `.agents`, for Claude Code's skills. |
@@ -54,7 +94,7 @@ Setup writes only the parts that are missing. It keeps your edits. The folder mu
 | `cache/` | The [Images](Images) library: images dropped or pasted on a pane, and `images.json` with their names and pins. |
 | `types/` | One instruction file per [task type](#task-types): `types/<type>.md`. Edit in Settings › Task types makes it. |
 | `ledger.db` | The task ledger. Skiff makes it on first use. |
-| `.skiff-agent` | The marker that tells Skiff the folder is the agent's. Skiff writes it when it makes the folder. |
+| `.skiff-agent` | The marker that tells Skiff the folder is the agent's, and the hash of each instruction file as Skiff last wrote it. Skiff writes it when it makes the folder. |
 
 Skiff keeps its copy of the skill in `skills/skiff-cli` beside `projects.toml`. Each open replaces the copy when the skill built into Skiff is different.
 
@@ -219,12 +259,11 @@ After a wake, the watcher waits for a turn to start. If no turn starts, it logs 
 
 A project Skipper is a Skipper for one project. It works in the project's folder and sends tasks only through `skiff`.
 
-1. Turn on **Settings › Skiff agent › Project and fleet Skippers**. It is off by default. The same block selects the agent that project Skippers and fleet Skippers run.
-2. In the project menu, select **Start project Skipper**.
+In the project menu, select **Start project Skipper**. A hand-off from the Skipper also starts one when none runs. Settings › Skippers › Project and fleet Skippers selects the agent and model that project and fleet Skippers run.
 
-While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**. These show also when the Project and fleet Skippers switch is off.
+While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**.
 
-A new project Skipper gets `SKIPPER.md` as its first message. Its `SKIPPER.md` and its results are in `projects/<project>/` in the Skiff agent's folder.
+A new project Skipper starts in the project's folder. Its first message names `AGENTS.md` and its `SKIPPER.md`. Its `SKIPPER.md` and its results are in `projects/<project>/` in the Skiff agent's folder. See [Instructions](#instructions).
 
 A project in a fleet whose fleet Skipper runs has no project Skipper. Its menu has **Open fleet Skipper** in place of Start project Skipper. See [Fleet Skippers](#fleet-skippers).
 
@@ -236,8 +275,7 @@ The Skipper gives work to a project Skipper with `skiff ledger handoff PROJECT T
 
 A fleet Skipper is a Skipper for all the projects of one fleet. It sends tasks to panes in any project of its fleet. It does not hand off.
 
-1. Turn on **Settings › Skiff agent › Project and fleet Skippers**.
-2. In the fleet menu, select **Start fleet Skipper**. The fleet head's ⋯, a right-click on the head and Ctrl+Shift+M open the fleet menu.
+In the fleet menu, select **Start fleet Skipper**. The fleet head's ⋯, a right-click on the head and Ctrl+Shift+M open the fleet menu.
 
 While one runs, the fleet menu has **Open fleet Skipper** and **Stop fleet Skipper…**.
 
@@ -248,11 +286,11 @@ The fleet menu also has **Hide projects**. It hides the project rows of the flee
 | Folder | `fleets/<fleet>/` in the Skiff agent's folder, with `SKIPPER.md` and `results/`. The session starts there. |
 | Row owner | `fleet:<fleet>` |
 | Session name | `<fleet> Skipper`, for example `Harbor Skipper` |
-| Agent | The agent that Settings names for project Skippers, else the Skipper's agent |
+| Agent | The agent and model that Settings › Skippers names for project and fleet Skippers, else the Skipper's agent |
 | In the tree | The first row under its fleet head. It reads "Skipper". |
 | Everywhere else | "Skipper · Harbor": the pane header, the window title, the Ledger and search. In Mission control, it is the first screen in its fleet's lane. |
 
-The scope is the fleet as `projects.toml` has it now. The ledger refuses a fleet Skipper's `add --pane` and `update --pane` when the pane is in a project outside the fleet. When a project joins or leaves the fleet, Skiff writes `SKIPPER.md` again, and the fleet Skipper gets one line:
+The scope is the fleet as `projects.toml` has it now. The ledger refuses a fleet Skipper's `add --pane` and `update --pane` when the pane is in a project outside the fleet. When a project joins or leaves the fleet, the fleet Skipper gets one line:
 
 ```
 [watch] Harbor changed: harbor-cli joined. Read SKIPPER.md again.
@@ -356,7 +394,7 @@ If Skiff cannot make the folder, Disk use shows one line: "Skiff cannot make the
 
 > **Draft for v2.** This section describes features that are not released yet.
 
-On a Host, the Skipper runs on the server, in a folder on the server. Settings › Skiff agent shows that Host's settings. **Change…** opens a folder picker on the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
+On a Host, the Skipper runs on the server, in a folder on the server. Settings › Skippers and Settings › Task types show that Host's settings and files, with the Host's name under the head. **Change…** opens a folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
 
 ## Runs apart from the login
 
