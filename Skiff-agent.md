@@ -1,13 +1,14 @@
 The Skiff agent is one agent session in a folder of its own. It sends tasks to sessions in your Skiff projects, follows them, and reports the results to you. It is the main Skipper. Its default name is Admiral. A project can also have a Skipper of its own. See [Project Skippers](#project-skippers).
 
-Its row is always at the top of the tree. No Skipper starts by itself: the first click on the row starts it. Settings › Skippers sets its name, its agent and model, and whether it continues its last conversation after a restore.
+Its row is always at the top of the tree. No Skipper starts by itself: the first click on the row starts it. Settings › Skippers sets the main name, the project and fleet name, its agent and model, and whether it continues its last conversation after a restore.
 
 ## Settings › Skippers
 
 | Row | Content |
 |---|---|
 | Folder | The path, with Copy path, Show in file manager and Change…. See [The folder](#the-folder). |
-| Name | The main Skipper's name. The default is Admiral. A stored name `Skipper` is the old default and also shows as Admiral. Project and fleet Skipper names keep `Skipper`, for example `gesher Skipper`. |
+| Name | The main Skipper's name. The default is Admiral. |
+| Project and fleet Skippers' name | The name for every project and fleet Skipper. The default is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. |
 | Agent | The agent, then the model. An empty model is the agent's default. A custom agent takes its model in its command. A change applies at the next start. |
 | Continue on restore | The continue line and its switch. |
 | Project and fleet Skippers › Agent | One agent and model for project and fleet Skippers. The default is Same as Admiral. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper. |
@@ -267,7 +268,7 @@ A new project Skipper starts in the project's folder. Its first message names `A
 
 A project in a fleet whose fleet Skipper runs has no project Skipper. Its menu has **Open fleet Skipper** in place of Start project Skipper. See [Fleet Skippers](#fleet-skippers).
 
-Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `skiff send` finds it. Skiff makes this name, so a project Skipper has no Rename. In its project block it is the first row and reads "Skipper". Everywhere else it reads "Skipper · gesher": the pane header, the window title, group headers, the Ledger, search and Mission control.
+Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `skiff send` finds it. Settings › Skippers can replace `Skipper` for every project and fleet Skipper. The default spelling in `skiff send "gesher Skipper"` still reaches the marked project Skipper. Skiff makes this name, so a project Skipper has no Rename. In its project block it is the first row and reads its project and fleet Skipper name. Everywhere else it reads that name with `· gesher`: the pane header, the window title, group headers, the Ledger, search and Mission control.
 
 Admiral gives work to a project Skipper with `skiff ledger handoff PROJECT TASK`. The command adds a hand-off row, starts the project Skipper if none runs, and sends it the task. A busy project Skipper keeps the row `pending`, and the watcher names it when the project Skipper is idle. The project Skipper adds its own tasks under the hand-off with `--parent UID`, and reports with `skiff ledger update UID --state done --result PATH`. A project Skipper cannot hand off. See [CLI](CLI#skiff-agent-commands).
 
