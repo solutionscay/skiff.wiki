@@ -61,7 +61,7 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 
 ## Text files
 
-Terminal editors open in the peek, over the terminals. The peek closes when you quit the editor.
+Terminal editors open in the peek, over the terminals. The peek closes when you quit the editor. **Ctrl+Shift+W** also closes the peek, with any terminal tool, and the keycap at the right of the peek's header names it. Esc stays with the editor.
 
 **Linux**
 
