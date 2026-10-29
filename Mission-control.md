@@ -37,9 +37,13 @@ A waiting card out of view shows as an amber square at the edge of the view, tow
 
 - Drag empty space, or use the wheel, to pan. Shift+wheel pans sideways.
 - Ctrl+wheel (⌘+wheel on macOS) and a pinch zoom at the pointer. The buttons at the bottom right zoom and fit.
-- Drag a card, or a cluster by its head, to move it. A moved card or cluster keeps its offset from its automatic place, so a new session or a fold does not undo the move.
+- A thing moves only inside its parent. Drag a card to reorder it in its cluster: the other cards make room, and the card snaps into a slot. A card never leaves its frame.
+- Drag a project cluster by its head, or by its Skipper's card. In a fleet, the cluster moves inside the fleet frame, and the frame grows to hold it. The cluster cannot leave the fleet.
+- A fleet frame, a project in no fleet, Other and Admiral move freely on the canvas.
+- A drop outside the parent springs back to the last valid place. A drop never changes the project or the fleet of a session: a session's project comes from its folder.
+- A moved cluster keeps its offset from its automatic place, and a cluster keeps the order of its cards, so a new session or a fold does not undo a move.
 - Click the chevron in a cluster head, or double-click the head, to fold the cluster to one card. Its strings then tie to that card.
-- **Ctrl+Shift+M** opens the board menu: **Arrange** clears every hand move, **Fit** fits the graph, **Fold all** and **Open all** fold or open every project.
+- **Ctrl+Shift+M** opens the board menu: **Arrange** puts everything back on the grid, **Fit** fits the graph, **Fold all** and **Open all** fold or open every project.
 
 Skiff keeps the moves, the folds and the panel's fold on this computer, for each Host.
 
@@ -80,7 +84,7 @@ Other app keys do nothing while mission control is open.
 ## Mouse
 
 - Move the pointer over a card to light it. Click a card to go to that session. Click a folded cluster to go to its first session.
-- Drag to pan, drag a card or a cluster head to move it, the wheel pans, Ctrl+wheel zooms.
+- Drag to pan. Drag a card to reorder it in its cluster. Drag a cluster head to move the cluster inside its fleet, or on the canvas. The wheel pans, Ctrl+wheel zooms.
 
 ## "Update skiffd to see screens."
 
