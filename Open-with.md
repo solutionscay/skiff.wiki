@@ -39,7 +39,11 @@ Double-click a file, or press **Shift+Enter** on a change in **Changes**, to ope
 
 Select a file in **Changes** to see its diff in the peek, over the terminals. Select the **Changes** row to see all changes. Press **Enter** to give the keys to the diff. Quit the diff command, or press any key after it ends, to close the peek. The command must print the diff to standard output. Apps that open their own window do not work in this row.
 
-Tracked files compare against HEAD, including staged and unstaged changes. An untracked file compares against an empty file. The whole-worktree diff leaves untracked files out.
+On a branch, a tracked file compares against the branch's fork point. The fork point is the commit where the branch left the default branch: `origin/HEAD`, else `main` or `master`. The diff includes the branch's commits and its staged and unstaged changes. **Changes** lists the same files.
+
+On the default branch, with a detached HEAD, or with no commit in common, tracked files compare against HEAD, including staged and unstaged changes.
+
+An untracked file compares against an empty file. The whole-worktree diff leaves untracked files out.
 
 **Linux**
 

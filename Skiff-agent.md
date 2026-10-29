@@ -7,14 +7,14 @@ Its row is always at the top of the tree. No Skipper starts by itself: the first
 | Row | Content |
 |---|---|
 | Folder | The path, with Copy path, Show in file manager and Change…. See [The folder](#the-folder). |
-| Name | The main Skipper's name. The default is Admiral. |
-| Project and fleet Skippers' name | The name for every project and fleet Skipper. The default is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. |
+| Main | The main Skipper's name. The default is Admiral. |
+| Project/Fleet | The name for every project and fleet Skipper. The default is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. |
 | Agent | The agent, then the model. An empty model is the agent's default. A custom agent takes its model in its command. A change applies at the next start. |
 | Continue on restore | The continue line and its switch. |
 | Project and fleet Skippers › Agent | One agent and model for project and fleet Skippers. The default is Same as Admiral. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper. |
 | Instructions | One file per Skipper. See [Instructions](#instructions). |
 
-The keys are `name`, `agent`, `model`, `continue_on_restore`, `project_agent` and `project_model` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
+The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent` and `project_model` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
 
 ## Instructions
 
