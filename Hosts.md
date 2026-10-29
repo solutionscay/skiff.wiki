@@ -1,5 +1,3 @@
-> **Draft for v2.** This page describes features that are not released yet.
-
 A Host is a computer that runs Skiff sessions. **This computer** is always the first Host. You can add servers that you reach over SSH. A window shows one Host at a time. The top bar shows the Host, and the window title reads "Skiff — <Host>".
 
 ## Settings › Hosts
@@ -22,7 +20,7 @@ The **Host** menu in the top bar selects the Host for the window. The window the
 
 ## Add a server
 
-1. In Settings › Hosts, select **Add SSH Host…**.
+1. In Settings › Hosts, select **Add SSH Host…**. Or open the **Host** menu in the top bar and select **Add SSH Host…**.
 2. In **Server**, pick an alias from your SSH config, or type a name or address. A line under the field shows the user, the port and any jump host that your SSH config gives.
 3. To set a name, a user or a port, select **More**.
 4. Select **Connect**. Skiff saves the Host and runs the check list.

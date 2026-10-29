@@ -1,5 +1,3 @@
-> **Draft for v2.** This page describes features that are not released yet.
-
 A worktree is a Git checkout of one branch in its own folder next to the project. Skiff shows each worktree as a row under its project. See the [Glossary](Glossary).
 
 ## New worktree

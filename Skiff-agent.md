@@ -393,8 +393,6 @@ If Skiff cannot make the folder, Disk use shows one line: "Skiff cannot make the
 
 ## On a Host
 
-> **Draft for v2.** This section describes features that are not released yet.
-
 On a Host, Admiral runs on the server, in a folder on the server. Settings › Skippers and Settings › Task types show that Host's settings and files, with the Host's name under the head. **Change…** opens a folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
 
 ## Runs apart from the login
