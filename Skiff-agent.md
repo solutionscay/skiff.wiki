@@ -260,13 +260,13 @@ After a wake, the watcher waits for a turn to start. If no turn starts, it logs 
 
 A project Skipper is a Skipper for one project. It works in the project's folder and sends tasks only through `skiff`.
 
-In the project menu, select **Start project Skipper**. A hand-off from Admiral also starts one when none runs. Settings › Skippers › Project and fleet Skippers selects the agent and model that project and fleet Skippers run.
+In the project menu or the session launch menu (the + on a worktree, or Ctrl+Shift+T), select **Start project Skipper**. It is the first item in the launch menu. Key 1 selects it. A hand-off from Admiral also starts one when none runs. Settings › Skippers › Project and fleet Skippers selects the agent and model that project and fleet Skippers run.
 
-While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**.
+While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**. The launch menu has **Open project Skipper**.
 
 A new project Skipper starts in the project's folder. Its first message names `AGENTS.md` and its `SKIPPER.md`. Its `SKIPPER.md` and its results are in `projects/<project>/` in the Skiff agent's folder. See [Instructions](#instructions).
 
-A project in a fleet whose fleet Skipper runs has no project Skipper. Its menu has **Open fleet Skipper** in place of Start project Skipper. See [Fleet Skippers](#fleet-skippers).
+A project in a fleet whose fleet Skipper runs has no project Skipper. Its project menu and launch menu have **Open fleet Skipper** in place of Start project Skipper. See [Fleet Skippers](#fleet-skippers).
 
 Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `skiff send` finds it. Settings › Skippers can replace `Skipper` for every project and fleet Skipper. The default spelling in `skiff send "gesher Skipper"` still reaches the marked project Skipper. Skiff makes this name, so a project Skipper has no Rename. In its project block it is the first row and reads its project and fleet Skipper name. Everywhere else it reads that name with `· gesher`: the pane header, the window title, group headers, the Ledger, search and Mission control.
 
