@@ -34,9 +34,10 @@ Test every change with three questions:
   - Project color (`--pc`) shows location: the project badge in the tree, the current row, the lit menu item and the focused pane's frame. The tree has no project bars.
   - State colors show session state: amber for waiting, blue for working, grey for done and idle. Project colors stay away from state colors.
   - Red shows errors, destructive items and deleted lines in diffs. Green marks added lines and unread output. A destructive item stays red when lit.
+  - Gold marks the Skiff agent's rank stripes in the Skippers view.
 - **Highlight, do not outline.** The current row and the lit menu item get a 22% project-color tint and a 2px inset bar on the left. A current project row lights whole, its ⋯ included. A focus ring shows only after keyboard use (`body.kbd`), as a quiet 1px line. A selected pane gets a 2px frame in the working blue. The focused pane gets one in its project color.
 - **Shadows on floating surfaces only.** Menus and dialogs have shadows. Menus are solid, never translucent.
-- **Little motion.** Small transitions take 120ms. Tree folds, focus mode and maximize take 180ms and obey reduced-motion settings. The working skiff loops with `steps()`. Bells and flags stay still. Smooth loops cost frames on WebKit and in power-saver mode.
+- **Little motion.** Small transitions take 120ms. Tree folds, focus mode and maximize take 180ms and obey reduced-motion settings. The working skiff loops with `steps()`. In the Skippers view, a working Skipper's badge rocks in two steps and a watcher that follows work steps round the avatar's corners in 8 s. Bells and flags stay still. Smooth loops cost frames on WebKit and in power-saver mode.
 - **Icons.** The Rune Icons outline set, stroke `currentColor`, 14px in menus. Add only the icons that the code uses.
 
 ## Theme scope
@@ -57,7 +58,8 @@ Themes are location cues. One look tells you which project or session you are in
 - **One highlight.** The tree has one current row at most. The focused pane's frame hides when the keys are elsewhere, such as on a group row.
 - **Focus goes back.** A menu or dialog gives the keys back to the row or terminal that opened it. It does not change the selection.
 - **Two regions.** The tree and the terminal have one tab stop each. F6 steps between them. In the tree, the stop is the current row.
-- **One tree.** The side panel shows the Skiff agent, fleets, projects, worktrees, groups and sessions in one tree. A click on a fleet head or a project row folds or opens it. Sessions and groups open from their own rows. Mission control opens from Ctrl+Shift+A, View › Mission control or the palette. A fleet head does not open it.
+- **Two views.** The side panel shows the tree or the Skippers view. TREE | SKIPPERS at its top and Ctrl+Shift+Alt+S switch them. In the Skippers view, the avatar alone shows the state: no row, line or band is added for it.
+- **One tree.** The tree shows the Skiff agent, fleets, projects, worktrees, groups and sessions in one tree. A click on a fleet head or a project row folds or opens it. Sessions and groups open from their own rows. Mission control opens from Ctrl+Shift+A, View › Mission control or the palette. A fleet head does not open it.
 - **Fold only with children.** A row folds only when something is under it. A row with nothing under it has no chevron, no fold and no hover. A folded row shows a rollup of its waiting, working and unread sessions. Folds persist.
 - **Ask before you destroy.** Actions that end live sessions or remove a project ask. They say which sessions end and what stays. Removing a selection of already exited sessions needs no confirmation. Other actions do not ask.
 
