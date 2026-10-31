@@ -1,4 +1,6 @@
-A worktree is a Git checkout of one branch in its own folder next to the project. Skiff shows each worktree as a row under its project. See the [Glossary](Glossary).
+A worktree is a Git checkout of one branch in its own folder, `<project>-worktrees/<branch>` next to the project. A `/` in the branch name becomes `-`. Skiff shows a row for each worktree when a project has more than a bare worktree. See the [Glossary](Glossary).
+
+A plain folder project has no Git, so it has no worktrees. New worktree… does not show, and Ctrl+Shift+N does nothing.
 
 ## New worktree
 
@@ -10,3 +12,7 @@ A worktree is a Git checkout of one branch in its own folder next to the project
 When the name is a listed branch, **From** hides. Git checks out that branch in place of a new one.
 
 The same dialog works on a Host. A Host with an older Skiff shows only the name field. See [Hosts](Hosts).
+
+## Remove a worktree
+
+In the worktree row's menu, select **Remove worktree…**. The main worktree has no such item. Skiff refuses while a session runs in the worktree. The same menu has **Review all changes**.

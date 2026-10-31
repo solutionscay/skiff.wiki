@@ -20,7 +20,7 @@ The daemon keeps a terminal screen and up to 2,000 lines of scrollback per sessi
 
 After a daemon restart, each saved session starts a shell in its folder with its previous ID. If the folder no longer exists, the shell starts in the home folder.
 
-The workspace file does not save running processes, terminal screens, or scrollback. Agents do not resume automatically after a daemon restart.
+The workspace file does not save running processes, terminal screens, or scrollback. It saves the last agent of each pane and the mark of the Skiff agent's session. After a daemon restart, a pane offers to resume its last agent. You select the conversation. Only Admiral continues without a prompt, and only when **Continue on restore** is on. See [Skiff agent](Skiff-agent).
 
 ## Startup and updates
 
@@ -39,13 +39,23 @@ Packages include the daemon. You do not need to start it separately for normal u
 | Daemon state | App behavior |
 |---|---|
 | Same version and protocol | Uses the daemon. |
-| Older version that supports reload, and the bundled `skiffd` can adopt its sessions | Moves the daemon onto the bundled `skiffd` in place, with no prompt. The daemon keeps its pid, and every session keeps running. |
-| Older version or different protocol, with no live sessions | Replaces the daemon automatically if it can identify and stop the process. |
-| Older version or different protocol, with live sessions | Shows a warning and a `Restart skiffd` button. A different protocol can cause parts of the app to fail. |
-| Newer version with the same protocol | Uses the daemon and shows a version warning. |
-| Accepts connections but does not answer the handshake within two seconds | Reports that the daemon does not respond. |
+| Older version, and the bundled `skiffd` can adopt its sessions | Moves the daemon onto the bundled `skiffd` in place, with no prompt. The daemon keeps its pid, and every session keeps running. The app tries this one time for each app run. |
+| Older version that cannot hand over its sessions | Shows **Update needs a restart**. The panel tells why the handover cannot work. The sessions keep running on the old version until you restart `skiffd`. |
+| Older version, or the same version with a different protocol, and no live sessions | Stops the daemon with SIGTERM and starts the bundled one. If the daemon does not stop in 3 seconds, it keeps running, and the app shows a warning. |
+| Older version with a different protocol, and live sessions | Shows **skiffd incompatible**. Parts of the app can fail. |
+| Newer version, any protocol | Uses the daemon. The app never replaces a newer daemon. With the same protocol, it shows **skiffd newer**. With a different protocol, it shows **skiffd incompatible**. |
+| The reload starts, but the daemon does not come back | Shows **Reload failed**. The app does not start a new daemon itself. |
+| Accepts connections but does not answer the handshake within two seconds | Shows **skiffd not responding**. |
 
-Save your work before you select `Restart skiffd`. The restart stops running sessions. Panes return as shells in their folders.
+A badge in the top bar shows the warning. Select it to read the cause. Then select **Restart skiffd…**. When sessions run, a dialog lists the sessions that stop. Select **Restart now**, or **When idle** to restart when no agent works. Save your work first. The restart stops running sessions. Panes return as shells in their folders.
+
+## App updates
+
+Skiff checks for an app update at launch. **Help › Check for updates…** checks again. A tag in the top bar shows an update. Select **Install and relaunch** to download it, then **Relaunch**. When the new app starts, it moves `skiffd` onto its new `skiffd`. Every session keeps running. A development build, or a Mac app that runs from its disk image, does not update itself.
+
+The status bar shows the daemon version. After a move, it shows "(updated from <old version>)".
+
+The AppImage runs `skiffd` from a copy in `<data dir>/skiff/bin/`. Thus a later reload can still find the binary after the AppImage closes.
 
 ## Files and paths
 
@@ -59,6 +69,9 @@ One daemon runs on each computer. Release and debug builds use the same socket a
 | Settings | `<config dir>/skiff/projects.toml` |
 | Watcher log and lock | Beside the socket: `skiffd.watch.log`, `skiffd.watch.lock` |
 | Start lock for `skiff skipper` | Beside the socket: `skiffd.start.lock` |
+| Projects service socket and log | Beside the socket: `skiffd-host.sock`, `skiffd-host.log` |
+| Host identity | Beside `projects.toml`: `local-host-id` |
+| Known Hosts | Beside `projects.toml`: `hosts.toml` |
 
 A daemon on another socket, set with `SKIFF_SOCKET`, does not use these files. It keeps its settings, workspace and Skiff agent folder in a folder beside its socket: `x.sock` uses `x.state`. A test daemon thus never reads or writes your sessions or your ledger. `SKIFF_REAL_STATE=1` makes it use your files.
 
@@ -88,7 +101,8 @@ Set these variables before you start the app or daemon. An existing daemon keeps
 
 | Variable | Purpose |
 |---|---|
-| `SKIFF_DAEMON` | Selects the daemon binary that the app starts. |
+| `SKIFF_DAEMON` | Selects the daemon binary that the app starts. `skiff status` and `skiff daemon reload` read it too. |
+| `SKIFF_HOST_BIN` | Selects the `skiff-host` binary that the app starts. |
 | `SKIFF_SOCKET` | Selects the Unix socket path. The app and daemon must use the same path. A socket other than the default gets its own state. |
 | `SKIFF_REAL_STATE=1` | On another socket, use your settings, workspace and ledger. |
 | `SKIFF_STATE` | Selects the workspace file. |
@@ -100,6 +114,8 @@ Set these variables before you start the app or daemon. An existing daemon keeps
 At startup, the daemon probes the shell in `SHELL` as an interactive login shell. The probe reads environment variables and aliases.
 
 If the daemon starts without `TERM`, it imports the shell environment. This gives desktop launches access to shell settings such as `PATH` and `EDITOR`. If `TERM` is set, it keeps the inherited environment and reads aliases only. The probe has a three-second timeout.
+
+Each pane gets `SKIFF_SESSION` (its session ID) and `SKIFF_SOCKET`. Its `PATH` starts with the folder of the `skiffd` binary, so `skiff` in a pane is the CLI that came with the daemon.
 
 ## Development
 
@@ -113,11 +129,11 @@ cargo build -p skiffd
 
 To run a test daemon beside your own, start it with `SKIFF_SOCKET` set to another path. It gets its own state. See [Files and paths](#files-and-paths).
 
-A rebuild does not replace a running daemon. To use a new build, run `skiff daemon reload`. Every session keeps running. If the reload refuses, run `skiff daemon stop`. This ends every session.
+A rebuild does not replace a running daemon. To use a new build, run `skiff daemon reload`. Every session keeps running. To use another binary, add `--binary PATH`. `skiff status` shows if the daemon can reload, and which handover format it writes. If the new `skiffd` cannot read that format, `skiff status` and `skiff daemon reload` tell you why. Then run `skiff daemon stop`. This ends every session.
 
 `pnpm tauri dev` builds `skiffd` only when it starts. When the app rebuilds after that, `target/debug/skiffd` stays as it was. If that `skiffd` is no newer than the daemon that runs, the app keeps the daemon and shows no `Restart skiffd` button, because a restart would start the same old build. The app logs a line that names the binary and tells you to run `cargo build -p skiffd`. If the protocol is different, the app still shows the warning.
 
-Use `--socket PATH` to select a different daemon.
+The `skiff` CLI takes `--socket PATH` to select a different daemon. `skiffd` has no `--socket` option. Set `SKIFF_SOCKET` instead.
 
 To run the debug daemon directly, use:
 
@@ -127,9 +143,11 @@ RUST_LOG=debug target/debug/skiffd
 
 It stays in the foreground and prints logs to standard error. If another daemon already uses its socket, it exits with `skiffd is already running`. It removes a stale socket if it cannot connect to it.
 
+`skiffd --version` shows the daemon version. `skiffd --help` shows the usage. An unknown option or an extra argument stops `skiffd` with exit code 2. `skiffd` checks these before it starts. `skiff-desktop --version` and `skiff-desktop --help` work the same way.
+
 ## Protocol changes
 
-The app compares the daemon's protocol number with its own. `skiff skipper` refuses a daemon with an older protocol. Recent changes:
+The app compares the daemon's protocol number with its own. The `skiff` CLI refuses a daemon with a different protocol, older or newer. The error names the `skiff` that matches the daemon. See [CLI › Daemon version check](CLI#daemon-version-check). Recent changes:
 
 | Protocol | Change |
 |---|---|
@@ -139,9 +157,20 @@ The app compares the daemon's protocol number with its own. `skiff skipper` refu
 
 `skiff daemon stop` uses a `shutdown` request.
 
+## Settings › skiffd activity
+
+This page lists every session in `skiffd`. The top line shows the daemon version, its uptime, the number of sessions and its memory use. A value that the daemon does not report shows "—". On macOS, memory shows "—". The list refreshes every 5 seconds.
+
+The columns are STATE, SESSION, PROGRAM, WORKSPACE, FOLDER, OUT and AGE. Click a column head to sort. Click it again to reverse the order. By default, sessions outside the workspace come first. Their WORKSPACE cell shows "owner missing", "closed: <project>" or "no project". **Reveal** shows the session.
+
+To select rows, click, Shift+click or Ctrl+click (⌘ on macOS). You can also use the arrow keys, Home, End and Space. Ctrl+A (⌘A) selects all rows. Esc clears the selection. **Sink…** kills the selected sessions. The **Abandon Ship** dialog asks first. Unsaved work in those terminals is lost.
+
 ## Source reference
 
 - [Daemon](https://github.com/solutionscay/skiff/tree/main/crates/skiffd): sessions, terminal screens, workspace restore, and socket server.
 - [Shared types](https://github.com/solutionscay/skiff/tree/main/crates/skiff-core): protocol, paths, settings, and session model.
 - [Client](https://github.com/solutionscay/skiff/tree/main/crates/skiff-client): requests and event subscriptions.
 - [Desktop connection](https://github.com/solutionscay/skiff/blob/main/apps/desktop/src-tauri/src/connection.rs): startup, version checks, logs, and restart behavior.
+- [App reload](https://github.com/solutionscay/skiff/blob/main/apps/desktop/src-tauri/src/reload.rs) and [handover verdict](https://github.com/solutionscay/skiff/blob/main/crates/skiff-client/src/update.rs): how a new build takes over a running daemon.
+- [Daemon reload](https://github.com/solutionscay/skiff/blob/main/crates/skiffd/src/session/reload.rs): the handover file.
+- [skiffd activity](https://github.com/solutionscay/skiff/blob/main/apps/desktop/src/appearance/daemonActivity.ts): the Settings page.

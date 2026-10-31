@@ -4,7 +4,7 @@ The keys on this page are the defaults. On macOS, Ctrl+Shift is ⌘+Shift. `[key
 
 ## Open and close
 
-- Press **Ctrl+Shift+A**, or pick **View › Mission control** in the menu bar or the palette (Ctrl+Shift+P).
+- Press **Ctrl+Shift+A**, or pick **View › Mission control** in the menu bar or the palette (Ctrl+Shift+P). The menu item is off when the Host's `skiffd` cannot send screens.
 - Press **Ctrl+Shift+A** again or **Esc** to close it.
 
 The board opens fitted to the whole graph, then closer on the focused session when the fit is small. **Home** fits the graph again.
@@ -12,6 +12,7 @@ The board opens fitted to the whole graph, then closer on the focused session wh
 ## What it shows
 
 - **Admiral** at the top, with its hand-offs and tasks. Its mark is the watcher.
+- A Skipper's card shows its face, its model icon, and the number of its 1..9 key. The numbers go down each fleet: the fleet Skipper, then its project Skippers. The Skippers of projects in no fleet come last.
 - A **fleet** is a frame. Its Skipper's card is at the top of the frame, and its projects are clusters in a row under it. A project in no fleet is a cluster with its Skipper's card above it. Projects with no sessions are left out. **Other** is the last cluster: the sessions in no project.
 - A **card** is one session: a head in the project color with the time in its state, then the state mark, the agent icon, the title and a line with its ledger task and uid, or the shell's program, or its state. A Skipper's card shows how many of its panes work, wait and are open.
 - A **string** runs from a parent's foot to a child's pin. Admiral to a Skipper is a hand-off, with the hand-off's title on the string. A Skipper to a pane is a task; Admiral to a pane is its own task. A plain session has no string. The string takes the child's state color: blue with dashes that march while it works, amber while it waits, grey when it is done.
@@ -72,6 +73,7 @@ The board is read-only. Keys do not go to the sessions, and the panes keep their
 | Ctrl+Shift+P | Search the cards on the board. Press it again to go back to the board. |
 | Ctrl+Shift+Enter | Go to the lit session, maximized. Press it again to go back to mission control. |
 | Ctrl+Shift+J | Light the next waiting card and bring it into view. |
+| Ctrl+Shift+1..9 (⌘+Option+1..9 on macOS) | Close mission control and go to the Skipper card with that number. |
 | Ctrl+Alt+Shift+L | Fold or open the panel under the canvas. |
 | Ctrl+Shift+M | The board menu: Arrange, Fit, Fold all, Open all. |
 | Ctrl+Shift+L | Close mission control and go to Admiral. If it does not run, start it. |

@@ -43,6 +43,8 @@ On a branch, a tracked file compares against the branch's fork point. The fork p
 
 On the default branch, with a detached HEAD, or with no commit in common, tracked files compare against HEAD, including staged and unstaged changes.
 
+A plain folder project has no Changes, so it has no diffs.
+
 An untracked file compares against an empty file. The whole-worktree diff leaves untracked files out.
 
 **Linux**
@@ -137,6 +139,8 @@ Leave the row empty to use the system's default browser.
 If the app does not start, Skiff shows the error when you open the file. The usual cause is a misspelled command. For Diffs, the peek closes and Skiff shows the error.
 
 If the shell cannot find the program (exit 127), the peek closes and Skiff shows "<program> not found", with **Find a tool**, which opens this page. Skiff takes the name from the shell's message, so in a pipeline it names the program that is missing.
+
+If the row is empty and the system has no app for the file, Skiff shows "No app opens FILE. Set one in Settings › Open with." with **Find a tool**.
 
 ## A slow terminal tool
 

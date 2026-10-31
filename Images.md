@@ -17,6 +17,10 @@ The pane header shows the newest image on the focused pane and on a hovered head
 
 The library lists every image in the cache. Pinned images come first, under **PINNED**. The other images follow, under **RECENT**. Each section shows the newest image first. With no pinned image, the list has no headings. Each row shows the image, its name and the session that last got it. A pasted image has the name "Pasted image".
 
+Type to search the list. The count shows how many images match, such as "2 of 8". With no match, the list reads "No images match". Down goes from the search into the list. Up on the first row goes back to the search.
+
+Settings › Images shows the same library as a gallery. Open it with Edit › Settings › Images….
+
 | Action | Key | Result |
 |---|---|---|
 | Click the row | Enter | Open the image with Settings › Open with › Images. With an empty row, the system's default app opens it. |
@@ -25,6 +29,7 @@ The library lists every image in the cache. Pinned images come first, under **PI
 | **Copy path** | C | Copy the image's path. |
 | × | Delete | Delete the image file. |
 | | Up, Down | Light the next or previous row. |
+| | Type | Search the images. |
 | | Esc | Close the library. |
 
 Drag a thumbnail onto any pane to insert its path there.

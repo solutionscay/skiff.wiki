@@ -16,6 +16,8 @@ skiff status
 
 - If the shell cannot find `skiff`, install the command as above.
 - If `skiff status` says that `skiffd` does not run, open Skiff on the computer. You can also run `skiff skipper`, which starts it.
+- If `skiff status` prints a warning, read it. Another `skiff` can come first on `PATH` in the SSH shell. Use the path that the warning gives.
+- If a command says that this `skiff` was built for another `skiffd`, it did nothing. Run the `skiff` that the message names.
 
 ## Select the daemon
 
@@ -82,6 +84,8 @@ To open a project Skipper, give the project:
 skiff skipper --project gesher
 ```
 
+To open a fleet Skipper, run `skiff skipper --fleet NAME`. If project Skippers run in the fleet, the command asks first. Add `--yes` to not ask. If a fleet Skipper runs, `--project` for a project in that fleet is refused.
+
 To get Admiral's session id and not attach:
 
 ```sh
@@ -97,7 +101,9 @@ skiff peek Admiral
 skiff peek Admiral -n 40
 ```
 
-Use Admiral's name or the id from `skiff skipper --no-attach`. With `-n 40`, `peek` shows the last 40 lines. `peek` does not type into the session.
+Admiral is the default name. If Settings › Skippers gives another name, use that name or the id from `skiff skipper --no-attach`. With `-n 40`, `peek` shows the last 40 lines. `peek` does not type into the session.
+
+In a known agent's input box, `peek` does not show gray suggestion text. If the box shows text, a person or an agent typed it.
 
 ## Send a message to Admiral
 
@@ -139,17 +145,19 @@ skiff ledger show UID
 | State | Meaning |
 |---|---|
 | `sent` | The task went to its pane. |
-| `pending` | The task did not go to its pane, because the pane was working. |
+| `pending` | The task did not go to its pane yet. For example, the pane was busy, or a Skipper restarted. |
 | `blocked` | The pane needs a person. |
 | `done` | The task is complete. |
 | `interrupted` | The pane started again after the send. The process of the task stopped. |
 | `gone` | The pane does not exist now. |
 
+If a project or fleet Skipper restarts, its hand-offs show `interrupted`. `skiff skipper --project P` or the next hand-off to P moves them to the new Skipper as `pending`. Admiral then gets a line that names them. Admiral sends them again with `skiff ledger send UID --enter`.
+
 An SSH shell is outside Skiff. In it, a `skiff ledger` command that changes a row refuses, because Skiff cannot tell you from an agent. Add `--person` to change a row yourself, for example `skiff ledger close UID --person`. Usually you ask Admiral to do it.
 
 To read the pane of a task, get the pane id from `skiff ledger show UID`. Then run `skiff peek` on that id.
 
-Result files are in `~/skiff-agent/results/`. Read them with `cat` or `less`.
+Result files are in `results/` in the Skiff agent folder, `~/skiff-agent` by default. A project Skipper's results are in `projects/<project>/results/`, and a fleet Skipper's results are in `fleets/<fleet>/results/`. Read them with `cat` or `less`.
 
 To see each state change when it occurs, run:
 
@@ -157,7 +165,7 @@ To see each state change when it occurs, run:
 skiff events
 ```
 
-`events` shows one line for each state change, exit or removal. It does not show screen text. It runs until you push `Ctrl+C`, or until `--timeout N` seconds go by. An `idle` line does not mean that the task is done. Read the screen with `peek` before you act.
+`events` shows one line for each state change, exit or removal. It does not show screen text. It runs until you push `Ctrl+C`, until `--timeout N` seconds go by, or until every session that you named is removed. An `idle` line does not mean that the task is done. Read the screen with `peek` before you act.
 
 ## Exit codes of `skiff send`
 

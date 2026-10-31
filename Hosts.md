@@ -16,7 +16,9 @@ Open Settings and select **Hosts**. The list has four columns:
 - **Rename…** changes the name only. The server stays the same.
 - **Remove…** removes the Host from this computer. Its sessions keep running on the server. If Skiff installed Skiff there, a switch can also uninstall it, and the dialog names the sessions that end. An install that Skiff did not make stays.
 
-The **Host** menu in the top bar selects the Host for the window. The window then reloads. The menu also has **Add SSH Host…**, **Check <Host>…**, **Manage Hosts…**, and an item that allows or blocks clipboard writes from the Host. Skiff blocks clipboard writes from a Host until you allow them.
+The **Host** menu in the top bar selects the Host for the window. The window then reloads. A Host that needs attention shows "Needs attention". Select it to open its check list. The menu also has **Add SSH Host…** and **Manage Hosts…**. When the shown Host is disconnected, the menu has **Check <Host>…**. For a server, the menu has an item that allows or blocks clipboard writes from it. Skiff blocks these writes until you allow them, and it asks first.
+
+When the connection to a server stops, the top bar shows the Host as disconnected, and input is off. Skiff connects again by itself. It waits 1 second, then twice as long each time, up to 30 seconds. If the server answers as another Skiff install, Skiff stops. Check the server. Then select **Accept new identity…** in the top bar. Clipboard writes from that Host are then blocked again.
 
 ## Add a server
 
@@ -35,7 +37,7 @@ The check list shows one row for each check, in order. A row after a failed row 
 | Host key | **Trust this key…** for a new key. **Review…** for a changed key. |
 | Log in without a prompt | **Make key…**, **Unlock key…**, **Install key…**, **Copy public key**, **Fix permissions…** |
 | Server supported | None. Skiff runs on Linux and macOS, on x86_64 and ARM64. |
-| Skiff on the server | **Install Skiff…**, **Update Skiff…** |
+| Skiff on the server | **Install Skiff…**, **Update Skiff…**. An install that Skiff did not make passes, and Skiff uses it as it is. A newer Skiff on the server shows a warning: update Skiff on this computer. |
 | Sessions service (skiffd) | **Start**, for an install that Skiff made |
 | Socket forwarding | None. The server's admin must allow `AllowStreamLocalForwarding` in sshd. |
 | Skiff identity and version | None. The row tells which side to update. |
@@ -68,13 +70,17 @@ The dialog shows each step. If a step fails, select **Try again** or **Copy outp
 
 **Update Skiff…** updates Skiff on the server to the version of this computer. The sessions keep running. If the running `skiffd` cannot hand its sessions over, a red dialog names the sessions that end and asks first. Skiff never moves a server to an older version. When the server runs a newer Skiff, update Skiff on this computer.
 
+When no session runs, Skiff restarts `skiffd` with no dialog. If `skiffd` does not come back after an update, Skiff starts the old version again. Skiff keeps the previous version on the server for this. When the server has the same version from another build, the row shows **Update Skiff…** to install this app's build.
+
+To install from a shell on the server, run `curl -fsSL https://github.com/solutionscay/skiff/releases/latest/download/install.sh | sh`. It needs no admin rights. Run it again to update. If an update must end sessions, the script names them and stops. Add `--yes` to continue. To remove Skiff, run `~/.local/share/skiff/server/current/install.sh --uninstall`. Then add the server in Settings › Hosts.
+
 **Update Skiff here automatically**, on the check page, is on by default. On connect, Skiff then updates an older install that it made. An automatic update never ends sessions.
 
-When the versions differ, the top bar shows a line with **Update Skiff…**. A server with an older Skiff shows its sessions, and you can type in them. To start and end sessions there, update it.
+When the versions differ, the top bar shows a badge. For an older Skiff that Skiff installed, the badge is **Update available**, and its panel has **Update Skiff…**. For a newer Skiff on the Host, the panel tells you to update Skiff on this computer. When the Host speaks a different protocol, the window shows its sessions, and you can type in them. You cannot start or end sessions there. Update the older side. Skiff never changes a Skiff that it did not install.
 
 ## Keeps running after logout
 
-On Linux, Skiff runs `skiffd` and `skiff-host` as systemd user services. To keep them running after you log out, select **Turn on…** in the check list. This turns on lingering for your account. If the server does not allow lingering, its admin must turn it on for you.
+On Linux, Skiff runs `skiffd` and `skiff-host` as systemd user services. The install also tries to turn on lingering, so they keep running after you log out. If lingering is still off, select **Turn on…** in the check list. If the server does not allow lingering, the row tells you to ask its admin. On a server without a systemd user manager, Skiff starts them in the background. They then run until the server restarts.
 
 ## macOS servers
 
@@ -90,9 +96,11 @@ To add a project, select **Add project** while the window shows the Host. A fold
 - The right side lists the folders, with **Filter**, **Hidden** and **New folder…**. The footer shows the full path.
 - The arrows move, Right opens a folder, and Left or Backspace goes up. Ctrl+Enter (⌘+Enter on macOS) selects the main button.
 
-Select a Git folder, then **Add project**. For a folder that is not a Git repository, the button is **Initialize repository…**. For a folder that is a project already, the button is **Show it**.
+Select a folder, then **Add project**. A folder that is not in a Git repository becomes a plain folder project. It has no worktrees and no **Changes**, and it shows **Files**. On a Host with a Skiff older than 1.7.4, a folder that is not a Git repository shows **Initialize repository…** in place of **Add project**. For a folder that is a project already, the button is **Show it**.
 
-On a Host, the project menu has no Show in file manager, and no project icon or background.
+On a Host, the project menu has no Show in file manager, no project icon or background, and no workspace items.
+
+A file from a Host opens as a read-only copy on this computer. The copy opens as Settings › Open with says. The Files tree on a Host does not follow links. Skipper avatars are for this computer only. On a Host, **Avatar…** is off.
 
 ## New sessions on a Host
 
@@ -105,7 +113,7 @@ Settings › Agents, Settings › Skippers and Settings › Task types show the 
 - Admiral runs on the Host, in a folder on the Host. **Change…** opens the folder picker with **Use this folder**.
 - **Edit** on an instruction file copies the Host's file to `hosts/<host>/skiff-agent/<same path>` beside `projects.toml` on this computer, and opens the copy in an app as Settings › Open with › Text files says. When Text files opens in the peek, the copy opens in the default app: the peek runs on the Host. Each save of the copy goes back to the Host. When the file changed on the Host after Edit copied it, the Host refuses the save. The copy stays, and the row shows one line: "Changed on <host> after you opened it. Your copy was not sent. Edit opens the file on <host> again."
 - **Reset…** runs on the Host. A Host whose Skiff cannot send its files shows the Instructions rows with their status and no buttons.
-- When Admiral does not run, its row shows **Start Admiral**.
+- When Admiral does not run on the Host, a click on its row shows "Admiral does not run on <Host>." with **Start Admiral**. On a Host whose Skiff is too old, the line has **Update Skiff…**.
 - **Start project Skipper** shows when the Host's Skiff can start one.
 - **Start fleet Skipper** shows when the Host's Skiff can start one. The fleet Skipper, its takeover of project Skippers, and Rename fleet… run on that Host: its `projects.toml`, its ledger and its `skiffd`. A Host with an older Skiff has no fleet Skippers. Its fleet menu has no fleet Skipper items.
 
