@@ -33,14 +33,14 @@ The data sets the layout. Nothing on the board is dragged, and no setting change
 - The clusters flow left to right in cells of equal size. A row holds min(4, ceil(sqrt(n))) clusters, where n is the number of clusters. Then the row wraps. A row is as tall as its tallest cluster.
 - Admiral is at the top left. Its trunk runs down the left edge and turns right into each row.
 - The size of the window is not an input. A resize moves nothing. **Home** fits the graph to the new size.
-- A fold or a new session can change the height of a row. Nothing else moves.
+- A new session can change the height of a row. Nothing else moves.
 - The background is plain. It has no dot grid.
 
 ## Running / All
 
 The search cell in the top bar has two parts at its right: **Running** and **All**.
 
-- **Running** dims every card, cluster and connector that does not work or wait. Nothing moves. A project with no running session folds to one card with its counts, and opens again when a session in it starts. Running is the default.
+- **Running** dims every card, cluster and connector that does not work or wait. Nothing moves. Running is the default.
 - **All** shows every card as it is.
 - Each part shows how many sessions it has. The count includes only the sessions that the search finds.
 - Click a part, or press **Ctrl+Shift+E**, to change it.
@@ -54,9 +54,9 @@ A waiting card out of view shows as an amber square at the edge of the view, tow
 - Ctrl+wheel (⌘+wheel on macOS) and a pinch zoom at the pointer. The buttons at the bottom right zoom and fit.
 - Cards and clusters do not move. A drag never reorders them.
 - Click a cluster head to light it. Fleet and project clusters stay open.
-- **Ctrl+Shift+M** opens the board menu: **Fit** fits the graph, **Fold all** and **Open all** fold or open every project.
+- **Ctrl+Shift+M** opens the board menu: **Fit** fits the graph.
 
-Skiff keeps the folds and the panel's fold on this computer, for each Host.
+Skiff keeps the panel's fold on this computer, for each Host.
 
 ## Search
 
@@ -76,7 +76,6 @@ The board is read-only. Keys do not go to the sessions, and the panes keep their
 | Down | Light the first card under the lit one. Ctrl+Shift+Down does the same. |
 | Left / Right | Light the card beside the lit one, under the same parent. Ctrl+Shift+Left/Right do the same. |
 | Enter | Close mission control and go to the lit session. On a cluster, its first session. |
-| Space | Fold or open the lit cluster. On a fleet, fold or open every project in it. |
 | Home | Fit the graph. |
 | = / - | Zoom in or out. |
 | Ctrl+Shift+E | Running or All. |
@@ -85,7 +84,7 @@ The board is read-only. Keys do not go to the sessions, and the panes keep their
 | Ctrl+Shift+J | Light the next waiting card and bring it into view. |
 | Ctrl+Shift+1..9 (⌘+Option+1..9 on macOS) | Close mission control and go to the Skipper card with that number. |
 | Ctrl+Alt+Shift+L | Fold or open the panel under the canvas. |
-| Ctrl+Shift+M | The board menu: Fit, Fold all, Open all. |
+| Ctrl+Shift+M | The board menu: Fit. |
 | Ctrl+Shift+L | Close mission control and go to Admiral. If it does not run, start it. |
 | Ctrl+Shift+, | Close mission control and open Settings. |
 | Ctrl+Shift+A or Esc | Close mission control. When the search has text, the first Esc clears it. |
@@ -95,7 +94,7 @@ Other app keys do nothing while mission control is open.
 
 ## Mouse
 
-- Move the pointer over a card to light it. Click a card to go to that session. Click a folded cluster to go to its first session.
+- Move the pointer over a card to light it. Click a card to go to that session.
 - Drag to pan. The wheel pans, Ctrl+wheel zooms.
 
 ## "Update skiffd to see screens."
