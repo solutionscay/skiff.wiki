@@ -1,4 +1,9 @@
-A Host is a computer that runs Skiff sessions. **This computer** is always the first Host. You can add servers that you reach over SSH. A window shows one Host at a time. The top bar shows the Host, and the window title reads "Skiff — <Host>".
+A Host is a computer and account that runs Skiff sessions and data services.
+**This Mac** is always the first Host. You can add servers that you reach over
+SSH. A window shows one Host at a time. The top bar shows the Host, and the
+window title reads "Skiff — <Host>". Sessions, projects, Git, files, images,
+ledger, Skipper and agents come from that Host through the same capability-gated
+contract.
 
 ## Settings › Hosts
 

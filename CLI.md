@@ -1,6 +1,9 @@
 # Skiff CLI
 
-`skiff` is the command-line client for `skiffd`. It controls the same sessions and groups as the desktop app.
+`skiff` is the command-line client for one Host's `skiffd`. It controls the
+sessions and groups owned by the socket it reaches. The desktop can select This
+Mac or an SSH Host; run `skiff` on the Host that owns the sessions, or use the
+desktop's remote attach command. See [Hosts](Hosts).
 
 ## Install
 

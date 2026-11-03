@@ -1,4 +1,14 @@
-You can use the [Skiff agent](Skiff-agent), Admiral, from a phone. Connect to the computer that runs Skiff with an SSH app, for example Termius. Then use the `skiff` command in the SSH shell. You see the same sessions as in the app.
+# Remote control
+
+Skiff has shipped Hosts. A desktop window shows one selected Host: **This Mac**
+or a server reached over SSH. Add and check a server in Settings › Hosts; Skiff
+uses strict host-key checking and stream-local forwarding. Sessions, projects,
+files, ledger and Skipper then come from that Host. See [Hosts](Hosts) for setup,
+trust, reconnect and server installation.
+
+You can also use the [Skiff agent](Skiff-agent), Admiral, from a phone. Connect
+to the computer that owns the sessions with an SSH app, for example Termius.
+Then use the `skiff` command in that SSH shell. You see the sessions on that Host.
 
 ## Before you start
 
