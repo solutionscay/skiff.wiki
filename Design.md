@@ -21,7 +21,7 @@ Test every change with three questions:
 
 ## Visual rules
 
-- **Square and flush.** `border-radius: 0` everywhere. Dots and slider thumbs are round. Panes touch, with no gaps and no floating cards.
+- **Square and flush.** `border-radius: 0` everywhere. Dots and slider thumbs are round. Panes touch, with no gaps and no floating cards. One exception: in the tree, Projects, each fleet and Other are boxes with a 1px `--rule-strong` frame, 8px in from the panel's edges, with an 8px `--bg-deep` gutter between them.
 - **A line marks a region edge.** The side panel, the terminal area, the top bar and the panes have lines between them. In the tree, a 1px strong rule opens each section head (Projects, each fleet, Other), and the projects in a section part with a 1px rule. Rows in the tree have no space between them.
 - **Show only what needs a look.** An idle session has no mark unless it has unread output. Pane buttons show on the focused pane and on a hovered header. A changed file's folder shows on the current row and on hover.
 - **One rule weight.** Lines are 1px `--rule`. Pane dividers and edges of floating surfaces use `--rule-strong`. Do not stack accent lines.
