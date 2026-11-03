@@ -35,12 +35,14 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 
 | Command | Description |
 |---|---|
-| `skiff ls [--json]` | List sessions. |
-| `skiff new [--name NAME] [--cwd DIR]` | Start a shell session. |
+| `skiff ls [--json]` | List sessions. STATE adds what a program reports about itself (OSC 7501): `waiting (permission)`, `waiting (question)` or `waiting (auth)`, `idle (done)` or `idle (failed)`, `working 40%`, and `working (no output)` after 5 minutes without output. `--json` adds `program_status` while the program reports, and `waiting_cause` while the session waits. See [Waiting causes](#waiting-causes). |
+| `skiff new [--name NAME] [--cwd DIR]` | Start a shell session. From a Skipper, `new` needs `--name`. Without it, the command exits 2 and starts nothing. |
 | `skiff new -- CMD [ARGS...]` | Start a program in a terminal. |
 | `skiff new --agent ID [--name NAME]` | Start an installed agent. Use `skiff agents` to list IDs. |
 | `skiff new --type TYPE [--model MODEL] [--cwd DIR]` | Start a [task type](Skiff-agent#task-types): its agent, its model and its instruction file. A type whose agent cannot take its file exits 1 and starts nothing. Without `--name`, the session takes the type's name: `review`, then `review 2`. `--model` replaces the type's model. A custom agent refuses `--model`. |
-| `skiff new ... --group GROUP [--split SIDE] [--json]` | Put the new session in a group. Without `--cwd`, it starts in the group's folder. A full group refuses, and nothing starts. `--json` prints the full session. |
+| `skiff new ... --role ROLE` | Set the role of the session: `agent`, `task`, `server` or `shell`. The default is `agent` with `--agent` or `--type`, else `shell`. |
+| `skiff new ... --group GROUP [--split SIDE]` | Put the new session in a group. Without `--cwd`, it starts in the group's folder. A full group refuses, and nothing starts. |
+| `skiff new ... --json` | Print the new session as JSON. |
 | `skiff send SESSION TEXT [--enter] [--raw]` | Type text into a terminal. `--enter` sends Enter after the text. `--raw` sends the bytes as they are. Without it, each newline becomes Enter. With `--raw`, `send` does not read the screen and does not give exit 8. |
 | `skiff send SESSION - --enter < FILE` | Send standard input to a terminal. |
 | `skiff peek SESSION [-n LINES]` | Print the terminal screen. `-n` includes recent history. For a known agent, `peek` does not print gray suggestion text in the input box. |
@@ -48,9 +50,9 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 | `skiff attach SESSION --host HOST` | Attach to a session on a remote Host from Settings › Hosts: its name, ID or ssh destination. Open the Host in the app once first. A file that you paste goes to the Host, and the session gets the Host path. See [Hosts](Hosts). |
 | `skiff rename SESSION NAME` | Set the session name. An empty name clears it. |
 | `skiff seen SESSION` | Clear the session unread state. |
-| `skiff wait SESSION... --for STATE [--any] [--timeout SECONDS]` | Wait for `idle`, `waiting`, `done`, or `any-not-working`. |
-| `skiff events [SESSION...] [--json] [--timeout SECONDS]` | Print one line for each state change, exit, or removal. |
-| `skiff kill SESSION...` | Stop sessions and remove them. |
+| `skiff wait SESSION... --for STATE [--any] [--timeout SECONDS]` | Wait for `idle`, `waiting`, `done`, `any-not-working` or `turn`. |
+| `skiff events [SESSION...] [--json] [--timeout SECONDS]` | Print one line for each state change, exit, removal, change of what the program reports, and turn end. |
+| `skiff kill SESSION... [--force]` | Stop sessions and remove them. A session with an open ledger task (`pending`, `sent`, `blocked` or `interrupted`) is refused, from any Skipper. The command names each such session with the uid and the title of the task, and stops none of the sessions. Exit 10. Close the task with `skiff ledger update UID --state done`, or add `--force`. |
 
 `skiff send` checks the session before it types anything. A refusal types nothing.
 
@@ -58,7 +60,7 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 |---|---|
 | 0 | Sent. |
 | 1 | Error, for example no such session. |
-| 3 | The session is waiting for a person (an approval prompt or a bell). |
+| 3 | The session is waiting for a person. The message gives the cause. See [Waiting causes](#waiting-causes). |
 | 4 | The session is working. |
 | 5 | A shell, or a program Skiff cannot identify, is in front. `--shell` sends anyway. |
 | 6 | The session is done. |
@@ -68,7 +70,11 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 
 For a known agent, `send` reads the screen first. It types the text only if no key reached the session since that check, so text a person types at the same time is never mixed with it.
 
-`skiff wait` exits with code 0 when every session reaches the selected state. It exits with code 1 on timeout, 2 if a session ends or is removed first, and 3 if a session is waiting for a person. With `--any`, `wait` stops when one session reaches the state, and prints its ID, name and state. Then exit 2 means that every session ended first.
+`skiff wait` exits with code 0 when every session reaches the selected state. It exits with code 1 on timeout, 2 if a session ends or is removed first, 3 if a session is waiting for a person, and 4 with `--for turn` when a turn ended in an error that the program reported. With `--any`, `wait` stops when one session reaches the state, and prints its ID, name and state. Then exit 2 means that every session ended first.
+
+`--for turn` waits until each turn ends with a result to read: the program reported done or error (OSC 7501), or the pane's turn ended and is unread. A session whose turn already ended and is unread counts at once. With `--for idle`, `done`, `any-not-working` or `turn`, `wait` stops at once with exit 3 when any session is waiting. `--for waiting` is not changed.
+
+`skiff events` prints these lines: a state change prints the new state, an exit prints `exit` and the code, and a closed session prints `removed`. A `status` line prints when what the program reports (OSC 7501) changes its state, what it waits for or its message. A `turn` line prints when a turn ends with a result to read. With `--json`, each line is one JSON object with the key `event`: `state`, `exit`, `removed`, `status` or `turn`. No output or screen text prints.
 
 `skiff events` exits with code 0 when `--timeout` ends or every named session is removed, 1 on an error, and 2 when a name matches no session.
 
@@ -79,6 +85,19 @@ With `--for idle`, a known agent that is quiet but still shows its busy line doe
 In a Skiff terminal (`SKIFF_SESSION` is set), or when standard output is not a terminal, `wait` stops after 45 seconds when you give no `--timeout`, and a longer `--timeout` is cut to 60 seconds. An agent's shell tool stops a call after about a minute.
 
 `idle` means the terminal has been quiet for a short time. Read the screen with `skiff peek` before you treat an agent as complete. A program started in a terminal returns to an interactive shell when it exits, so it normally becomes `idle`. A terminal becomes `done` only when its shell exits.
+
+### Waiting causes
+
+A session that waits has a cause. `skiffd` records it when the session goes to `waiting`. `skiff ls --json` shows it as `waiting_cause` while the session waits. A session that does not wait, or a daemon that is older than the field, has none.
+
+| Cause | Meaning |
+|---|---|
+| `bell` | The program rang the bell. |
+| `prompt` | A prompt on screen asks for an answer. |
+| `title` | The title of the terminal asks for an action. |
+| `report` | The program reported that it is blocked (OSC 7501). |
+
+`skiff wait` and `skiff send` print the cause with exit 3, for example `reviewer (3f2a9c1b) is waiting: it rang the bell. Check its pane in Skiff.` `skiffd` also writes one log line when a session goes to `waiting`. It has the session ID, the program in front, the cause and a detail: the title, or the kind and message of the report.
 
 ## Attach and detach
 
@@ -163,7 +182,7 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff skipper --fleet FLEET [--yes]` | Attach to the fleet Skipper of `FLEET`. If it does not run, start it in `fleets/<fleet>/`. Its first message names `AGENTS.md` and `SKIPPER.md`. When project Skippers run in the fleet, the command names them and asks y/N; the fleet Skipper then takes them over. `--yes` does not ask. See [Skiff agent › Fleet Skippers](Skiff-agent#fleet-skippers). |
 | `skiff skipper --move-to PATH [--empty] [--dry-run]` | Move the Skiff agent's folder, as Settings › Skippers › Folder › Change… does. A relative `PATH` is resolved against this shell's folder. `--empty` sets up a new ledger in place of a copy. `--dry-run` shows the preview and changes nothing. The command asks before it changes the folder, so it needs a terminal. See [Skiff agent › The folder](Skiff-agent#the-folder). |
 | `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
-| `skiff ledger add --pane PANE --task TEXT [options]` | Add a task. It prints the row ID, the uid, and the result path. |
+| `skiff ledger add --pane PANE --task TEXT [options]` | Add a task and make its work folder. It prints the row ID, the uid, the folder and the result path. For a task in a plan, it also prints the plan's uid. |
 | `skiff ledger add --pane PANE --task TEXT --send [--enter]` | Add the task as `pending` and send it at once, as `ledger send` does. |
 | `skiff ledger handoff SCOPE TASK [--title TEXT] [--parent ID]` | Give a task to a project Skipper or a fleet Skipper: add a hand-off row, start that Skipper if none runs, and send it the task. `SCOPE` is a project or a fleet. A name that is both is refused: use `project:NAME` or `fleet:NAME`. Exits with the code of `send`. See [Project Skippers](Skiff-agent#project-skippers) and [Fleet Skippers](Skiff-agent#fleet-skippers). |
 | `skiff ledger send ID [--enter] [--shell] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
@@ -174,8 +193,9 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff ledger report ID... \| --all` | Mark done tasks as told to the person. A plan's ID marks its done tasks. |
 | `skiff ledger close ID...` | Close work on the person's word: a plan, or a task with no plan. Every task must be `done`. Work whose tasks are all done and reported closes by itself. |
 | `skiff ledger reopen ID...` | Open closed work again, and keep it open until one of its tasks changes state. Use it for work that waits on the person. |
-| `skiff ledger prune [--older-than AGE] [--yes]` | Remove closed work and its tasks. The default age is `7d`. Without `--yes`, print the rows and change nothing. |
-| `skiff ledger rm ID` | Remove one row now. Its result file stays. For complete work, use `close`, then `prune`. |
+| `skiff ledger prune [--older-than AGE] [--yes] [--flush]` | Remove closed work and its tasks. The default age is `7d`. Without `--yes`, print the rows and the size of their work folders, and change nothing. The work folders stay. `--flush` also removes the folders that Settings › Disk use would flush. |
+| `skiff ledger rm ID [--flush]` | Remove one row now. Its work folder and result file stay. `--flush` also removes the folder by the Disk use rule. For complete work, use `close`, then `prune`. |
+| `skiff ledger dir ID` | Print a row's work folder. A row from before work folders has none: the command exits 1 and names its result path. |
 
 `skiff skipper` reads `[skiff_agent]` in `projects.toml`. The command does these steps:
 
@@ -208,12 +228,12 @@ Most commands check the daemon first. If `skiffd` speaks another protocol, the c
 | `--type TYPE` | `add`, `update` | The task type, from `skiff agents`. Skiff stores it and never acts on it. |
 | `--state STATE` | `add`, `update`, `ls` | `sent`, `pending`, `blocked`, or `done`. For `add`, a task defaults to `pending` and a plan to `sent`. `ls` also takes `interrupted` and `gone`. |
 | `--all` | `ls` | Every row, closed work included. |
-| `--closed` | `ls` | Only closed work. It replaces `--reported`. |
+| `--closed` | `ls` | Only closed work. |
 | `--unreported` | `ls` | Only done tasks not reported yet, under their plans. |
 | `--json` | `ls`, `show` | Print JSON. `ls --json` adds `bucket` (`working`, `open` or `finished`), `closed_at` and `gone_at`. |
 | `--person` | every `ledger` command | From a shell outside Skiff: the caller is a person, not an agent. See [The owner](Skiff-agent#the-owner). |
 | `--project NAME` | `add`, `update` | The default is the project that holds the pane's folder. |
-| `--result PATH` | `add`, `update` | Where the child writes its result. The default is a path in `results/`. |
+| `--result PATH` | `add`, `update` | Where the child writes its result. The default is `result.md` in the row's work folder. |
 | `--ref TEXT` | `add`, `update` | Free text that names the work somewhere else, such as a URL or a ticket key. Skiff stores it and never reads it. |
 | `--send` | `add` | Add the task as `pending` and send it. It cannot go with `--plan` or `--state`. |
 | `--enter` | `add --send`, `send` | Press Enter after the text. |

@@ -157,7 +157,7 @@ An SSH shell is outside Skiff. In it, a `skiff ledger` command that changes a ro
 
 To read the pane of a task, get the pane id from `skiff ledger show UID`. Then run `skiff peek` on that id.
 
-Result files are in `results/` in the Skiff agent folder, `~/skiff-agent` by default. A project Skipper's results are in `projects/<project>/results/`, and a fleet Skipper's results are in `fleets/<fleet>/results/`. Read them with `cat` or `less`.
+Each task has a work folder in `results/` in the Skiff agent folder, `~/skiff-agent` by default. A project Skipper's work folders are in `projects/<project>/results/`, and a fleet Skipper's are in `fleets/<fleet>/results/`. `skiff ledger dir UID` prints the folder. The result is `result.md` in it. Read it with `cat` or `less`.
 
 To see each state change when it occurs, run:
 

@@ -1,4 +1,4 @@
-Mission control shows the Host's whole agent hierarchy as a graph, over the whole window: Admiral at the top, the fleet and project Skippers under it, each project a cluster of session cards, and the strings between them from the ledger. Use it to see who works, who waits, who gave what to whom, and to go to one of them.
+Mission control shows the Host's whole agent hierarchy as a graph, over the whole window: Admiral at the top, the fleet and project Skippers under it, each project a cluster of session cards, and the connectors between them from the ledger. Use it to see who works, who waits, who gave what to whom, and to go to one of them.
 
 The keys on this page are the defaults. On macOS, Ctrl+Shift is ⌘+Shift. `[keys]` in `projects.toml` can change them, and F1 shows the keys in use.
 
@@ -11,22 +11,36 @@ The board opens fitted to the whole graph, then closer on the focused session wh
 
 ## What it shows
 
-- **Admiral** at the top, with its hand-offs and tasks. Its mark is the watcher.
-- A Skipper's card shows its face, its model icon, and the number of its 1..9 key. The numbers go down each fleet: the fleet Skipper, then its project Skippers. The Skippers of projects in no fleet come last.
-- A **fleet** is a frame. Its Skipper's card is at the top of the frame, and its projects are clusters in a row under it. A project in no fleet is a cluster with its Skipper's card above it. Projects with no sessions are left out. **Other** is the last cluster: the sessions in no project.
-- A **card** is one session: a head in the project color with the time in its state, then the state mark, the agent icon, the title and a line with its ledger task and uid, or the shell's program, or its state. A Skipper's card shows how many of its panes work, wait and are open.
-- A **string** runs from a parent's foot to a child's pin. Admiral to a Skipper is a hand-off, with the hand-off's title on the string. A Skipper to a pane is a task; Admiral to a pane is its own task. A plain session has no string. The string takes the child's state color: blue with dashes that march while it works, amber while it waits, grey when it is done.
+- **Admiral** at the top left, with its hand-offs and tasks.
+- **Admiral and each Skipper** are terminal windows. A window has the pane header (the agent icon, the name, the state mark and the program's note) and a body. The body has two columns with a 1px rule between them. The face is in the left column. The state is in the right column. The body wears the theme of the pane: the session theme, else the project theme, else the app theme.
+- The **state column** has three lines. First, the state word in its state color, with a detail: the time in the state when it works, the cause when it waits (bell, approval, action or blocked), or the clock time when it is done. Second, the current ledger task: the open hand-off to the Skipper, else the first open task it owns, else "no task". Third, the counts: Admiral's open hand-offs and tasks, or a Skipper's open tasks, then how many of their panes wait.
+- The windows have three sizes, set by the face: Admiral 88 px, a fleet Skipper 72 px and a project Skipper 56 px.
+- A Skipper's header shows the number of its 1..9 key. The numbers go down each fleet: the fleet Skipper, then its project Skippers. The Skippers of projects in no fleet come last.
+- A **cluster** is a tidy tree: a fleet, a project in no fleet, or **Other**. The Skipper's window is on top. Its projects and sessions hang under it, indented, on a rail from the bottom of the face. A fleet is also a frame. A project in a fleet that has its own Skipper hangs its sessions on that Skipper's rail inside the frame. Projects with no sessions are left out. **Other** is the last cluster: the sessions in no project.
+- A **card** is one session: a head in the project color with the time in its state, then the state mark, the agent icon, the title and a line with its ledger task and uid, or the shell's program, or its state.
+- A **connector** links a parent to a child, from the bottom middle of the parent's face (or a card's foot). It is solid, with right angles and rounded corners. Admiral to a Skipper is a hand-off. A Skipper to a pane is a task. Admiral to a pane is its own task. A plain session has no connector. A connector takes the child's state color: blue while it works, amber while it waits, grey when it is idle or done. Where connectors share a run, waiting shows over working, and working over idle.
 - A **plan** is a caption above its cards in the cluster, with the number of its tasks that are done.
 - The **panel** under the canvas shows the lit card: the last 12 lines of its screen, read-only text from `skiffd` once a second, and its task, owner, state and result, or a Skipper's hand-offs. **Ctrl+Alt+Shift+L**, or the chevron in its head, folds the panel to a rail.
 - The top bar counts the sessions on the board and the sessions that wait.
 
-A Host whose Skiff has no ledger shows the cards and no strings, with one line under the top bar that says so.
+A Host whose Skiff has no ledger shows the cards and no connectors, with one line under the top bar that says so.
+
+## Layout
+
+The data sets the layout. Nothing on the board is dragged, and no setting changes it.
+
+- The clusters are in the order of the sidebar.
+- The clusters flow left to right in cells of equal size. A row holds min(4, ceil(sqrt(n))) clusters, where n is the number of clusters. Then the row wraps. A row is as tall as its tallest cluster.
+- Admiral is at the top left. Its trunk runs down the left edge and turns right into each row.
+- The size of the window is not an input. A resize moves nothing. **Home** fits the graph to the new size.
+- A fold or a new session can change the height of a row. Nothing else moves.
+- The background is plain. It has no dot grid.
 
 ## Running / All
 
 The search cell in the top bar has two parts at its right: **Running** and **All**.
 
-- **Running** dims every card, cluster and string that does not work or wait. Nothing moves. A project with no running session folds to one card with its counts, and opens again when a session in it starts. Running is the default.
+- **Running** dims every card, cluster and connector that does not work or wait. Nothing moves. A project with no running session folds to one card with its counts, and opens again when a session in it starts. Running is the default.
 - **All** shows every card as it is.
 - Each part shows how many sessions it has. The count includes only the sessions that the search finds.
 - Click a part, or press **Ctrl+Shift+E**, to change it.
@@ -34,19 +48,15 @@ The search cell in the top bar has two parts at its right: **Running** and **All
 
 A waiting card out of view shows as an amber square at the edge of the view, toward it. Click the square to bring the card into view.
 
-## Move things
+## Move the view
 
 - Drag empty space, or use the wheel, to pan. Shift+wheel pans sideways.
 - Ctrl+wheel (⌘+wheel on macOS) and a pinch zoom at the pointer. The buttons at the bottom right zoom and fit.
-- A thing moves only inside its parent. Drag a card to reorder it in its cluster: the other cards make room, and the card snaps into a slot. A card never leaves its frame.
-- Drag a project cluster by its head, or by its Skipper's card. In a fleet, the cluster moves inside the fleet frame, and the frame grows to hold it. The cluster cannot leave the fleet.
-- A fleet frame, a project in no fleet, Other and Admiral move freely on the canvas.
-- A drop outside the parent springs back to the last valid place. A drop never changes the project or the fleet of a session: a session's project comes from its folder.
-- A moved cluster keeps its offset from its automatic place, and a cluster keeps the order of its cards, so a new session or a fold does not undo a move.
-- Click the chevron in a cluster head, or double-click the head, to fold the cluster to one card. Its strings then tie to that card.
-- **Ctrl+Shift+M** opens the board menu: **Arrange** puts everything back on the grid, **Fit** fits the graph, **Fold all** and **Open all** fold or open every project.
+- Cards and clusters do not move. A drag never reorders them.
+- Click the chevron in a cluster head, or double-click the head, to fold the cluster to one card. Its connectors then tie to that card. A project in a fleet that has its own Skipper keeps the Skipper's window when it folds.
+- **Ctrl+Shift+M** opens the board menu: **Fit** fits the graph, **Fold all** and **Open all** fold or open every project.
 
-Skiff keeps the moves, the folds and the panel's fold on this computer, for each Host.
+Skiff keeps the folds and the panel's fold on this computer, for each Host.
 
 ## Search
 
@@ -75,7 +85,7 @@ The board is read-only. Keys do not go to the sessions, and the panes keep their
 | Ctrl+Shift+J | Light the next waiting card and bring it into view. |
 | Ctrl+Shift+1..9 (⌘+Option+1..9 on macOS) | Close mission control and go to the Skipper card with that number. |
 | Ctrl+Alt+Shift+L | Fold or open the panel under the canvas. |
-| Ctrl+Shift+M | The board menu: Arrange, Fit, Fold all, Open all. |
+| Ctrl+Shift+M | The board menu: Fit, Fold all, Open all. |
 | Ctrl+Shift+L | Close mission control and go to Admiral. If it does not run, start it. |
 | Ctrl+Shift+, | Close mission control and open Settings. |
 | Ctrl+Shift+A or Esc | Close mission control. When the search has text, the first Esc clears it. |
@@ -86,7 +96,7 @@ Other app keys do nothing while mission control is open.
 ## Mouse
 
 - Move the pointer over a card to light it. Click a card to go to that session. Click a folded cluster to go to its first session.
-- Drag to pan. Drag a card to reorder it in its cluster. Drag a cluster head to move the cluster inside its fleet, or on the canvas. The wheel pans, Ctrl+wheel zooms.
+- Drag to pan. The wheel pans, Ctrl+wheel zooms.
 
 ## "Update skiffd to see screens."
 

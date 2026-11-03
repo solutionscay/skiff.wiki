@@ -12,8 +12,8 @@ Test every change with three questions:
 
 ## Product rules
 
-- **Panes are for sessions.** Diffs and terminal tools run in the peek over the terminals. Apps with a window of their own open outside Skiff (Settings › Open with). The peek never adds a session pane.
-- **The current row owns the main area.** A change, file or folder row shows its preview. A session or group row shows its panes. Enter goes into what shows. Space opens or closes.
+- **Panes are for sessions.** Files and diffs open as Settings › Open with says. A terminal tool runs in the peek over the terminals. An app opens its own window. A file with no command goes to the system's default app. The peek never adds a session pane, and its tool is not a session to the user.
+- **The current row owns the main area.** A change, file or folder row shows its preview. A session or group row shows its panes. Only `select()` changes the current row; a render only ends a preview. Enter goes into what shows. Space opens or closes.
 - **Sessions outlive the window.** `skiffd` owns every PTY. Closing a pane, a group or the window does not end a session. End and Kill ask first. Closing or removing a project also ends its sessions. Close asks when sessions run; Remove always asks.
 - **Hands off the agent setup.** Skiff installs no hooks or plugins and writes nothing into an agent's config or data folder. On request, Resume runs the agent's CLI resume command. An integration, if one exists, is a separate package that the user installs.
 - **Restore as shells.** After a daemon restart, each saved session comes back as a shell in its folder. Resume offers the agent's picker, a conversation list, or Continue latest. The user chooses how to resume. Reopening the window reconnects to live sessions.
@@ -22,10 +22,10 @@ Test every change with three questions:
 ## Visual rules
 
 - **Square and flush.** `border-radius: 0` everywhere. Dots and slider thumbs are round. Panes touch, with no gaps and no floating cards. One exception: in the tree, Projects, each fleet and Other are boxes with a 1px `--rule-strong` frame, 8px in from the panel's edges, with an 8px `--bg-deep` gutter between them.
-- **A line marks a region edge.** The side panel, the terminal area, the top bar and the panes have lines between them. In the tree, a 1px strong rule opens each section head (Projects, each fleet, Other), and the projects in a section part with a 1px rule. Rows in the tree have no space between them.
-- **Show only what needs a look.** An idle session has no mark unless it has unread output. Pane buttons show on the focused pane and on a hovered header. A changed file's folder shows on the current row and on hover.
+- **A line marks a region edge.** The side panel, the terminal area, the top bar and the panes have lines between them. In the tree, each section box (Projects, each fleet, Other) has a 1px strong frame, and the projects in a box part with a 1px rule. Rows in the tree have no space between them. The side panel never shows a scrollbar. The wheel, the trackpad and the keys still scroll it.
+- **Show only what needs a look.** An idle session has no mark unless it has unread output. A shell at its prompt has no mark. The bell means an agent asks for approval. The flag means a turn or a command ended out of sight. Pane buttons show on the focused pane and on a hovered header. A changed file's folder shows on the current row and on hover.
 - **One rule weight.** Lines are 1px `--rule`. Pane dividers and edges of floating surfaces use `--rule-strong`. Do not stack accent lines.
-- **One row grid.** Project rows, the Skiff agent row, menu items and pane headers are `--row` high (40px at zoom 1). Worktree rows in the tree, session rows, file rows and the Changes and Files headers use 20px. A section head in the tree is 32px; the first one is 28px. The top bar is 48px. A Skippers list row is 60px. The TREE | SKIPPERS bar is 32px. Standard side padding is 16px; nested rows use indentation.
+- **One row grid.** Project rows, section heads in the tree, the fleet Skipper row, menu items and pane headers are `--row` high (40px at zoom 1). Worktree rows in the tree, session rows, file rows and the Changes and Files headers use 20px. The agent rows in the tree step down in size: the Skiff agent row is 60px with a 40px face, the fleet Skipper row is 40px with a 28px face, and a project Skipper row is 30px with a 20px face. The top bar is 48px. A Skippers list row is 60px. The TREE | SKIPPERS bar is 32px. Standard side padding is 16px; nested rows use indentation. A chevron sits at the end of its row, so the indent shows only the hierarchy.
 - **Settings grid.** A Settings pane uses only 40px multiples: no 20px lines, no gaps; section heads are 40px tinted bands.
 - **Everything zooms.** Write lengths as `calc(N * var(--u))` and font sizes as `calc(Npx * var(--zoom, 1))`. Rules and small accent bars use fixed pixel widths. Measured positions use pixels.
 - **Tokens only.** Colors come from `styles/tokens.css`. A theme changes the tokens. The color picker uses fixed white and black for its cursor contrast.
@@ -58,7 +58,7 @@ Themes are location cues. One look tells you which project or session you are in
 - **Focus goes back.** A menu or dialog gives the keys back to the row or terminal that opened it. It does not change the selection.
 - **Two regions.** The tree and the terminal have one tab stop each. F6 steps between them. In the tree, the stop is the current row.
 - **Two views.** The side panel shows the tree or the Skippers list. TREE | SKIPPERS at its top and Ctrl+Alt+Shift+S switch them. View › Show Skippers also switches them, and the choice lasts across restarts. A row adds no band or line for the state. The model icon and the time show it.
-- **One tree.** The tree shows the Skiff agent, fleets, projects, worktrees, groups and sessions in one tree. A click on a fleet head or a project row folds or opens it. Sessions and groups open from their own rows. Mission control opens from Ctrl+Shift+A, View › Mission control or the palette. A fleet head does not open it.
+- **One tree.** The tree shows the Skiff agent, fleets, projects, worktrees, groups and sessions in one tree. A click on a fleet head or a project row folds or opens it. A project Skipper sits under its project, in the worktree column. Sessions and groups open from their own rows. Mission control opens from Ctrl+Shift+A, View › Mission control or the palette. A fleet head does not open it.
 - **Fold only with children.** A row folds only when something is under it. A row with nothing under it has no chevron, no fold and no hover. A folded row shows a rollup of its waiting, working and unread sessions. Folds persist.
 - **Ask before you destroy.** Actions that end live sessions or remove a project ask. They say which sessions end and what stays. Removing a selection of already exited sessions needs no confirmation. Other actions do not ask.
 
@@ -70,6 +70,7 @@ Themes are location cues. One look tells you which project or session you are in
 - Use sentence case. An item that opens a dialog or more choices ends in "…".
 - Name the scope: "Session theme", "Project theme", "Close the pane. The session keeps running."
 - Keep the tone plain and dry. Leave out hype.
+- Words come from the catalog: `t("key")` from `i18n`. Add each new line to `i18n/en.ts` and to the other catalogs (`es.ts`, `zh.ts`); a catalog without the line shows English. Fill names with `{name}` placeholders and counts with `tn()` plural lines, not string joins. Match code on ids, never on the words.
 
 ## Before you ship a UI change
 

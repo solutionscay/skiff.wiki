@@ -92,7 +92,7 @@ Setup writes only the parts that are missing. It keeps your edits.
 | `CLAUDE.md`, `GEMINI.md` | Links to `AGENTS.md`. |
 | `.agents/skills/skiff-cli` | A link to Skiff's copy of the `skiff-cli` skill. |
 | `.claude` | A link to `.agents`, for Claude Code's skills. |
-| `results/` | Result files from child sessions. |
+| `results/` | One work folder for each ledger row, with the result of the child session. See [Work folders](#work-folders). |
 | `cache/` | The [Images](Images) library: images dropped or pasted on a pane, and `images.json` with their names and pins. |
 | `types/` | One instruction file per [task type](#task-types): `types/<type>.md`. Edit in Settings › Task types makes it. |
 | `ledger.db` | The task ledger. Skiff makes it on first use. |
@@ -164,25 +164,27 @@ A shell pane in Skiff is a person, so it can change rows. A shell outside Skiff,
 
 `--ref` stores free text, such as a URL or a ticket key. Skiff does not read it. The ledger does not need a tracker, git, or a network.
 
-### Result paths
+### Work folders
 
-When `add` gets no `--result`, it stores and prints a path in `results/` beside the ledger. The date is today's date in local time. The slug is the task text in lowercase ASCII words joined by `-`, at most 40 characters.
+Each row has a work folder in `results/` beside the ledger. `add` and `handoff` make it. Everything for the task goes in it. The name is `<uid>-<slug>`. The slug is the title, or the task text when there is no title, as lowercase ASCII words joined by `-`, at most 40 characters. The name never changes.
 
-| Row | Path |
+When `add` gets no `--result`, it stores and prints `result.md` in the work folder. A plan has `plan.md`.
+
+| Row | Folder |
 |---|---|
-| A task with no plan | `results/<date>-<uid>-<slug>.md` |
-| A plan | The folder `results/<date>-<uid>-<slug>/`, with `plan.md` in it |
-| A task in a plan | `<uid>-<slug>.md` in the plan's folder |
+| A task with no plan, a plan, or a hand-off | `results/<uid>-<slug>/` |
+| A task in a plan, or under a hand-off | `<uid>-<slug>/` in the folder of that plan or hand-off |
 | A hand-off to a project, or a project Skipper's row | The same names in `projects/<project>/results/` |
 | A hand-off to a fleet, or a fleet Skipper's row | The same names in `fleets/<fleet>/results/` |
 
-`add` makes no file. `rm` deletes no file.
+`add` makes the folder and no file in it. `skiff ledger dir ID` prints a row's folder. A row from before work folders keeps its result path and has no folder. `rm` and `prune` keep the files. With `--flush`, they also remove the work folders that Settings › Disk use would flush. See [Disk use](#disk-use).
 
 ### Older ledgers
 
 - A ledger from before version 3 moves aside to `ledger.db.old` on first use. A new, empty ledger starts. Skiff prints one line that says so.
 - A ledger from version 3 to 9 gets each new column in place, with its rows.
-- A version 9 ledger changes to version 10 on the first `skiff ledger` command. No work is marked as reopened, so done and reported work closes at the next command that changes the ledger. The app reads a version 10 ledger only. Until a command updates the file, the panel shows an error.
+- A version 9 ledger changes to version 10 on the first `skiff ledger` command. No work is marked as reopened, so done and reported work closes at the next command that changes the ledger.
+- A version 10 ledger changes to version 11 on the first `skiff ledger` command. It adds the work folder. No row has one, so each old row keeps its result path. The app reads a version 11 ledger only. Until a command updates the file, the panel shows an error.
 
 ## The Ledger panel
 
@@ -222,11 +224,18 @@ The agent icon on the Skiff agent's row shows the watcher. While the watcher run
 | Is gone | Skiff sets its open tasks `done`. The owner gets a line that names them. It tells the person, then runs `skiff ledger report`. |
 | Is a project or fleet Skipper that is idle, with a `pending` hand-off | Admiral gets a line that names the hand-off and the command that sends it. |
 | Restarted after the send | The agent gets a line that names the task's uid as interrupted. This occurs once for each watcher run. The watcher then stops following that pane for the task. |
+| A project or fleet Skipper's hand-off is open, has at least one task, and every task is `done` | That Skipper gets one line for each such hand-off. It tells the Skipper to write its result and run `skiff ledger update UID --state done --result PATH`. Tasks inside a plan under the hand-off count. The line comes once. If the hand-off opens again, the Skipper gets it again. Admiral gets no line for it. |
 
 A line looks like this:
 
 ```
 [watch] pane reviewer 3f2a9c1b is idle. Read it, then mark it seen.
+```
+
+A line for a hand-off whose tasks are all done looks like this:
+
+```
+[watch] hand-off 7c2e91ab: every task is done. Write your result to PATH, then run skiff ledger update 7c2e91ab --state done --result PATH
 ```
 
 A line for a pending task looks like this:
@@ -308,7 +317,7 @@ The fleet menu also has **Hide projects**. It hides the project rows of the flee
 | Session name | `<fleet> Skipper`, for example `Harbor Skipper` |
 | Agent | The agent and model that Settings › Skippers names for project and fleet Skippers. Same as Admiral takes Admiral's agent with that model. |
 | In the tree | The first row under its fleet head. It reads "Skipper". |
-| Everywhere else | "Skipper · Harbor": the pane header, the window title, the Ledger and search. In Mission control, its card is at the top of its fleet's frame. |
+| Everywhere else | "Skipper · Harbor": the pane header, the window title, the Ledger and search. In Mission control, its window is at the top of its fleet's frame. |
 
 The scope is the fleet as `projects.toml` has it now. The ledger refuses a fleet Skipper's `add --pane` and `update --pane` when the pane is in a project outside the fleet. When a project joins or leaves the fleet, the fleet Skipper gets one line:
 
@@ -391,23 +400,24 @@ The agent gets the file when the type starts. The file adds to the agent's own p
 
 ## Disk use
 
-Settings › Disk use counts the files in the Skiff agent's folder:
+Settings › Disk use shows the Skiff agent's folder as a tree. The columns are Name, Size, Can flush and State. A folder opens and closes. A work folder shows its ledger title.
 
-| Row | Content |
+One rule gives each file its state:
+
+| State | Meaning |
 |---|---|
-| Images | The [Images](Images) library in `cache/`. **Flush images** removes every image that is not pinned. |
-| Pinned | The pinned images. |
-| Results | Result files, with a row for each Skipper. |
-| Closed work | Result files of closed work. **Flush done work…** removes them. |
-| Logs | The log files. |
-| Other | Every other file. Skiff never removes these. |
-| Total | The whole folder. |
+| Protected | Skiff's own files, pinned images, files Skiff cannot read, and a Git checkout that is dirty, ahead of its upstream, has no upstream, or that Git cannot read. The work folder that holds such a checkout is protected too. |
+| In use | A file in the folder of a live pane. A work folder whose task is not done, whose pane works, or where a file changed in the last 15 minutes. |
+| Held | A file outside the work folders that changed in the last 24 hours. |
+| Stale | All the rest. A flush can remove it. |
 
-Flush done work… shows the counts first and asks. Then it counts again and removes only the files that are on both lists. Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay. A file that no ledger row names counts as Other.
+A file in a work folder takes the state of its folder, and the folder goes as one unit. Without the session list or the ledger, nothing is stale.
 
-If Skiff cannot make the folder, Disk use shows one line: "Skiff cannot make the folder PATH."
+**Flush…** on a row, and **Flush now…** for the whole folder, show what goes and what stays, and ask. Then Skiff counts again and removes only the items that are on both lists. It tells how many items stayed because they changed after the count. A ledger row whose folder went shows "Result flushed". Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay.
 
-**Auto flush** removes images older than a number of days when Skiff starts. The default is 30 days. The value is `cache_days` under `[skiff_agent]` in `projects.toml`, and 0 turns it off. Auto flush also keeps pinned images.
+If the daemon or the ledger cannot be read, Disk use shows one line that says so.
+
+**Auto flush** removes stale items whose last change is older than a number of days when Skiff starts. The default is 30 days. The value is `cache_days` under `[skiff_agent]` in `projects.toml`, and 0 turns it off. It uses the same rule.
 
 ## On a Host
 
