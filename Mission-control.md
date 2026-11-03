@@ -53,7 +53,7 @@ A waiting card out of view shows as an amber square at the edge of the view, tow
 - Drag empty space, or use the wheel, to pan. Shift+wheel pans sideways.
 - Ctrl+wheel (⌘+wheel on macOS) and a pinch zoom at the pointer. The buttons at the bottom right zoom and fit.
 - Cards and clusters do not move. A drag never reorders them.
-- Click the chevron in a cluster head, or double-click the head, to fold the cluster to one card. Its connectors then tie to that card. A project in a fleet that has its own Skipper keeps the Skipper's window when it folds.
+- Click a cluster head to light it. Fleet and project clusters stay open.
 - **Ctrl+Shift+M** opens the board menu: **Fit** fits the graph, **Fold all** and **Open all** fold or open every project.
 
 Skiff keeps the folds and the panel's fold on this computer, for each Host.
