@@ -113,7 +113,7 @@ New session on a Host opens a menu of folders on that Host: the focused session'
 
 ## Skipper and agents on a Host
 
-Settings › Agents and Settings › Skippers show the settings of the Host in the window, under a band with its name. Changes go to that Host. A Host with an older Skiff shows them read-only.
+Settings › Agents, Settings › Skippers and Settings › Task types show the settings of the Host in the window, under a band with its name. Changes go to that Host. A Host with an older Skiff shows them read-only.
 
 - **Program** in Settings › Agents shows where that Host found the program. **Change…** opens the folder picker on the Host, then a menu of the programs in that folder. A Host with an older Skiff has no such menu.
 

@@ -3,7 +3,7 @@ The Skiff guide: how to use the app, and how it works. It adds to the [README](h
 - [Glossary](Glossary) — the terms this codebase uses for its own screen areas, session-tree contents, and keyboard navigation.
 - [Mission control](Mission-control): the agent hierarchy as a graph. Admiral, the Skippers, and each project's session cards, with connectors from the ledger. Its keys and mouse use.
 - [Glossary › Tree contents](Glossary#tree-contents): projects and plain folders, fleets, worktrees, groups, sessions, closed projects and workspaces.
-- [Skiff agent › Task types](Skiff-agent#task-types): Settings › Skippers › Task types.
+- [Skiff agent › Task types](Skiff-agent#task-types): Settings › Task types.
 - [Open with](Open-with) — commands for Settings › Open with: diff viewers, editors, Markdown apps, and browsers.
 - [Images](Images): drop and paste images on a pane, and the Images library.
 - [Design](Design): how Skiff looks and behaves. Visual, interaction and copy rules for UI changes.

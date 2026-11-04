@@ -161,7 +161,7 @@ The app compares the daemon's protocol number with its own. The `skiff` CLI refu
 
 This page lists every session in `skiffd`. The top line shows the daemon version, its uptime, the number of sessions and its memory use. A value that the daemon does not report shows "—". On macOS, memory shows "—". The list refreshes every 5 seconds.
 
-The columns are State, Session, Program, Workspace, Folder, Out and Age. Click a column head to sort. Click it again to reverse the order. By default, sessions outside the workspace come first. Their Workspace cell shows "owner missing", "closed: <project>" or "no project". **Reveal** shows the session.
+The columns are State, Session, Program, Workspace, Folder, Out, Age and Actions. Click a column head to sort. The Actions head does not sort. Click it again to reverse the order. By default, sessions outside the workspace come first. Their Workspace cell shows "owner missing", "closed: <project>" or "no project". **Reveal** shows the session.
 
 To select rows, click, Shift+click or Ctrl+click (⌘ on macOS). You can also use the arrow keys, Home, End and Space. Ctrl+A (⌘A) selects all rows. Esc clears the selection. **Sink…** kills the selected sessions. The **Abandon Ship** dialog asks first. Unsaved work in those terminals is lost.
 
