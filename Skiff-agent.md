@@ -4,16 +4,23 @@ Its row is always at the top of the tree. No Skipper starts by itself. The first
 
 ## Settings › Skippers
 
+The page is one table, with one row for each Skipper, then the task types.
+
+| Column | Content |
+|---|---|
+| Skipper | The face and the name. A click on a fleet or project Skipper's face changes it. Admiral wears the Skiff mascot's head. A remote Host's faces do not change here. See [Glossary › Skipper face](Glossary#screen-areas). |
+| Agent | The agent. |
+| Model | One word. Empty: the agent's default. A custom agent takes its model in its command. A change applies at the next start. |
+| Instructions | The state of the Skipper's file, **Edit** and **Reset…**. See [Instructions](#instructions). |
+
 | Row | Content |
 |---|---|
-| Folder | The path, with Copy path, Show in file manager and Change…. See [The folder](#the-folder). |
-| Main | The main Skipper's name. The default is Admiral. |
-| Project/Fleet | The name for every project and fleet Skipper. The default is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. |
-| Agent | The agent, then the model. An empty model is the agent's default. A custom agent takes its model in its command. A change applies at the next start. |
-| Continue on restore | The continue line and its switch. |
-| Project and fleet Skippers › Agent | One agent and model for project and fleet Skippers. The default agent is Same as Admiral: Admiral's agent, with the model in this row. An empty model is the agent's default. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper, with that agent's default model. |
-| Instructions | One file per Skipper. See [Instructions](#instructions). |
-| Avatars | One row for each fleet and project Skipper, with its face and **Change…**. Admiral wears the Skiff mascot's head. A remote Host shows no rows. See [Glossary › Skipper face](Glossary#screen-areas). |
+| Admiral | The main Skipper's name, agent, model and file. The default name is Admiral. |
+| Continue on restore | Under Admiral. The continue line and its switch. |
+| all | Under **Project and fleet Skippers**. The name for every project and fleet Skipper, and one agent and model for them. The default name is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. The default agent is Same as Admiral: Admiral's agent, with the model in this row. |
+| Each fleet and project Skipper | A dim agent and model come from the all row. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper, with that agent's default model. Its row shows that agent bright, read-only. |
+
+The Skiff agent's folder is on Settings › Disk use. See [The folder](#the-folder).
 
 The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent` and `project_model` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
 
@@ -29,7 +36,7 @@ Each Skipper reads one file that you own. Skiff writes it once from a template a
 
 `AGENTS.md` is the base of every Skipper. A `SKIPPER.md` holds only the section for its fleet or project. The first message of a project or fleet Skipper is: "Read `~/skiff-agent/AGENTS.md`, then `<folder>/SKIPPER.md`. `SKIPPER.md` wins where the two differ. Then do the First steps." When a hand-off starts the Skipper, the first message ends with the hand-off, so it takes it in the same turn. The fleet file names no project. The fleet Skipper reads its projects from `skiff projects --json` at the start of each turn.
 
-The table lists Admiral, then each fleet, then each open project, in tree order. The head shows the number of files and of edited files. Each row has a status:
+The table lists Admiral, then each fleet, then each open project, in tree order. Each row has a status. A hover shows the file:
 
 | Status | Meaning |
 |---|---|
@@ -70,7 +77,7 @@ For 15 seconds after Skiff types a start line, a second open types nothing.
 
 The default folder is `~/skiff-agent`. Skiff makes it when the app starts. At start, Skiff makes only the folder, the `.skiff-agent` marker, `cache/` and `avatar.toml`. The first start of a Skipper adds its files to the same folder. A line under the path shows only when the folder cannot be used.
 
-To use a different folder, select **Change…** in Settings › Skippers › Folder, or run `skiff skipper --move-to PATH`. Add `--dry-run` to see what the command would do. Both end the Skiff agent's session first, because it works in the old folder. You can also set `folder` under `[skiff_agent]` in `projects.toml` by hand. Add `--empty` to start a new ledger in place of a copy. `--move-to` asks first, so it needs a terminal. While tasks still run in the old folder, Settings and the CLI ask first, because their results stay in the old folder.
+To use a different folder, select **Change…** in Settings › Disk use › Folder, or run `skiff skipper --move-to PATH`. Add `--dry-run` to see what the command would do. Both end the Skiff agent's session first, because it works in the old folder. You can also set `folder` under `[skiff_agent]` in `projects.toml` by hand. Add `--empty` to start a new ledger in place of a copy. `--move-to` asks first, so it needs a terminal. While tasks still run in the old folder, Settings and the CLI ask first, because their results stay in the old folder.
 
 The folder at the new path decides what Skiff does:
 
@@ -94,7 +101,7 @@ Setup writes only the parts that are missing. It keeps your edits.
 | `.claude` | A link to `.agents`, for Claude Code's skills. |
 | `results/` | One work folder for each ledger row, with the result of the child session. See [Work folders](#work-folders). |
 | `cache/` | The [Images](Images) library: images dropped or pasted on a pane, and `images.json` with their names and pins. |
-| `types/` | One instruction file per [task type](#task-types): `types/<type>.md`. Edit in Settings › Task types makes it. |
+| `types/` | One instruction file per [task type](#task-types): `types/<type>.md`. Edit in Settings › Skippers › Task types makes it. |
 | `ledger.db` | The task ledger. Skiff makes it on first use. |
 | `avatar.toml` | Admiral's face. Each `fleets/<fleet>/` and `projects/<project>/` has its own. Skiff writes a random face the first time the app reads the folder. |
 | `projects/<project>/`, `fleets/<fleet>/` | A project or fleet Skipper's `SKIPPER.md`, `results/` and `avatar.toml`. |
@@ -370,14 +377,14 @@ A fleet whose Skipper runs does not dissolve when a drag leaves one project in i
 
 ## Task types
 
-Settings › Task types names the agent and the model that Admiral starts for each kind of task. Admiral picks the type and runs `skiff new --type TYPE`. Skiff reads no task text.
+The Task types band of Settings › Skippers names the agent and the model that Admiral starts for each kind of task. **Add task type…** asks for the name. Admiral picks the type and runs `skiff new --type TYPE`. Skiff reads no task text.
 
 | Column | Content |
 |---|---|
-| TYPE | The name: lowercase letters, digits and `-`. |
-| AGENT | An agent from Settings › Agents. |
-| MODEL | Empty: the agent's default. A custom agent takes its model in its command. |
-| INSTRUCTIONS | The size of the type's instruction file, or none. Then **Edit**. |
+| Skipper | The name of the type: lowercase letters, digits and `-`. |
+| Agent | An agent from Settings › Agents. |
+| Model | Empty: the agent's default. A custom agent takes its model in its command. |
+| Instructions | The size of the type's instruction file, or none. **Edit** is at the end of the row. |
 
 Each type has one instruction file, `types/<type>.md` in the agent folder. You own the text. Skiff owns the name:
 
@@ -400,7 +407,7 @@ The agent gets the file when the type starts. The file adds to the agent's own p
 
 ## Disk use
 
-Settings › Disk use shows the Skiff agent's folder as a tree. The columns are Name, Size, Can flush and State. A folder opens and closes. A work folder shows its ledger title.
+Settings › Disk use shows the Skiff agent's folder, then **Auto flush**, then the folder as a tree. The columns are Name, Size, Can flush and State. A folder opens and closes. A work folder shows its ledger title.
 
 One rule gives each file its state:
 
@@ -413,7 +420,7 @@ One rule gives each file its state:
 
 A file in a work folder takes the state of its folder, and the folder goes as one unit. Without the session list or the ledger, nothing is stale.
 
-**Flush…** on a row, and **Flush now…** for the whole folder, show what goes and what stays, and ask. Then Skiff counts again and removes only the items that are on both lists. It tells how many items stayed because they changed after the count. A ledger row whose folder went shows "Result flushed". Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay.
+**Flush…** on a row shows what goes and what stays, and ask. Then Skiff counts again and removes only the items that are on both lists. It tells how many items stayed because they changed after the count. A ledger row whose folder went shows "Result flushed". Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay.
 
 If the daemon or the ledger cannot be read, Disk use shows one line that says so.
 
@@ -421,7 +428,7 @@ If the daemon or the ledger cannot be read, Disk use shows one line that says so
 
 ## On a Host
 
-On a Host, Admiral runs on the server, in a folder on the server. Settings › Skippers and Settings › Task types show that Host's settings and files, with the Host's name under the head. **Change…** opens a folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
+On a Host, Admiral runs on the server, in a folder on the server. Settings › Skippers and Settings › Disk use show that Host's settings and files, under a band with the Host's name. Disk use shows only the Host's image cache there, and has no Auto flush row. **Change…** opens a folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
 
 ## Runs apart from the login
 

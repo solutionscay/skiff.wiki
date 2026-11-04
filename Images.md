@@ -26,7 +26,6 @@ Settings › Images shows the same library as a gallery. Open it with Edit › S
 | Click the row | Enter | Open the image with Settings › Open with › Images. With an empty row, the system's default app opens it. |
 | **Insert** | I | Type the image's path into the focused pane. |
 | **Pin** / **Unpin** | P | Keep the image when Skiff flushes the cache. |
-| **Copy path** | C | Copy the image's path. |
 | × | Delete | Delete the image file. |
 | | Up, Down | Light the next or previous row. |
 | | Type | Search the images. |

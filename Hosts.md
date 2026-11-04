@@ -7,17 +7,18 @@ contract.
 
 ## Settings › Hosts
 
-Open Settings and select **Hosts**. The list has four columns:
+Open Settings and select **Hosts**. The list has these columns:
 
 | Column | Content |
 |---|---|
-| NAME | The Host's name. A check mark shows the Host in this window. |
-| SERVER | The SSH server. |
-| SKIFF | The Skiff version on the server. |
-| STATE | Connected, Needs attention, or Not checked. |
+| Name | The Host's name. A check mark shows the Host in this window. |
+| Server | The SSH server. |
+| Skiff | The Skiff version on the server. **Update…** shows when an update is available. |
+| Auto update | A switch. When it is on, an older install that Skiff made updates as the app connects, if every session survives. |
+| State | Connected, Needs attention, or Not checked. |
 
 - Click a row, or press Enter, to open its check list.
-- The row's ⋯, a right-click, the menu key or Shift+F10 opens the row menu: **Check**, **Update Skiff…** (when an update is available), **Edit…**, **Rename…** and **Remove…**.
+- The row's ⋯, a right-click, the menu key or Shift+F10 opens the row menu: **Check**, **Update Skiff…** (when an update is available), **Auto update**, **Edit…**, **Rename…** and **Remove…**.
 - **Rename…** changes the name only. The server stays the same.
 - **Remove…** removes the Host from this computer. Its sessions keep running on the server. If Skiff installed Skiff there, a switch can also uninstall it, and the dialog names the sessions that end. An install that Skiff did not make stays.
 
@@ -28,9 +29,8 @@ When the connection to a server stops, the top bar shows the Host as disconnecte
 ## Add a server
 
 1. In Settings › Hosts, select **Add SSH Host…**. Or open the **Host** menu in the top bar and select **Add SSH Host…**.
-2. In **Server**, pick an alias from your SSH config, or type a name or address. A line under the field shows the user, the port and any jump host that your SSH config gives.
-3. To set a name, a user or a port, select **More**.
-4. Select **Connect**. Skiff saves the Host and runs the check list.
+2. The page lists the hosts in your SSH config, with where each one goes. Select **Connect** on a row. Skiff saves the Host and runs the check list.
+3. For a server that is not in your SSH config, select **Other server…**, and type its name or address. **Name**, **User** and **Port** are optional. A line under **Server** shows the user, the port and any jump host. Then select **Connect**.
 
 ## The check list
 
@@ -40,7 +40,7 @@ The check list shows one row for each check, in order. A row after a failed row 
 |---|---|
 | Reach the server | None. Check the name, or that the server is on. |
 | Host key | **Trust this key…** for a new key. **Review…** for a changed key. |
-| Log in without a prompt | **Make key…**, **Unlock key…**, **Install key…**, **Copy public key**, **Fix permissions…** |
+| Log in without a prompt | **Make key…**, **Unlock key…**, **Install key…**, **Show key file**, **Fix permissions…** |
 | Server supported | None. Skiff runs on Linux and macOS, on x86_64 and ARM64. |
 | Skiff on the server | **Install Skiff…**, **Update Skiff…**. An install that Skiff did not make passes, and Skiff uses it as it is. A newer Skiff on the server shows a warning: update Skiff on this computer. |
 | Sessions service (skiffd) | **Start**, for an install that Skiff made |
@@ -60,7 +60,7 @@ A changed host key shows the key that Skiff knows and the key that answers now. 
 | **Make key…** | Makes `~/.ssh/id_ed25519` with no passphrase on this computer, then opens **Install key…**. Skiff does not change a key that exists. |
 | **Install key…** | Asks once for your password on the server and adds your key to `authorized_keys`. Skiff does not store the password. |
 | **Unlock key…** | Asks for the passphrase and adds the key to the SSH agent. On macOS, the Keychain also keeps it. |
-| **Copy public key** | Copies your public key. Send it to the server's admin, then check again. Use it when the server takes known keys only. |
+| **Show key file** | Shows your public key file in the file manager, for the server's admin. Use it when the server takes known keys only. A key that only the SSH agent holds gets a file in this app's cache. |
 | **Fix permissions…** | Replaces the key file on the server with one that holds only this computer's key. Other keys then do not work, so Skiff asks first. |
 
 ## Install and update
@@ -113,7 +113,9 @@ New session on a Host opens a menu of folders on that Host: the focused session'
 
 ## Skipper and agents on a Host
 
-Settings › Agents, Settings › Skippers and Settings › Task types show the settings of the Host in the window. Changes go to that Host. A Host with an older Skiff shows them read-only.
+Settings › Agents and Settings › Skippers show the settings of the Host in the window, under a band with its name. Changes go to that Host. A Host with an older Skiff shows them read-only.
+
+- **Program** in Settings › Agents shows where that Host found the program. **Change…** opens the folder picker on the Host, then a menu of the programs in that folder. A Host with an older Skiff has no such menu.
 
 - Admiral runs on the Host, in a folder on the Host. **Change…** opens the folder picker with **Use this folder**.
 - **Edit** on an instruction file copies the Host's file to `hosts/<host>/skiff-agent/<same path>` beside `projects.toml` on this computer, and opens the copy in an app as Settings › Open with › Text files says. When Text files opens in the peek, the copy opens in the default app: the peek runs on the Host. Each save of the copy goes back to the Host. When the file changed on the Host after Edit copied it, the Host refuses the save. The copy stays, and the row shows one line: "Changed on <host> after you opened it. Your copy was not sent. Edit opens the file on <host> again."

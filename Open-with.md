@@ -1,8 +1,10 @@
-Skiff opens files in the apps you choose and shows diff command output in a read-only peek. Set the commands in **Settings › Open with**. This page lists standalone apps that work in each row, on Linux and macOS.
+Skiff opens files in the apps you choose and shows diff command output in a read-only peek. Pick them in **Settings › Open with**. This page lists standalone apps that work in each row, on Linux and macOS.
 
 ## How it works
 
-- Each row holds one command. Leave a row empty to use the default.
+- Each row is a menu. It lists the default, the terminal tools and the apps found on this computer, then **Choose app…**, which opens the file picker. On Linux, Skiff reads the `.desktop` files. On macOS, it reads each `.app`. The list holds the apps that say they open that kind of file.
+- **Opens in** follows the pick: a terminal tool opens in the peek, and an app opens its own window.
+- Each row holds one command. A command that you set in `projects.toml` or with `skiff open` shows as it is.
 - In the file rows, `{path}` becomes the file. If the command has no `{path}`, Skiff adds the file at the end.
 - In the Diffs row, `{target}` becomes what to compare. If the command has no `{target}`, Skiff adds it at the end.
 - Skiff saves the rows under `[open]` in `projects.toml`. The default path is `~/.config/skiff/projects.toml` on Linux and `~/Library/Application Support/skiff/projects.toml` on macOS. On Linux, `XDG_CONFIG_HOME` changes the config folder. `SKIFF_CONFIG` overrides the file path on either platform:
@@ -140,7 +142,7 @@ If the app does not start, Skiff shows the error when you open the file. The usu
 
 If the shell cannot find the program (exit 127), the peek closes and Skiff shows "<program> not found", with **Find a tool**, which opens this page. Skiff takes the name from the shell's message, so in a pipeline it names the program that is missing.
 
-If the row is empty and the system has no app for the file, Skiff shows "No app opens FILE. Set one in Settings › Open with." with **Find a tool**.
+If the row is empty and the system has no app for the file, Skiff shows "No app opens FILE." with **Find a tool**.
 
 ## A slow terminal tool
 

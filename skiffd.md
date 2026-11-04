@@ -157,11 +157,11 @@ The app compares the daemon's protocol number with its own. The `skiff` CLI refu
 
 `skiff daemon stop` uses a `shutdown` request.
 
-## Settings › skiffd activity
+## Settings › Sessions
 
 This page lists every session in `skiffd`. The top line shows the daemon version, its uptime, the number of sessions and its memory use. A value that the daemon does not report shows "—". On macOS, memory shows "—". The list refreshes every 5 seconds.
 
-The columns are STATE, SESSION, PROGRAM, WORKSPACE, FOLDER, OUT and AGE. Click a column head to sort. Click it again to reverse the order. By default, sessions outside the workspace come first. Their WORKSPACE cell shows "owner missing", "closed: <project>" or "no project". **Reveal** shows the session.
+The columns are State, Session, Program, Workspace, Folder, Out and Age. Click a column head to sort. Click it again to reverse the order. By default, sessions outside the workspace come first. Their Workspace cell shows "owner missing", "closed: <project>" or "no project". **Reveal** shows the session.
 
 To select rows, click, Shift+click or Ctrl+click (⌘ on macOS). You can also use the arrow keys, Home, End and Space. Ctrl+A (⌘A) selects all rows. Esc clears the selection. **Sink…** kills the selected sessions. The **Abandon Ship** dialog asks first. Unsaved work in those terminals is lost.
 
@@ -173,4 +173,4 @@ To select rows, click, Shift+click or Ctrl+click (⌘ on macOS). You can also us
 - [Desktop connection](https://github.com/solutionscay/skiff/blob/main/apps/desktop/src-tauri/src/connection.rs): startup, version checks, logs, and restart behavior.
 - [App reload](https://github.com/solutionscay/skiff/blob/main/apps/desktop/src-tauri/src/reload.rs) and [handover verdict](https://github.com/solutionscay/skiff/blob/main/crates/skiff-client/src/update.rs): how a new build takes over a running daemon.
 - [Daemon reload](https://github.com/solutionscay/skiff/blob/main/crates/skiffd/src/session/reload.rs): the handover file.
-- [skiffd activity](https://github.com/solutionscay/skiff/blob/main/apps/desktop/src/appearance/daemonActivity.ts): the Settings page.
+- [Sessions](https://github.com/solutionscay/skiff/blob/main/apps/desktop/src/appearance/daemonActivity.ts): the Settings page.
