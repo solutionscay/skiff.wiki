@@ -36,6 +36,17 @@ The page shows the agents of the Host in the window, one row for each.
 | Flags | **Ask for approvals** or **Skip approvals**, for an agent that Skiff knows the flag of: claude, codex, gemini, grok and opencode. Any other flag stays in `projects.toml`, and the row shows it. |
 | Status | Installed or Not found, and what starts the agent. An agent in use has its − off. |
 
+The Flags menu uses these flags:
+
+| Agent | Flags |
+|---|---|
+| claude, gemini | `--dangerously-skip-permissions` |
+| codex | `--dangerously-bypass-approvals-and-sandbox`, `--yolo` |
+| grok | `--always-approve` |
+| opencode | `--auto` |
+
+**Skip approvals** adds the first flag in the row. Each flag in the row shows as Skip approvals. **Ask for approvals** removes these flags. hermes, kimi and custom agents have no Flags menu.
+
 **Add agent…** opens the same picker. The file's name is the agent's name, and the row can rename it. **Restore defaults** shows when a default agent is gone.
 
 **Agent titles** and **Agent names** hold the words of the names of new agent sessions. Each word has its − and each list has **Add…**. They stay in this app, whichever Host is in the window.
@@ -128,9 +139,9 @@ Skiff keeps its copy of the skill in `skills/skiff-cli` beside `projects.toml`. 
 
 ## The Skippers list
 
-TREE | SKIPPERS at the top of the side panel switches the panel between the tree and the Skippers list. Ctrl+Alt+Shift+S, View › Show Skippers, and Ctrl+Shift+L on Admiral's pane do the same. Skiff keeps the choice on this computer.
+Tree | Skippers at the top of the side panel switches the panel between the tree and the Skippers list. Ctrl+Alt+Shift+S, View › Show Skippers, and Ctrl+Shift+L on Admiral's pane do the same. Skiff keeps the choice on this computer.
 
-The list has Admiral first, then each fleet Skipper and project Skipper that runs, in tree order. A row shows the Skipper's face, its number key, its agent icon, its project or fleet, the time of its last output, and its newest open hand-off or task. The SKIPPERS tab shows the number of Skippers that wait. A click or Enter opens the pane. Ctrl+Shift+1 to 9 opens fleet or project Skipper 1 to 9. Admiral has no number. See [Glossary › Skippers list](Glossary#screen-areas).
+The list has Admiral first, then each fleet Skipper and project Skipper that runs, in tree order. A row shows the Skipper's face, its number key, its agent icon, its project or fleet, the time of its last output, and its newest open hand-off or task. The Skippers tab shows the number of Skippers that wait. A click or Enter opens the pane. Ctrl+Shift+1 to 9 opens fleet or project Skipper 1 to 9. Admiral has no number. See [Glossary › Skippers list](Glossary#screen-areas).
 
 ## The ledger
 
@@ -436,7 +447,7 @@ One rule gives each file its state:
 
 A file in a work folder takes the state of its folder, and the folder goes as one unit. Without the session list or the ledger, nothing is stale.
 
-**Flush…** on a row shows what goes and what stays, and ask. Then Skiff counts again and removes only the items that are on both lists. It tells how many items stayed because they changed after the count. A ledger row whose folder went shows "Result flushed". Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay.
+**Flush…** on a row shows what goes and what stays, and asks. Then Skiff counts again and removes only the items that are on both lists. It tells how many items stayed because they changed after the count. A ledger row whose folder went shows "Result flushed". Open and working work stays. The ledger, `SKIPPER.md` and `AGENTS.md` stay.
 
 If the daemon or the ledger cannot be read, Disk use shows one line that says so.
 

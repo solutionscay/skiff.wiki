@@ -28,18 +28,18 @@ On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so
 4. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
 5. Other files, and files whose row is empty, open in the system's default app.
 
-Select a file in **Files** to preview it. The **OPENS IN** column of each row tells what a selection does:
+Select a file in **Files** to preview it. The **Opens in** column of each row tells what a selection does:
 
 - **Peek**: the command runs in the peek at once. Use it for a terminal tool.
 - **External app**: Skiff waits. Press **Enter** or the **Open in** button. Use it for an app with its own window.
 
-Double-click a file, or press **Shift+Enter** on a change in **Changes**, to open it. Diffs always open in the peek.
+Double-click a file, or press **Shift+Enter** on a change in **Changes**, to open it. A diff command always starts in the peek.
 
 `skiff open-with ls` shows the same rows, and `skiff open-with set KEY --peek` or `--app` sets the column. See [CLI](CLI#open-with-commands).
 
 ## Diffs
 
-Select a file in **Changes** to see its diff in the peek, over the terminals. Select the **Changes** row to see all changes. Press **Enter** to give the keys to the diff. Quit the diff command, or press any key after it ends, to close the peek. The command must print the diff to standard output. Apps that open their own window do not work in this row.
+Select a file in **Changes** to see its diff in the peek, over the terminals. Select the **Changes** row to see all changes. Press **Enter** to give the keys to the diff. Quit the diff command, or press any key after it ends, to close the peek. A terminal tool must print the diff to standard output. The row's menu also lists Meld and KDiff3 when they are on `PATH`. They open their own window, and **Opens in** shows External app.
 
 On a branch, a tracked file compares against the branch's fork point. The fork point is the commit where the branch left the default branch: `origin/HEAD`, else `main` or `master`. The diff includes the branch's commits and its staged and unstaged changes. **Changes** lists the same files.
 
