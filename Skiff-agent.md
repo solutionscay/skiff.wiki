@@ -24,6 +24,22 @@ The Skiff agent's folder is on Settings › Disk use. See [The folder](#the-fold
 
 The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent` and `project_model` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
 
+## Settings › Agents
+
+The page shows the agents of the Host in the window, one row for each.
+
+| Column | Content |
+|---|---|
+| Switch | Offers the agent in the + menu. An agent that is not found stays off. |
+| Agent | The name. |
+| Program | Where the Host found the program. **Change…** or **Choose…** picks another. On this computer, it opens the file picker. On a remote Host, it opens the folder picker, then a menu of the programs in that folder. |
+| Flags | **Ask for approvals** or **Skip approvals**, for an agent that Skiff knows the flag of: claude, codex, gemini, grok and opencode. Any other flag stays in `projects.toml`, and the row shows it. |
+| Status | Installed or Not found, and what starts the agent. An agent in use has its − off. |
+
+**Add agent…** opens the same picker. The file's name is the agent's name, and the row can rename it. **Restore defaults** shows when a default agent is gone.
+
+**Agent titles** and **Agent names** hold the words of the names of new agent sessions. Each word has its − and each list has **Add…**. They stay in this app, whichever Host is in the window.
+
 ## Instructions
 
 Each Skipper reads one file that you own. Skiff writes it once from a template and never writes over your edit.
