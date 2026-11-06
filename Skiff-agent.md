@@ -22,7 +22,7 @@ The page is one table, with one row for each Skipper. Task types have their own 
 
 The Skiff agent's folder is on Settings › Disk use. See [The folder](#the-folder).
 
-The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent` and `project_model` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
+The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent`, `project_model` and `skippers_order` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
 
 ## Settings › Agents
 
@@ -141,7 +141,7 @@ Skiff keeps its copy of the skill in `skills/skiff-cli` beside `projects.toml`. 
 
 Tree | Skippers at the top of the side panel switches the panel between the tree and the Skippers list. Ctrl+Alt+Shift+S, View › Show Skippers, and Ctrl+Shift+L on Admiral's pane do the same. Skiff keeps the choice on this computer.
 
-The list has Admiral first, then each fleet Skipper and project Skipper that runs, in tree order. A row shows the Skipper's face, its number key, its agent icon, its project or fleet, the time of its last output, and its newest open hand-off or task. The Skippers tab shows the number of Skippers that wait. A click or Enter opens the pane. Ctrl+Shift+1 to 9 opens fleet or project Skipper 1 to 9. Admiral has no number. See [Glossary › Skippers list](Glossary#screen-areas).
+The list has Admiral first, then each fleet Skipper and project Skipper that runs, in the list's own order. A mouse drag moves a fleet or project Skipper row. Admiral stays first. A row with no stored place goes after the stored rows, in tree order. `skippers_order` stores the order. A row shows the Skipper's face, its number key, its agent icon, its project or fleet, the time of its last output, and its newest open hand-off or task. The Skippers tab shows the number of Skippers that wait. A click or Enter opens the pane. Ctrl+Shift+1 to 9 opens fleet or project Skipper 1 to 9. Admiral has no number. See [Glossary › Skippers list](Glossary#screen-areas).
 
 ## The ledger
 
