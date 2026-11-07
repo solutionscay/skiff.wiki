@@ -53,7 +53,7 @@ A waiting card out of view shows as an amber square at the edge of the view, tow
 - Drag empty space, or use the wheel, to pan. Shift+wheel pans sideways.
 - Ctrl+wheel (⌘+wheel on macOS) and a pinch zoom at the pointer. The buttons at the bottom right zoom and fit.
 - Cards and clusters do not move. A drag never reorders them.
-- Click a cluster head to light it. Fleet and project clusters stay open.
+- Click a cluster head to light its first card. Fleet and project clusters stay open.
 - **Ctrl+Shift+M** opens the board menu: **Fit** fits the graph.
 
 Skiff keeps the panel's fold on this computer, for each Host.
@@ -72,10 +72,8 @@ The board is read-only. Keys do not go to the sessions, and the panes keep their
 
 | Key | Action |
 | --- | --- |
-| Up | Light the parent: a card's cluster, a cluster's Skipper, a Skipper's Admiral. Ctrl+Shift+Up does the same. |
-| Down | Light the first card under the lit one. Ctrl+Shift+Down does the same. |
-| Left / Right | Light the card beside the lit one, under the same parent. Ctrl+Shift+Left/Right do the same. |
-| Enter | Close mission control and go to the lit session. On a cluster, its first session. |
+| Up / Down / Left / Right | Light the nearest card that way on the board: a session, a Skipper or Admiral, in any cluster. A card on the same column (Up/Down) or row (Left/Right) comes first. A run of moves keeps its column or row. At the edge, the light stays. A cluster is never lit. Ctrl+Shift+Arrows do the same. |
+| Enter | Close mission control and go to the lit session. |
 | Home | Fit the graph. |
 | = / - | Zoom in or out. |
 | Ctrl+Shift+E | Running or All. |
