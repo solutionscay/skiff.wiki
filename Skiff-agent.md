@@ -245,7 +245,7 @@ In an open workspace, the panel shows only that workspace's work and work with n
 
 ### The Skipper split
 
-The Skipper split shows one child pane at the right of a Skipper's pane. The Ledger panel stays at the right. A child is a live pane of one of the Skipper's rows: its own rows and the tasks under its hand-offs. Rows in Working, Open and Finished all count. The children come in Ledger order: Working, then Open, then Finished, most recent first. Each pane counts one time. A pending row has no pane, so it is not a child. The Skipper's own pane is not a child. The panel's filter does not change the children.
+The Skipper split shows one child pane at the right of a Skipper's pane. The Ledger panel stays at the right. A child is any other live session in the workspace. The children come in tree order. The Skipper's own pane is not a child.
 
 The split button on the Skipper's head shows the number of children, for example "◫ 4". With no children, it shows "◫ 0" and does nothing.
 
@@ -255,7 +255,9 @@ These open the split:
 - Ctrl+Shift+PageDown (⌘+Shift+PageDown on macOS). With the split closed, it opens the split on the first child.
 - A click on a Ledger row with a live pane, also a Finished row. The split shows that pane.
 
-The child's head shows the task title, `‹ 2 / 4 ›` and ×. Ctrl+Shift+PageDown shows the next child, and Ctrl+Shift+PageUp the previous child. They wrap. The keys stay where they are.
+The child's head shows its newest Ledger task title, `‹ 2 / 4 ›` and ×. Ctrl+Shift+PageDown shows the next child, and Ctrl+Shift+PageUp the previous child. They wrap. The keys stay where they are.
+
+You can move the panes in the split. Drag a pane's head to the other pane or to an edge, or drag the divider. The split keeps the new shape, and the Ledger stays. A session that you drag or split into the split becomes the child. When you drag the child to a group or to a session row in the tree, the split closes and the Skipper view stays.
 
 These close the split: × on the child's head, Ctrl+Shift+W in the child's pane, and the split button. The split also closes at once when the last child pane goes. When the shown child pane goes, the next child takes its place. The child session keeps running in each case.
 
