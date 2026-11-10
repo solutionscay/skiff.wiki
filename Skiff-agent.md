@@ -40,9 +40,10 @@ The Flags menu uses these flags:
 
 | Agent | Flags |
 |---|---|
-| claude, gemini | `--dangerously-skip-permissions` |
-| codex | `--dangerously-bypass-approvals-and-sandbox`, `--yolo` |
-| grok | `--always-approve` |
+| claude | `--dangerously-skip-permissions`, `--permission-mode bypassPermissions` |
+| gemini | `--dangerously-skip-permissions` |
+| codex | `--dangerously-bypass-approvals-and-sandbox`, `--yolo`, `--ask-for-approval never`, `-a never` |
+| grok | `--always-approve`, `--yolo`, `--permission-mode bypassPermissions` |
 | opencode | `--auto` |
 
 **Skip approvals** adds the first flag in the row. Each flag in the row shows as Skip approvals. **Ask for approvals** removes these flags. hermes, kimi and custom agents have no Flags menu.
@@ -61,7 +62,7 @@ Each Skipper reads one file that you own. Skiff writes it once from a template a
 | A fleet | `fleets/<fleet>/SKIPPER.md` | The fleet Skipper, on its first message. |
 | A project | `projects/<project>/SKIPPER.md` | The project Skipper, on its first message. |
 
-`AGENTS.md` is the base of every Skipper. A `SKIPPER.md` holds only the section for its fleet or project. The first message of a project or fleet Skipper is: "Read `~/skiff-agent/AGENTS.md`, then `<folder>/SKIPPER.md`. `SKIPPER.md` wins where the two differ. Then do the First steps." When a hand-off starts the Skipper, the first message ends with the hand-off, so it takes it in the same turn. The fleet file names no project. The fleet Skipper reads its projects from `skiff projects --json` at the start of each turn.
+`AGENTS.md` is the base of every Skipper. A `SKIPPER.md` holds only the section for its fleet or project. The first message of a project or fleet Skipper names the `skiff-cli` skill file, `AGENTS.md` and its `SKIPPER.md`. It says that `SKIPPER.md` wins where the two differ, and to do the First steps. When a hand-off starts the Skipper, the first message ends with the hand-off, so it takes it in the same turn. The fleet file names no project. The fleet Skipper reads its projects from `skiff projects --json` at the start of each turn.
 
 The table lists Admiral, then each fleet, then each open project, in tree order. Each row has a status. A hover shows the file:
 
@@ -76,6 +77,7 @@ Skiff keeps the hash of each file as it last wrote it, in the `.skiff-agent` mar
 
 - **Edit** opens the file as Settings › Open with › Text files says. When there is no file, Edit writes it from the template first, with its folder. In the peek, Settings closes, and it opens again on the Skippers page when the peek ends. With an app, the status updates when you come back to Skiff.
 - **Reset…** shows on an edited file only. It asks first, with the file's date and size. Reset writes the template again and keeps the old file as `<name>.bak`. The next reset replaces the `.bak`. A running Skipper reads the file at its next start.
+- `skiff skipper template ls`, `diff` and `apply` do the same from a terminal. See [CLI](CLI#skiff-agent-commands).
 - At a Skipper's next start, Skiff writes again each of its files whose status is template, so a new template reaches them. An edited file stays as it is.
 
 ## Open it
@@ -156,7 +158,9 @@ Each row has a row ID and an 8-character uid. Skiff never gives either one again
 | `blocked` | The pane needs the person. `ledger send` sets it when the text went in but no turn started. |
 | `done` | The task is complete. |
 | `interrupted` | Shown only, never stored. The pane restarted after the send. `ledger send` can send the task again. |
-| `gone` | The task was open, and its pane no longer exists. `ls`, `show` and the watcher set the task `done` and stamp it gone. The Ledger panel shows "pane gone". |
+| `gone` | The task was open, and its session closed: the pane no longer exists, or its program and shell exited. `ls`, `show` and the watcher set the task `done` with the outcome `unobserved`, and stamp it gone. The Ledger panel shows "pane gone". |
+
+A done task also has an outcome: `succeeded`, `failed`, `interrupted` or `unobserved`. `unobserved` means that nobody saw how the task ended, for example when its pane was gone. See [CLI](CLI#skiff-agent-commands).
 
 Each pane has a process generation: the start time of its process. A reload keeps it. A restore runs a new shell under the old pane ID, so the generation changes. `ledger add` stores the generation. `ledger send` stores it again after a send, and `ledger update` when it sets the state `sent` or a new pane. When the generation of a `sent` or `blocked` task is old, `ls` and `show` print `interrupted`.
 
@@ -172,7 +176,7 @@ Work is a plan with its tasks, or a task with no plan. Each piece of work is in 
 | Open | The work is not closed, and no agent is on it. |
 | Finished | The work is closed. |
 
-Skiff closes work by itself when every task in it is `done` and reported. This applies to the tasks of a plan, a hand-off and its tasks, and a task with no plan. A plan with no task stays open. The close has the same effect as `skiff ledger close`. Skiff checks after each `skiff ledger` command that changes the ledger, and prints one line to stderr for each piece of work it closes.
+Skiff closes work by itself when every task in it is closed. A task is closed when it is `done` and reported, `done` and flushed, or set `done` because its session closed. A hand-off with tasks stays open until its Skipper marks it `done`. This applies to the tasks of a plan, a hand-off and its tasks, and a task with no plan. A plan with no task stays open. The close has the same effect as `skiff ledger close`. Skiff checks after each `skiff ledger` command that changes the ledger, and prints one line to stderr for each piece of work it closes.
 
 `skiff ledger close ID` closes work when the person says it is complete, also before its tasks are reported. It takes a plan, or a task with no plan. It refuses work with a task that is not `done`, and then changes nothing. It refuses a task in a plan: close the plan. Close also marks the work's done tasks as reported.
 
@@ -180,7 +184,7 @@ Skiff closes work by itself when every task in it is `done` and reported. This a
 
 `ls` lists the work that is not closed: working first, then open. `ls --closed` lists only closed work. `ls --all` lists every row. `--json` adds `bucket` (`working`, `open` or `finished`), `closed_at` and `gone_at` to each row.
 
-`skiff ledger report ID` marks a done task as told to the person. A plan's ID marks its done tasks. `ls --unreported` lists the done tasks that the agent did not report yet.
+`skiff ledger report ID` marks a done task as told to the person. A plan's ID marks its done tasks. `--all` marks every done task. `ls --unreported` lists the done tasks that the agent did not report yet.
 
 `skiff ledger prune` removes closed work and its tasks. Open work stays. By default it removes work closed more than 7 days ago. `--older-than` sets a different age, such as `12h`. Without `--yes`, it prints the rows and changes nothing. Prune keeps the result files. Each Skipper prunes only its own rows. A person can prune any row.
 
@@ -211,14 +215,13 @@ When `add` gets no `--result`, it stores and prints `result.md` in the work fold
 | A hand-off to a project, or a project Skipper's row | The same names in `projects/<project>/results/` |
 | A hand-off to a fleet, or a fleet Skipper's row | The same names in `fleets/<fleet>/results/` |
 
-`add` makes the folder and no file in it. `skiff ledger dir ID` prints a row's folder. A row from before work folders keeps its result path and has no folder. `rm` and `prune` keep the files. With `--flush`, they also remove the work folders that Settings › Disk use would flush. See [Disk use](#disk-use).
+`add` makes the folder and no file in it. `handoff` writes `brief.md` in the hand-off's folder, unless you add `--no-brief`. `skiff ledger dir ID` prints a row's folder. A row from before work folders keeps its result path and has no folder. `rm` and `prune` keep the files. With `--flush`, they also remove the work folders that Settings › Disk use would flush. See [Disk use](#disk-use).
 
 ### Older ledgers
 
 - A ledger from before version 3 moves aside to `ledger.db.old` on first use. A new, empty ledger starts. Skiff prints one line that says so.
-- A ledger from version 3 to 9 gets each new column in place, with its rows.
-- A version 9 ledger changes to version 10 on the first `skiff ledger` command. No work is marked as reopened, so done and reported work closes at the next command that changes the ledger.
-- A version 10 ledger changes to version 11 on the first `skiff ledger` command. It adds the work folder. No row has one, so each old row keeps its result path. The app reads a version 11 ledger only. Until a command updates the file, the panel shows an error.
+- A ledger from version 3 to 12 gets each new column in place, with its rows, on the first `skiff ledger` command. A row from before work folders keeps its result path and has no folder.
+- The app reads a version 13 ledger only. Until a command updates the file, the panel shows an error.
 
 ## The Ledger panel
 
@@ -240,7 +243,7 @@ The panel also shows beside a project Skipper's pane and a fleet Skipper's pane.
 
 In an open workspace, the panel shows only that workspace's work and work with no project. The scope button in its head, or **Ledger: show all work** in the palette, shows every row.
 
-Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. The fold slides in 180 ms. Skiff keeps the fold on this computer.
+Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. Skiff keeps the fold on this computer.
 
 ## The watcher
 
@@ -269,7 +272,7 @@ A line looks like this:
 A line for a hand-off whose tasks are all done looks like this:
 
 ```
-[watch] hand-off 7c2e91ab: every task is done. Write your result to PATH, then run skiff ledger update 7c2e91ab --state done --result PATH
+[watch] hand-off 7c2e91ab: every task is done (2 succeeded). Write your result to PATH, then run skiff ledger update 7c2e91ab --state done --result PATH
 ```
 
 A line for a pending task looks like this:
