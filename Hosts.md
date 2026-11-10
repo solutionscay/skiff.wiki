@@ -1,5 +1,5 @@
 A Host is a computer and account that runs Skiff sessions and data services.
-**This Mac** is always the first Host. You can add servers that you reach over
+**This computer** is always the first Host. You can add servers that you reach over
 SSH. A window shows one Host at a time. The top bar shows the Host, and the
 window title reads "Skiff — <Host>". Sessions, projects, Git, files, images,
 ledger, Skipper and agents come from that Host through the same capability-gated
@@ -79,7 +79,7 @@ When no session runs, Skiff restarts `skiffd` with no dialog. If `skiffd` does n
 
 To install from a shell on the server, run `curl -fsSL https://github.com/solutionscay/skiff/releases/latest/download/install.sh | sh`. It needs no admin rights. Run it again to update. If an update must end sessions, the script names them and stops. Add `--yes` to continue. To remove Skiff, run `~/.local/share/skiff/server/current/install.sh --uninstall`. Then add the server in Settings › Hosts.
 
-**Update Skiff here automatically**, on the check page, is on by default. On connect, Skiff then updates an older install that it made. An automatic update never ends sessions.
+**Auto update** in the Host list is on by default. On connect, Skiff then updates an older install that it made. An automatic update never ends sessions.
 
 When the versions differ, the top bar shows a badge. For an older Skiff that Skiff installed, the badge is **Update available**, and its panel has **Update Skiff…**. For a newer Skiff on the Host, the panel tells you to update Skiff on this computer. When the Host speaks a different protocol, the window shows its sessions, and you can type in them. You cannot start or end sessions there. Update the older side. Skiff never changes a Skiff that it did not install.
 

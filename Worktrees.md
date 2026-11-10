@@ -15,4 +15,4 @@ The same dialog works on a Host. A Host with an older Skiff shows only the name 
 
 ## Remove a worktree
 
-In the worktree row's menu, select **Remove worktree…**. The main worktree has no such item. Skiff refuses while a session runs in the worktree. The same menu has **Review all changes**.
+In the worktree row's menu, select **Remove worktree…** and confirm. The branch stays. The main worktree has no such item. Skiff refuses while a session runs in the worktree. If the worktree has uncommitted changes, a second dialog asks, and **Remove anyway** deletes them. The same menu has **Review all changes** when the worktree has changes.

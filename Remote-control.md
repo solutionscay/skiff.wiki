@@ -1,10 +1,10 @@
 # Remote control
 
-Skiff has shipped Hosts. A desktop window shows one selected Host: **This Mac**
-or a server reached over SSH. Add and check a server in Settings › Hosts; Skiff
-uses strict host-key checking and stream-local forwarding. Sessions, projects,
-files, ledger and Skipper then come from that Host. See [Hosts](Hosts) for setup,
-trust, reconnect and server installation.
+A desktop window shows one Host: **This computer** or a server reached over SSH.
+Add and check a server in Settings › Hosts. Skiff uses strict host-key checking
+and stream-local forwarding. Sessions, projects, files, ledger and Skipper then
+come from that Host. See [Hosts](Hosts) for setup, trust, reconnect and server
+installation.
 
 You can also use the [Skiff agent](Skiff-agent), Admiral, from a phone. Connect
 to the computer that owns the sessions with an SSH app, for example Termius.
@@ -175,7 +175,7 @@ To see each state change when it occurs, run:
 skiff events
 ```
 
-`events` shows one line for each state change, exit or removal. It does not show screen text. It runs until you push `Ctrl+C`, until `--timeout N` seconds go by, or until every session that you named is removed. An `idle` line does not mean that the task is done. Read the screen with `peek` before you act.
+`events` shows one line for each state change, exit, removal, program status change or turn end. It does not show screen text. It runs until you push `Ctrl+C`, until `--timeout N` seconds go by, or until every session that you named is removed. An `idle` line does not mean that the task is done. Read the screen with `peek` before you act.
 
 ## Exit codes of `skiff send`
 

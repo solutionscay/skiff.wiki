@@ -145,21 +145,13 @@ It stays in the foreground and prints logs to standard error. If another daemon 
 
 `skiffd --version` shows the daemon version. `skiffd --help` shows the usage. An unknown option or an extra argument stops `skiffd` with exit code 2. `skiffd` checks these before it starts. `skiff-desktop --version` and `skiff-desktop --help` work the same way.
 
-## Protocol changes
+## Protocol check
 
-The app compares the daemon's protocol number with its own. The `skiff` CLI refuses a daemon with a different protocol, older or newer. The error names the `skiff` that matches the daemon. See [CLI › Daemon version check](CLI#daemon-version-check). Recent changes:
-
-| Protocol | Change |
-|---|---|
-| 25 | A `submit` request types text and presses Enter in one step. `skiffd` refuses it when the person typed after the client's check. A `turn_ended` event marks the end of each turn. |
-| 26 | `skiffd` marks the Skiff agent's session. A `coordinator` request finds that session or starts it under one lock. A request that creates a session cannot set the mark. |
-| 27 | `skiff watch` registers with the daemon. The session list shows each watcher: its start time, its process IDs and its last failure. |
-
-`skiff daemon stop` uses a `shutdown` request.
+The app compares the daemon's protocol number with its own. The `skiff` CLI refuses a daemon with a different protocol, older or newer. The error names the `skiff` that matches the daemon. See [CLI › Daemon version check](CLI#daemon-version-check).
 
 ## Settings › Sessions
 
-This page lists every session in `skiffd`. The top line shows the daemon version, its uptime, the number of sessions and its memory use. A value that the daemon does not report shows "—". On macOS, memory shows "—". The list refreshes every 5 seconds.
+This page lists every session in `skiffd`. The top line shows the daemon version, its uptime, the number of sessions and its memory use. A value that the daemon does not report shows "—". On macOS, memory shows "—". A Host that sends no daemon metrics, such as a server, shows no uptime and no memory. The list refreshes every 5 seconds.
 
 The columns are State, Session, Program, Workspace, Folder, Out, Age and Actions. Click a column head to sort. The Actions head does not sort. Click it again to reverse the order. By default, sessions outside the workspace come first. Their Workspace cell shows "owner missing", "closed: <project>" or "no project". **Reveal** shows the session.
 
