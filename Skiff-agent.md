@@ -288,6 +288,7 @@ The agent icon on the Skiff agent's row shows the watcher. While the watcher run
 | Exits, or its agent exits | The agent gets a line. |
 | Is gone | Skiff sets its open tasks `done`. The owner gets a line that names them. It tells the person, then runs `skiff ledger report`. |
 | Is a project or fleet Skipper that is idle, with a `pending` hand-off | Admiral gets a line that names the hand-off and the command that sends it. |
+| Is a project or fleet Skipper that exits or restarts, with a `sent` or `blocked` hand-off | Admiral gets one line that names each open hand-off and the command that starts the Skipper again. Admiral tells the person. It does not start the Skipper itself. Turn ends and idle time of the Skipper give no line. |
 | Restarted after the send | The agent gets a line that names the task's uid as interrupted. This occurs once for each watcher run. The watcher then stops following that pane for the task. |
 | A project or fleet Skipper's hand-off is open, has at least one task, and every task is `done` | That Skipper gets one line for each such hand-off. It tells the Skipper to write its result and run `skiff ledger update UID --state done --result PATH`. Tasks inside a plan under the hand-off count. The line comes once. If the hand-off opens again, the Skipper gets it again. Admiral gets no line for it. |
 
@@ -307,6 +308,12 @@ A line for a pending task looks like this:
 
 ```
 [watch] pane reviewer 3f2a9c1b is idle: task 7c2e91ab is pending: skiff ledger send 7c2e91ab --enter. Read it, then mark it seen.
+```
+
+A line for a Skipper that exited with a hand-off open looks like this:
+
+```
+[watch] the gesher Skipper exited: hand-off 7c2e91ab is open. Tell the person. Start it again with skiff skipper --project gesher --no-attach, then resend it with skiff ledger send 7c2e91ab --enter.
 ```
 
 Each line goes to the Skipper that owns the task: Admiral, or a project or fleet Skipper. Admiral also gets these lines:
@@ -363,7 +370,7 @@ Its session has the name `<project> Skipper`, for example `gesher Skipper`, so `
 
 Admiral gives work to a project Skipper with `skiff ledger handoff PROJECT TASK`. The command adds a hand-off row, starts the project Skipper if none runs, and sends it the task. A busy project Skipper keeps the row `pending`, and the watcher names it when the project Skipper is idle. The project Skipper adds its own tasks under the hand-off with `--parent UID`, and reports with `skiff ledger update UID --state done --result PATH`. A project Skipper cannot hand off. See [CLI](CLI#skiff-agent-commands).
 
-A restore brings a project or fleet Skipper back as a plain shell, so its open hand-offs are interrupted. When Skiff next finds or starts that Skipper, it moves each `sent` or `blocked` hand-off whose pane restarted to the new Skipper, and sets it `pending`. Admiral gets one `[watch]` line that names the hand-offs and the command that sends them again: `skiff ledger send UID --enter`.
+A restore brings a project or fleet Skipper back as a plain shell, so its open hand-offs are interrupted. When Skiff next finds or starts that Skipper, it moves each `sent` or `blocked` hand-off whose pane restarted to the new Skipper, and sets it `pending`. If the Skipper's pane is a bare shell, after a restore or after its agent quit, Skiff starts the agent in that shell, and sets each `sent` or `blocked` hand-off of the Skipper `pending`. Admiral gets one `[watch]` line that names the hand-offs and the command that sends them again: `skiff ledger send UID --enter`.
 
 ## Fleet Skippers
 
