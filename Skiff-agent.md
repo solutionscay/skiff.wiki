@@ -225,7 +225,7 @@ When `add` gets no `--result`, it stores and prints `result.md` in the work fold
 
 ## The Ledger panel
 
-The Ledger panel shows the ledger at the right of the Skiff agent's pane. It shows only while that pane is the one pane on screen. Focus mode keeps it. Maximize hides it. When you maximize from focus mode, a second press goes back to focus mode.
+The Ledger panel shows the ledger at the right of the Skiff agent's pane. It shows only while that pane is the one pane on screen, or the left pane of its [Skipper split](#the-skipper-split). Focus mode keeps it. Maximize hides it. When you maximize from focus mode, a second press goes back to focus mode.
 
 The panel has three sections: Working, Open and Finished. A section shows only when it has work.
 
@@ -235,13 +235,29 @@ The panel has three sections: Working, Open and Finished. A section shows only w
 
 Each row goes in the section of its work, as `skiff ledger ls` gives it in `bucket`. The tasks of closed work show in Finished under their plan or hand-off.
 
-A click on a row opens its pane or its result. The panel does not change the ledger. Only the agent changes rows.
+A click on a row opens its pane or its result. A live pane opens in the Skipper split, so the Skipper's pane and the panel stay on screen. The panel does not change the ledger. Only the agent changes rows.
 
 Ctrl+Shift+Right from a Skipper's pane gives the keys to its panel, and opens a folded panel. Ctrl+Shift+Up/Down, or the plain arrows, light a row. Enter or Ctrl+Shift+Enter opens the lit row. Ctrl+Shift+Left or Esc gives the keys back to the pane.
 
 The panel also shows beside a project Skipper's pane and a fleet Skipper's pane. The filter in its head shows all projects, one fleet, or one project. Admiral's panel opens on all. A fleet Skipper's panel opens on its fleet. A project Skipper's panel opens on its project. A fleet shows its Skipper's rows, the hand-offs to it, and the rows of its projects. A hand-off shows under its plan with the project's letters, and its tasks show one step in. A hand-off to a fleet shows the fleet's letters with no color. Its tasks show their project's letters.
 
 In an open workspace, the panel shows only that workspace's work and work with no project. The scope button in its head, or **Ledger: show all work** in the palette, shows every row.
+
+### The Skipper split
+
+The Skipper split shows one child pane at the right of a Skipper's pane. The Ledger panel stays at the right. A child is a live pane of one of the Skipper's rows: its own rows and the tasks under its hand-offs. Rows in Working, Open and Finished all count. The children come in Ledger order: Working, then Open, then Finished, most recent first. Each pane counts one time. A pending row has no pane, so it is not a child. The Skipper's own pane is not a child. The panel's filter does not change the children.
+
+The split button on the Skipper's head shows the number of children, for example "◫ 4". With no children, it shows "◫ 0" and does nothing.
+
+These open the split:
+
+- The split button. It opens the split on the first child.
+- Ctrl+Shift+PageDown (⌘+Shift+PageDown on macOS). With the split closed, it opens the split on the first child.
+- A click on a Ledger row with a live pane, also a Finished row. The split shows that pane.
+
+The child's head shows the task title, `‹ 2 / 4 ›` and ×. Ctrl+Shift+PageDown shows the next child, and Ctrl+Shift+PageUp the previous child. They wrap. The keys stay where they are.
+
+These close the split: × on the child's head, Ctrl+Shift+W in the child's pane, and the split button. The split also closes at once when the last child pane goes. When the shown child pane goes, the next child takes its place. The child session keeps running in each case.
 
 Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. Skiff keeps the fold on this computer.
 

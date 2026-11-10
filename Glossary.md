@@ -75,4 +75,5 @@ Skiff uses Ctrl+Shift+letter (⌘+Shift on macOS) and leaves bare Ctrl to the te
 - **Ctrl+Shift+P** (`palette`): every command, session and project by name. In Mission control, it searches the board.
 - **Ctrl+Shift+A** (`mission-control`): open or close [Mission control](Mission-control). In it, plain arrows light the nearest card that way, Enter goes to its session, and Esc closes it. Ctrl+Shift+E (`focus-mode`) switches Running / All. Ctrl+Shift+P (`palette`) searches the board. Ctrl+Shift+Enter (`maximize`) goes to the lit session maximized; Ctrl+Shift+Enter again comes back.
 - **Ctrl+Alt+Shift+L** (`ledger`): show or hide the Ledger beside Admiral's pane.
+- **Ctrl+Shift+PageDown/PageUp** (`child-next`/`child-prev`): in a Skipper view, show the next or previous child pane in the [Skipper split](Skiff-agent#the-skipper-split). They wrap. With the split closed, PageDown opens it on the first child.
 - **Ctrl+Alt+Shift+Arrow** (`focus-left/right/up/down`): move pane focus within a split. Alt keeps Ctrl+Shift+Arrow free for list moves and terminal selection, and avoids Ctrl+Alt+Arrow, which GNOME and KDE take for workspace switching.
