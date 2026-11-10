@@ -11,7 +11,7 @@ desktop's remote attach command. See [Hosts](Hosts).
 
 - The `.deb` and `.rpm` packages install it to `/usr/bin`.
 - The AppImage copies it to `~/.local/bin` when it starts.
-- The macOS app links it into `/usr/local/bin`, or `/opt/homebrew/bin` when it can write there. Otherwise, run Help › Install skiff command… once.
+- The macOS app links it into `/usr/local/bin`, or `/opt/homebrew/bin` when it can write there. Otherwise, run Help › Install skiff command… once. That command asks for an administrator password and links `/usr/local/bin`.
 
 To build it from a checkout, run `cargo install --path crates/skiff-cli`.
 
@@ -46,7 +46,7 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 | `skiff new ... --role ROLE` | Set the role of the session: `agent`, `task`, `server` or `shell`. The default is `agent` with `--agent` or `--type`, else `shell`. |
 | `skiff new ... --group GROUP [--split SIDE]` | Put the new session in a group. Without `--cwd`, it starts in the group's folder. A full group refuses, and nothing starts. |
 | `skiff new ... --json` | Print the new session as JSON. |
-| `skiff send SESSION TEXT [--enter] [--raw]` | Type text into a terminal. `--enter` sends Enter after the text. `--raw` sends the bytes as they are. Without it, each newline becomes Enter. With `--raw`, `send` does not read the screen and does not give exit 8. |
+| `skiff send SESSION TEXT [--enter] [--raw] [--shell]` | Type text into a terminal. `--enter` sends Enter after the text. `--raw` sends the bytes as they are. Without it, each newline becomes Enter. With `--raw`, `send` does not read the screen and does not give exit 8. |
 | `skiff send SESSION - --enter < FILE` | Send standard input to a terminal. |
 | `skiff peek SESSION [-n LINES]` | Print the terminal screen. `-n` includes recent history. For a known agent, `peek` does not print gray suggestion text in the input box. |
 | `skiff attach SESSION` | Run a session in this terminal. Press `Ctrl+\` to detach. |
@@ -167,7 +167,7 @@ A group is a named layout with up to four terminal panes. A terminal can belong 
 
 | Command | Description |
 |---|---|
-| `skiff status [--json]` | Show the version and path of this `skiff`, and the daemon version, protocol, process ID, reload support, socket path, and watcher. Warn on a `PATH` or version mismatch, and give the command that reloads the daemon. `--json` prints one object and no warnings, and exits 1 when no daemon answers. |
+| `skiff status [--json]` | Show the version and path of this `skiff`, and the daemon version, protocol, process ID, reload support, socket path, and watcher. Warn on a `PATH` or version mismatch, and give the command that reloads the daemon. Warn about each Skipper instruction file that is edited while its template changed. `--json` prints one object and no warnings, and exits 1 when no daemon answers. |
 | `skiff daemon reload [--binary PATH]` | Move `skiffd` onto a new binary. Every session keeps its process, screen, and scrollback. The command then checks that each session survived. |
 | `skiff daemon stop` | Stop `skiffd`. It saves the workspace and ends every session. The command waits until the socket stops answering. |
 
@@ -184,19 +184,24 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff skipper --project PROJECT` | Attach to the project Skipper of `PROJECT`. If it does not run, start it in the project's folder. Its first message names `AGENTS.md` and `SKIPPER.md`. Refused when the project's fleet has a fleet Skipper. |
 | `skiff skipper --fleet FLEET [--yes]` | Attach to the fleet Skipper of `FLEET`. If it does not run, start it in `fleets/<fleet>/`. Its first message names `AGENTS.md` and `SKIPPER.md`. When project Skippers run in the fleet, the command names them and asks y/N; the fleet Skipper then takes them over. `--yes` does not ask. See [Skiff agent › Fleet Skippers](Skiff-agent#fleet-skippers). |
 | `skiff skipper --move-to PATH [--empty] [--dry-run]` | Move the Skiff agent's folder, as Settings › Disk use › Folder › Change… does. A relative `PATH` is resolved against this shell's folder. `--empty` sets up a new ledger in place of a copy. `--dry-run` shows the preview and changes nothing. The command asks before it changes the folder, so it needs a terminal. See [Skiff agent › The folder](Skiff-agent#the-folder). |
+| `skiff skipper template ls` | List each Skipper instruction file with its scope and status: `none`, `template`, `edited` or `edited-template-changed`. |
+| `skiff skipper template diff SCOPE` | Show how a file differs from its template. `-` lines are the file, `+` lines the template. The command changes nothing. |
+| `skiff skipper template apply SCOPE` | Replace a file with its template. The old file goes to `<name>.bak`. `SCOPE` is `agents`, `project:NAME` or `fleet:NAME`. |
 | `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
 | `skiff ledger add --pane PANE --task TEXT [options]` | Add a task and make its work folder. It prints the row ID, the uid, the folder and the result path. For a task in a plan, it also prints the plan's uid. |
 | `skiff ledger add --pane PANE --task TEXT --send [--enter]` | Add the task as `pending` and send it at once, as `ledger send` does. |
-| `skiff ledger handoff SCOPE TASK [--title TEXT] [--parent ID]` | Give a task to a project Skipper or a fleet Skipper: add a hand-off row, start that Skipper if none runs, and send it the task. `SCOPE` is a project or a fleet. A name that is both is refused: use `project:NAME` or `fleet:NAME`. Exits with the code of `send`. See [Project Skippers](Skiff-agent#project-skippers) and [Fleet Skippers](Skiff-agent#fleet-skippers). |
+| `skiff ledger handoff SCOPE TASK [--title TEXT] [--parent ID] [--expect EVIDENCE] [--no-brief]` | Give a task to a project Skipper or a fleet Skipper: add a hand-off row, start that Skipper if none runs, and send it the task. The command writes `brief.md` in the hand-off's folder, unless `--no-brief`. `SCOPE` is a project or a fleet. A name that is both is refused: use `project:NAME` or `fleet:NAME`. Exits with the code of `send`. See [Project Skippers](Skiff-agent#project-skippers) and [Fleet Skippers](Skiff-agent#fleet-skippers). |
 | `skiff ledger send ID [--enter] [--shell] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
 | `skiff ledger add --plan --task TEXT [options]` | Add a plan: a row with no pane that holds tasks. |
 | `skiff ledger update ID [options]` | Change a row. Only the given fields change. |
 | `skiff ledger ls [--state STATE] [--all \| --closed \| --unreported] [--json]` | List the work that is not closed: working first, then open, oldest first. Each plan's tasks show under it. The task text shows on one line. |
-| `skiff ledger show ID [--json]` | Show one row, with the full task text. |
+| `skiff ledger show ID [--json]` | Show one row, with the full task text and each attempt to deliver it. `--json` adds `deliveries`. |
+| `skiff ledger brief ID [--json]` | Print the brief of a hand-off as of now. The command writes nothing. |
+| `skiff ledger stale [--older-than AGE] [--json]` | List the work that stays open, and why. The default age is `7d`. The command closes nothing. |
 | `skiff ledger report ID... \| --all` | Mark done tasks as told to the person. A plan's ID marks its done tasks. |
 | `skiff ledger close ID...` | Close work on the person's word: a plan, or a task with no plan. Every task must be `done`. Work whose tasks are all done and reported closes by itself. |
 | `skiff ledger reopen ID...` | Open closed work again, and keep it open until one of its tasks changes state. Use it for work that waits on the person. |
-| `skiff ledger prune [--older-than AGE] [--yes] [--flush]` | Remove closed work and its tasks. The default age is `7d`. Without `--yes`, print the rows and the size of their work folders, and change nothing. The work folders stay. `--flush` also removes the folders that Settings › Disk use would flush. |
+| `skiff ledger prune [--older-than AGE] [--yes] [--flush]` | Remove closed work and its tasks. The default age is `7d`. Without `--yes`, print the rows and the size of their work folders, and change nothing. The work folders stay. `--flush` needs `--yes`. It also removes the folders that Settings › Disk use would flush. |
 | `skiff ledger rm ID [--flush]` | Remove one row now. Its work folder and result file stay. `--flush` also removes the folder by the Disk use rule. For complete work, use `close`, then `prune`. |
 | `skiff ledger dir ID` | Print a row's work folder. A row from before work folders has none: the command exits 1 and names its result path. |
 
@@ -217,7 +222,7 @@ A project or fleet Skipper cannot hand off. A hand-off to a project in a fleet w
 
 ## Daemon version check
 
-Most commands check the daemon first. If `skiffd` speaks another protocol, the command exits with code 1 and does nothing. The message gives the path of the `skiff` that matches the daemon. Use that `skiff`, or run `skiff daemon reload`. If only the version is different, the command prints one warning and continues. `status`, `daemon`, `projects`, `projects add`, `theme ls`, `theme app`, `theme project` and `open-with` do not do this check.
+Most commands check the daemon first. If `skiffd` speaks another protocol, the command exits with code 1 and does nothing. The message gives the path of the `skiff` that matches the daemon. Use that `skiff`, or run `skiff daemon reload`. If only the version is different, the command prints one warning and continues. `status`, `daemon`, `projects`, `projects add`, `theme ls`, `theme app`, `theme project`, `open-with`, `skill` and `skipper template` do not do this check.
 
 ### Ledger options
 
@@ -237,6 +242,9 @@ Most commands check the daemon first. If `skiffd` speaks another protocol, the c
 | `--person` | every `ledger` command | From a shell outside Skiff: the caller is a person, not an agent. See [The owner](Skiff-agent#the-owner). |
 | `--project NAME` | `add`, `update` | The default is the project that holds the pane's folder. |
 | `--result PATH` | `add`, `update` | Where the child writes its result. The default is `result.md` in the row's work folder. |
+| `--expect EVIDENCE` | `add`, `update`, `handoff` | The evidence the task should leave: `result` (its result file) or `commit`. `update --state done` checks it. |
+| `--commit REF` | `update` | The commit the task leaves, for `--expect commit`. |
+| `--outcome OUTCOME` | `update` | How the task ended: `succeeded`, `failed`, `interrupted` or `unobserved`. It sets the task `done`. With `--state done`, the default is `succeeded`, or `unobserved` when the expected evidence is missing. |
 | `--ref TEXT` | `add`, `update` | Free text that names the work somewhere else, such as a URL or a ticket key. Skiff stores it and never reads it. |
 | `--send` | `add` | Add the task as `pending` and send it. It cannot go with `--plan` or `--state`. |
 | `--enter` | `add --send`, `send` | Press Enter after the text. |
@@ -306,7 +314,7 @@ OPENS IN tells what a selection does. `peek` runs the command in the peek. `app`
 | `skiff theme session set SESSION THEME` | Set a terminal theme override. `terminal` is an alias for `session`. |
 | `skiff theme session clear SESSION` | Clear a terminal theme override. The project or app theme applies. |
 
-A terminal theme overrides its project theme. A project theme overrides the app theme. Theme commands that change app or project settings write `projects.toml`. Terminal overrides are saved by `skiffd`. The app applies a new app or project theme when its window gets focus.
+A terminal theme overrides its project theme. A project theme overrides the app theme. Theme commands that change app or project settings write `client.toml` (app theme) or `projects.toml` (project theme). Terminal overrides are saved by `skiffd`. The app applies a new app or project theme when its window gets focus.
 
 ## Socket selection
 
@@ -335,3 +343,5 @@ skiff peek SESSION -n 80
 The [skiff-cli skill](https://github.com/solutionscay/skiff/tree/main/.agents/skills/skiff-cli) teaches any agent that reads skills to use the CLI. With it, you can ask an agent to "open a codex next to me" or "wait for the reviewer and summarize what it found".
 
 Skiff gives the skill to Admiral and the Skippers in the Skiff agent's folder. It does not install the skill for other agents. To use it there, copy the `skiff-cli` folder into the agent's skills folder, such as `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex.
+
+`skiff skill path` prints the path of the `SKILL.md` that this `skiff` keeps. It needs no daemon.
