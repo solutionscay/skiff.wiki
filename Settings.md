@@ -33,7 +33,7 @@ Select **Language** in Settings › Appearance. The list has **Auto**, **English
 
 The window reads the language when it opens. Until the window opens again, the row shows "On restart".
 
-Skiff saves the choice as `language` under `[appearance]` in `projects.toml`. Auto removes the key. You can write a code by hand. Skiff uses the language part of it: `es-MX` selects Español. A language with no catalog shows English.
+Skiff saves the choice as `language` under `[appearance]` in `client.toml`. Auto removes the key. You can write a code by hand. Skiff uses the language part of it: `es-MX` selects Español. A language with no catalog shows English.
 
 ### App theme
 

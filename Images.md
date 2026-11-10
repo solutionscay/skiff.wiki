@@ -19,7 +19,7 @@ The library lists every image in the cache. Pinned images come first, under **PI
 
 Type to search the list. The count shows how many images match, such as "2 of 8". With no match, the list reads "No images match". Down goes from the search into the list. Up on the first row goes back to the search.
 
-Settings › Images shows the same library as a gallery. Open it with Edit › Settings › Images….
+Settings › Images shows the same library as a gallery. Open it with **Settings › Images…** in the Edit menu.
 
 | Action | Key | Result |
 |---|---|---|

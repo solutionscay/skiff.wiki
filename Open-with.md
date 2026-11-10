@@ -4,10 +4,10 @@ Skiff opens files in the apps you choose and shows diff command output in a read
 
 - Each row is a menu. It lists the default, the terminal tools and the apps found on this computer, then **Choose app…**, which opens the file picker. On Linux, Skiff reads the `.desktop` files. On macOS, it reads each `.app`. The list holds the apps that say they open that kind of file.
 - **Opens in** follows the pick: a terminal tool opens in the peek, and an app opens its own window.
-- Each row holds one command. A command that you set in `projects.toml` or with `skiff open` shows as it is.
+- Each row holds one command. A command that you set in `client.toml` or with `skiff open-with` shows as it is.
 - In the file rows, `{path}` becomes the file. If the command has no `{path}`, Skiff adds the file at the end.
 - In the Diffs row, `{target}` becomes what to compare. If the command has no `{target}`, Skiff adds it at the end.
-- Skiff saves the rows under `[open]` in `projects.toml`. The default path is `~/.config/skiff/projects.toml` on Linux and `~/Library/Application Support/skiff/projects.toml` on macOS. On Linux, `XDG_CONFIG_HOME` changes the config folder. `SKIFF_CONFIG` overrides the file path on either platform:
+- Skiff saves the rows under `[open]` in `client.toml`, beside `projects.toml`. Until Skiff saves a first client setting, it reads `[open]` from `projects.toml`. The default folder is `~/.config/skiff` on Linux and `~/Library/Application Support/skiff` on macOS. On Linux, `XDG_CONFIG_HOME` changes the config folder. `SKIFF_CONFIG` sets the path of `projects.toml`, and `client.toml` follows it:
 
 ```toml
 [open]

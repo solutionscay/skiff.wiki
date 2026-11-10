@@ -1,6 +1,6 @@
 Mission control shows the Host's whole agent hierarchy as a graph, over the whole window: Admiral at the top, the fleet and project Skippers under it, each project a cluster of session cards, and the connectors between them from the ledger. Use it to see who works, who waits, who gave what to whom, and to go to one of them.
 
-The keys on this page are the defaults. On macOS, Ctrl+Shift is ⌘+Shift. `[keys]` in `projects.toml` can change them, and F1 shows the keys in use.
+The keys on this page are the defaults. On macOS, Ctrl+Shift is ⌘+Shift. `[keys]` in `client.toml` can change them, and F1 shows the keys in use.
 
 ## Open and close
 
@@ -18,7 +18,7 @@ The board opens fitted to the whole graph, then closer on the focused session wh
 - A Skipper's header shows the number of its 1..9 key. The numbers follow the Skippers list, so a Skipper has the same number in both places. The clusters stay in tree order.
 - A **cluster** is a tidy tree: a fleet, a project in no fleet, or **Other**. The Skipper's window is on top. Its projects and sessions hang under it, indented, on a rail from the bottom of the face. A fleet is also a frame. A project in a fleet that has its own Skipper hangs its sessions on that Skipper's rail inside the frame. Projects with no sessions are left out. **Other** is the last cluster: the sessions in no project.
 - A **card** is one session: a head with a light tint of the project color and the time in its state, then the state mark, the agent icon, the title and a line with its ledger task and uid, or the shell's program, or its state. A waiting card's head fills with the waiting color.
-- A **connector** links a parent to a child, from the bottom middle of the parent's face (or a card's foot). It is solid, with right angles and rounded corners. Admiral to a Skipper is a hand-off. A Skipper to a pane is a task. Admiral to a pane is its own task. A plain session has no connector. A connector takes the child's state color: blue while it works, amber while it waits, grey when it is idle or done. A connector is 1px wide. A waiting connector is 2px wide. Where connectors share a run, waiting shows over working, and working over idle.
+- A **connector** links a parent to a child, from the bottom middle of the parent's face (or a card's foot). It is solid, with right angles and rounded corners. Admiral to a Skipper is a hand-off. A Skipper to a pane is a task. Admiral to a pane is its own task. A plain session has no connector. A connector takes the child's state color: blue while it works, amber while it waits, grey when it is idle or done. A connector is 2px wide while it works or waits, and 1.5px when it is idle or done. Where connectors share a run, waiting shows over working, and working over idle.
 - A **plan** is a caption above its cards in the cluster, with the number of its tasks that are done.
 - The **panel** under the canvas shows the lit card: the last 12 lines of its screen, read-only text from `skiffd` once a second, and its task, owner, state and result, or a Skipper's hand-offs. **Ctrl+Alt+Shift+L**, or the chevron in its head, folds the panel to a rail.
 - The top bar counts the sessions on the board and the sessions that wait.
@@ -44,7 +44,7 @@ The search cell in the top bar has two parts at its right: **Running** and **All
 - **All** shows every card as it is.
 - Each part shows how many sessions it has. The count includes only the sessions that the search finds.
 - Click a part, or press **Ctrl+Shift+E**, to change it.
-- Skiff keeps the choice in `projects.toml`, `[appearance] mission_filter`. Mission control opens with the last choice, also after a restart.
+- Skiff keeps the choice in `client.toml`, `[appearance] mission_filter`. Mission control opens with the last choice, also after a restart.
 
 A waiting card out of view shows as an amber square at the edge of the view, toward it. Click the square to bring the card into view.
 
