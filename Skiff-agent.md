@@ -269,6 +269,8 @@ You can move the panes in the split. Drag a pane's head to the other pane or to 
 
 These close the split: × on the child's head, Ctrl+Shift+W in the child's pane, and the split button. The split also closes at once when the last child pane goes. When the shown child pane goes, the next child takes its place. The child session keeps running in each case.
 
+Each Skipper keeps its own split while the app runs: open or closed, the shown child and the divider. When you go to another Skipper, its own split shows, or its pane alone. When you come back, the same child shows if it is still a live child. Otherwise the first child shows. With no child, the split closes.
+
 Press `Ctrl+Alt+Shift+L` to fold the panel to a rail, and again to open it. The View menu, the palette and the Skiff agent's menu do the same. They work only while the panel is on screen. The rail shows a chevron and the amber count of tasks that need the person. Skiff keeps the fold on this computer.
 
 ## The watcher
