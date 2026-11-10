@@ -245,7 +245,13 @@ In an open workspace, the panel shows only that workspace's work and work with n
 
 ### The Skipper split
 
-The Skipper split shows one child pane at the right of a Skipper's pane. The Ledger panel stays at the right. A child is any other live session in the workspace. The children come in tree order. The Skipper's own pane is not a child.
+The Skipper split shows one child pane at the right of a Skipper's pane. The Ledger panel stays at the right. The children depend on the Skipper's scope:
+
+- A project Skipper: every live session of its project, in all its worktrees and groups, in tree order. A shell that you open counts.
+- A fleet Skipper: every live session of the projects in its fleet, in tree order.
+- Admiral: the live panes of the Ledger rows that it owns, also the Skippers it handed off to. They come in Ledger order: Working, then Open, then Finished, most recent first.
+
+The Skipper's own pane is not a child. Admiral and Skippers of another scope are not children of a project or fleet Skipper. A click on a Ledger row shows its pane in the split also when that pane is not a child. Then the child's head shows "– / N".
 
 The split button on the Skipper's head shows the number of children, for example "◫ 4". With no children, it shows "◫ 0" and does nothing.
 
