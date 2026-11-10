@@ -17,7 +17,7 @@ Test every change with three questions:
 - **Sessions outlive the window.** `skiffd` owns every PTY. Closing a pane, a group or the window does not end a session. End and Kill ask first. Closing or removing a project also ends its sessions. Close asks when sessions run; Remove always asks.
 - **Hands off the agent setup.** Skiff installs no hooks or plugins and writes nothing into an agent's config or data folder. On request, Resume runs the agent's CLI resume command. An integration, if one exists, is a separate package that the user installs.
 - **Restore as shells.** After a daemon restart, each saved session comes back as a shell in its folder. Resume offers the agent's picker, a conversation list, or Continue latest. The user chooses how to resume. Reopening the window reconnects to live sessions.
-- **One settings file.** `projects.toml` holds the settings. Customization is declarative: TOML and themes. Skiff has no plugins and no automations.
+- **One settings file.** `client.toml` holds this computer's settings (keys, appearance, Open with). `projects.toml` holds each Host's projects. Customization is declarative: TOML and themes. Skiff has no plugins and no automations.
 
 ## Visual rules
 
@@ -30,15 +30,15 @@ Test every change with three questions:
 - **Central controls.** A menu, a picker, a field, a button or a switch comes from `ui/controls.ts`. No native dropdown and no datalist. A control fills its cell, so rows stay flush. A native file dialog stays where the app uses one.
 - **Everything zooms.** Write lengths as `calc(N * var(--u))` and font sizes as `calc(Npx * var(--zoom, 1))`. Rules and small accent bars use fixed pixel widths. Measured positions use pixels.
 - **Tokens only.** Colors come from `styles/tokens.css`. A theme changes the tokens. A theme file's `[ui]` table can set the accent, and its `working` key keeps the working state off the accent. See [Settings › Appearance](Settings#appearance). The color picker uses fixed white and black for its cursor contrast.
-- **Typefaces.** IBM Plex Sans for the UI: 13px body, 11 to 12px for meta text and hints, weights 500 to 700 for emphasis. JetBrains Mono for terminals and code. The wordmark uses Space Grotesk.
+- **Typefaces.** IBM Plex Sans for the UI: 13px body, 11 to 12px for meta text and hints, weights 500 to 700 for emphasis. JetBrains Mono for terminals and code. The wordmark uses Lilita One.
 - **Each color has one job.**
   - Project color (`--pc`) shows location: the project badge in the tree, the current row, the lit menu item and the focused pane's frame. The tree has no project bars.
   - State colors show session state: amber for waiting, blue for working, grey for done, idle and unread. Shape and motion tell the grey marks apart. A theme can change the working color. Project colors stay away from state colors.
   - Red shows errors, destructive items and deleted lines in diffs. Green marks added lines. Diff colors follow a light theme. A destructive item stays red when lit.
-- **Waiting is the one lit band.** A waiting session row, a waiting Mission control card's head and the top bar's Waiting cell fill with `--state-waiting-bg`. No other state fills a band.
-- **Highlight, do not outline.** The current row in the side panel gets a 10% project-color tint. The lit menu item gets a 22% tint. Both get a 2px inset bar on the left. A current project row lights whole, its ⋯ included. A focus ring shows only after keyboard use (`body.kbd`), as a quiet 1px line. A selected pane gets a 2px frame in the working blue. The focused pane gets one in its project color. While the keys are on another row, the row of the pane on screen keeps the 2px bar without the tint.
+- **Waiting is the one lit band.** A waiting session row, pane header and Mission control card, and the top bar's Waiting cell, fill with `--state-waiting-bg`. No other state fills a band.
+- **Highlight, do not outline.** The current row in the side panel gets a 22% project-color tint. The lit menu item gets a 22% tint. Both get a 2px inset bar on the left. A current project row lights whole, its ⋯ included. A focus ring shows only after keyboard use (`body.kbd`), as a quiet 1px line. A selected pane gets a 2px frame in the working blue. The focused pane gets one in its project color. While the keys are on another row, the row of the pane on screen keeps the 2px bar without the tint.
 - **Shadows on floating surfaces only.** Menus and dialogs have shadows. Menus are solid, never translucent.
-- **Little motion.** Small transitions take 120ms. Tree folds, focus mode and maximize take 180ms and obey reduced-motion settings. The working skiff rocks with `steps()`. While a Skipper idles and its watcher follows open work, its model icon turns once in 8 s, in steps. A Skipper's face blinks and sometimes turns its head. A done face does not move. Bells and flags stay still. Reduced motion stops every loop. Smooth loops cost frames on WebKit and in power-saver mode.
+- **Little motion.** Motion uses opacity and transform on light layers. A fade takes 100ms and a move 120ms. A terminal or a pane never animates: focus mode and maximize land in one frame. The working skiff rocks with `steps()`. While a Skipper idles and its watcher follows open work, its model icon turns once in 8 s, in steps. A Skipper's face blinks and sometimes turns its head. A done face does not move. Bells and flags stay still. Reduced motion stops every loop. Smooth loops cost frames on WebKit and in power-saver mode.
 - **Icons.** The Rune Icons outline set, stroke `currentColor`, 14px in menus. Add only the icons that the code uses.
 
 ## Theme scope
