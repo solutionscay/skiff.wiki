@@ -251,7 +251,7 @@ The Skipper split shows one child pane at the right of a Skipper's pane. The Led
 - A fleet Skipper: every live session of the projects in its fleet, in tree order.
 - Admiral: the live panes of the Ledger rows that it owns, also the Skippers it handed off to. They come in Ledger order: Working, then Open, then Finished, most recent first.
 
-The Skipper's own pane is not a child. Admiral and Skippers of another scope are not children of a project or fleet Skipper. A click on a Ledger row shows its pane in the split also when that pane is not a child. Then the child's head shows "– / N".
+The Skipper's own pane is not a child. Admiral and Skippers of another scope are not children of a project or fleet Skipper. A click on a Ledger row shows its pane in the split also when that pane is not a child. Then the children list shows that pane in its head, not as a child.
 
 The split button on the Skipper's head shows the number of children, for example "◫ 4". With no children, it shows "◫ 0" and does nothing.
 
@@ -261,7 +261,9 @@ These open the split:
 - Ctrl+Shift+PageDown (⌘+Shift+PageDown on macOS). With the split closed, it opens the split on the first child.
 - A click on a Ledger row with a live pane, also a Finished row. The split shows that pane.
 
-The child's head shows its newest Ledger task title, `‹ 2 / 4 ›` and ×. Ctrl+Shift+PageDown shows the next child, and Ctrl+Shift+PageUp the previous child. They wrap. The keys stay where they are.
+The child's head shows its session title with a chevron, its newest Ledger task title and ×. Click the session title to open the children list. Each child shows its agent, name, state and newest task title, in the order above. The shown child has a bar at the left. Click a child, or press Enter, to show it in the split. The arrow keys move in the list. Type to filter the list by name. Esc closes the list.
+
+Ctrl+Shift+PageDown shows the next child, and Ctrl+Shift+PageUp the previous child. They wrap. The keys stay where they are.
 
 You can move the panes in the split. Drag a pane's head to the other pane or to an edge, or drag the divider. The split keeps the new shape, and the Ledger stays. A session that you drag or split into the split becomes the child. When you drag the child to a group or to a session row in the tree, the split closes and the Skipper view stays.
 
