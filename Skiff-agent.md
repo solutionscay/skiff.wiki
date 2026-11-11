@@ -241,7 +241,7 @@ A click on a row opens its pane or its result. A live pane opens in the Skipper 
 
 Ctrl+Shift+Right from a Skipper's pane gives the keys to its panel, and opens a folded panel. Ctrl+Shift+Up/Down, or the plain arrows, light a row. Enter or Ctrl+Shift+Enter opens the lit row. Ctrl+Shift+Left or Esc gives the keys back to the pane.
 
-The panel also shows beside a project Skipper's pane and a fleet Skipper's pane. The filter in its head shows all projects, one fleet, or one project. Admiral's panel opens on all. A fleet Skipper's panel opens on its fleet. A project Skipper's panel opens on its project. A fleet shows its Skipper's rows, the hand-offs to it, and the rows of its projects. A hand-off shows under its plan with the project's letters, and its tasks show one step in. A hand-off to a fleet shows the fleet's letters with no color. Its tasks show their project's letters.
+The panel also shows beside a project Skipper's pane and a fleet Skipper's pane. Each panel shows the scope of the Skipper next to it, on both tabs. Admiral's panel shows all projects. A fleet Skipper's panel shows its fleet. A project Skipper's panel shows its project. A fleet shows its Skipper's rows, the hand-offs to it, and the rows of its projects. A hand-off shows under its plan with the project's letters, and its tasks show one step in. A hand-off to a fleet shows the fleet's letters with no color. Its tasks show their project's letters.
 
 In an open workspace, the panel shows only that workspace's work and work with no project. The scope button in its head, or **Ledger: show all work** in the palette, shows every row.
 

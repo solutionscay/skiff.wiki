@@ -53,7 +53,7 @@ A schedule belongs to the computer that runs it. With the app on a [Host](Hosts)
 
 ## The Ledger panel
 
-The Ledger panel has two tabs: **Tasks** and **Schedules**. Each tab shows its count. The project filter applies to both tabs. With a fleet in the filter, the Schedules tab shows the schedules of the fleet's Skipper and of its projects. The Tasks tab does not show the run rows. It shows a hand-off until its run closes.
+The Ledger panel has two tabs: **Tasks** and **Schedules**. Each tab shows its count. Both tabs show the scope of the Skipper next to the panel. Beside a fleet Skipper, the Schedules tab shows the schedules of that Skipper and of the fleet's projects. The Tasks tab does not show the run rows. It shows a hand-off until its run closes.
 
 ![The Ledger panel's Schedules tab with the runs of one schedule, next to the fleet Skipper that reads the scheduled hand-off.](images/schedules-ledger.png)
 
