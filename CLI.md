@@ -220,6 +220,10 @@ When `skiff skipper --project`, `skiff skipper --fleet` or `skiff ledger handoff
 
 A project or fleet Skipper cannot hand off. A hand-off to a project in a fleet with a running fleet Skipper is refused: hand off to the fleet.
 
+## Schedule commands
+
+`skiff schedule add | edit | ls | show | rm | pause | resume | run-now` adds and changes schedules. See [Schedules › Commands](Schedules#commands).
+
 ## Daemon version check
 
 Most commands check the daemon first. If `skiffd` speaks another protocol, the command exits with code 1 and does nothing. The message gives the path of the `skiff` that matches the daemon. Use that `skiff`, or run `skiff daemon reload`. If only the version is different, the command prints one warning and continues. `status`, `daemon`, `projects`, `projects add`, `theme ls`, `theme app`, `theme project`, `open-with`, `skill` and `skipper template` do not do this check.

@@ -7,6 +7,7 @@ The page list has two groups. The first group has the name of the Host in the wi
 | Host name | Agents | The agents, their programs and flags, and the words for session names. | [Skiff agent › Settings › Agents](Skiff-agent#settings--agents) |
 | Host name | Skippers | One table with one row for each Skipper. | [Skiff agent › Settings › Skippers](Skiff-agent#settings--skippers) |
 | Host name | Task types | The agent, the model and the instruction file for each kind of task. | [Skiff agent › Task types](Skiff-agent#task-types) |
+| Host name | Schedules | The schedules: when each one runs, its command and its agent step. | [Schedules › Settings › Schedules](Schedules#settings--schedules) |
 | Host name | Sessions | Every session in `skiffd`. | [skiffd › Settings › Sessions](skiffd#settings--sessions) |
 | Host name | Disk use | The Skiff agent's folder, **Auto flush** and the folder as a tree. | [Skiff agent › Disk use](Skiff-agent#disk-use) |
 | Host name | Images | The image library as a gallery. | [Images](Images) |

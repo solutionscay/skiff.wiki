@@ -220,8 +220,9 @@ When `add` gets no `--result`, it stores and prints `result.md` in the work fold
 ### Older ledgers
 
 - A ledger from before version 3 moves aside to `ledger.db.old` on first use. A new, empty ledger starts. Skiff prints one line that says so.
-- A ledger from version 3 to 12 gets each new column in place, with its rows, on the first `skiff ledger` command. A row from before work folders keeps its result path and has no folder.
-- The app reads a version 13 ledger only. Until a command updates the file, the panel shows an error.
+- A ledger from version 3 to 13 gets each new column in place, with its rows, on the first `skiff ledger` command. A row from before work folders keeps its result path and has no folder.
+- Version 14 adds the `schedules` table and the `schedule` column of a task. See [Schedules](Schedules).
+- The app reads a ledger from version 13 on. Until a command updates the file, the panel shows an error.
 
 ## The Ledger panel
 
