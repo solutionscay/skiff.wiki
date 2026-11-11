@@ -5,7 +5,7 @@ The Skiff guide: how to use the app, and how it works. It adds to the [README](h
 - [Mission control](Mission-control): the agent hierarchy as a graph. Admiral, the Skippers, and each project's session cards, with connectors from the ledger. Its keys and mouse use.
 - [Glossary › Tree contents](Glossary#tree-contents): projects and plain folders, fleets, worktrees, groups, sessions, closed projects and workspaces.
 - [Skiff agent › Task types](Skiff-agent#task-types): Settings › Task types.
-- [Schedules](Schedules): commands and agent steps that `skiffd` runs at set times, also while the app is closed. The Ledger's Schedules tab, Settings › Schedules and `skiff schedule`.
+- [Schedules](Schedules): prompts that `skiffd` sends to a Skipper at set times, also while the app is closed. The Ledger's Schedules tab, Settings › Schedules and `skiff schedule`.
 - [Open with](Open-with): commands for Settings › Open with: diff viewers, editors, Markdown apps, and browsers.
 - [Images](Images): drop and paste images on a pane, and the Images library.
 - [Design](Design): how Skiff looks and behaves. Visual, interaction and copy rules for UI changes.
