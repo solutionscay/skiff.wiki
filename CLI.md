@@ -285,7 +285,7 @@ It runs every `skiff send` check and exits with the same code. Then it records t
 | Command | Description |
 |---|---|
 | `skiff agents [--json]` | List known agents and whether each is installed and enabled, then the task types with the size of each instruction file and the command each one starts. `--json` adds `path`, where Skiff found the program, and `skip_approvals`, the flags that the Flags menu of Settings › Agents knows. |
-| `skiff projects [--json]` | List the projects in `projects.toml`, closed projects too. KIND is `git` or `folder`. `--json` adds `kind`, and `skipper_agent` when the project sets one. This command does not need a running daemon. |
+| `skiff projects [--json]` | List the projects in `projects.toml`, closed projects too. KIND is `git` or `folder`. `--json` adds `kind`. This command does not need a running daemon. |
 | `skiff projects add PATH [--name NAME] [--fleet FLEET] [--json]` | Add the Git repository that holds `PATH`. If `PATH` is in no repository, add the folder itself. A folder in a linked worktree adds the main worktree. A folder that is a project already exits 1. A closed project opens again with its own settings. |
 | `skiff projects remove NAME [--end-sessions]` | Remove the project and its settings. The folder and its worktrees stay on disk. If sessions run in the project, the command names them and changes nothing. `--end-sessions` stops them first. `rm` is an alias. |
 

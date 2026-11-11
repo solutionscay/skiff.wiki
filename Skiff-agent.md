@@ -17,12 +17,20 @@ The page is one table, with one row for each Skipper. Task types have their own 
 |---|---|
 | Admiral | The main Skipper's name, agent, model and file. The default name is Admiral. |
 | Continue on restore | Under Admiral. The continue line and its switch. |
-| all | Under **Project and fleet Skippers**. The name for every project and fleet Skipper, and one agent and model for them. The default name is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. The default agent is Same as Admiral: Admiral's agent, with the model in this row. |
-| Each fleet and project Skipper | A dim agent and model come from the all row. A project's `skipper_agent` in `projects.toml` still applies to its project Skipper, with that agent's default model. Its row shows that agent bright, read-only. |
+| all | Under **Project and fleet Skippers**. The name for every project and fleet Skipper, and the default agent and model for them. The default name is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. The default agent is Same as Admiral: Admiral's agent, with the model in this row. |
+| Each fleet and project Skipper | The Skipper's own agent and model. A row with no agent of its own shows the all row's agent and model dim, and follows the all row and Admiral when they change. Select an agent to give the row its own. The row then shows it in normal text. A change to the all row or to Admiral does not change it. The new agent starts with its default model. **Same as all** in the picker removes the row's own agent. A model typed on a dim row gives the row the all row's agent with that model. If the row's agent is off or removed, the Skipper starts the all row's agent. |
 
 The Skiff agent's folder is on Settings › Disk use. See [The folder](#the-folder).
 
-The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent`, `project_model` and `skippers_order` under `[skiff_agent]` in `projects.toml`. A setting change never starts or stops a Skipper.
+The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent`, `project_model` and `skippers_order` under `[skiff_agent]` in `projects.toml`. `[skiff_agent.skippers]` holds each Skipper's own agent and model, by project name or `fleet:<fleet>`:
+
+```toml
+[skiff_agent.skippers]
+gesher = { agent = "codex", model = "gpt-5.5" }
+"fleet:Harbor" = { agent = "claude" }
+```
+
+A `skipper_agent` key under a `[[project]]` moves into this table the next time Skiff saves `projects.toml`. Rename fleet… moves the fleet's row. A setting change never starts or stops a Skipper. A project or fleet Skipper starts with its row from the app, from `skiff skipper --project` or `--fleet`, from a hand-off and from a schedule run.
 
 ## Settings › Agents
 
@@ -360,7 +368,7 @@ After a wake, the watcher waits for a turn to start. If no turn starts, it logs 
 
 A project Skipper is a Skipper for one project. It works in the project's folder and sends tasks only through `skiff`.
 
-In the project menu or the session launch menu (the + on a worktree, or Ctrl+Shift+T), select **Start project Skipper**. It is the first item in the launch menu. Key 1 selects it. A hand-off from Admiral also starts one when none runs. Settings › Skippers › Project and fleet Skippers selects the agent and model that project and fleet Skippers run.
+In the project menu or the session launch menu (the + on a worktree, or Ctrl+Shift+T), select **Start project Skipper**. It is the first item in the launch menu. Key 1 selects it. A hand-off from Admiral also starts one when none runs. Settings › Skippers › Project and fleet Skippers selects the agent and model of each project and fleet Skipper.
 
 While one runs, the project menu has **Open project Skipper** and **Stop project Skipper…**. The launch menu has **Open project Skipper**.
 
@@ -389,7 +397,7 @@ The fleet menu also has **Hide projects**. It hides the project rows of the flee
 | Folder | `fleets/<fleet>/` in the Skiff agent's folder, with `SKIPPER.md`, `results/` and `avatar.toml`. The session starts there. |
 | Row owner | `fleet:<fleet>` |
 | Session name | `<fleet> Skipper`, for example `Harbor Skipper` |
-| Agent | The agent and model that Settings › Skippers names for project and fleet Skippers. Same as Admiral takes Admiral's agent with that model. |
+| Agent | The agent and model on its row in Settings › Skippers. A row with no agent of its own takes the all row's. |
 | In the tree | The first row under its fleet head. It reads "Skipper". |
 | Everywhere else | "Skipper · Harbor": the pane header, the window title, the Ledger and search. In Mission control, its window is at the top of its fleet's frame. |
 
