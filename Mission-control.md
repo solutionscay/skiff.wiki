@@ -85,6 +85,7 @@ The board is read-only. Keys do not go to the sessions, and the panes keep their
 | Ctrl+Shift+M | The board menu: Fit. |
 | Ctrl+Shift+L | Close mission control and go to Admiral. If it does not run, start it. |
 | Ctrl+Shift+, | Close mission control and open Settings. |
+| Ctrl+Shift+Alt+U (⌘⇧U on macOS) | Close mission control and open Settings › Usage. |
 | Ctrl+Shift+A or Esc | Close mission control. When the search has text, the first Esc clears it. |
 | Ctrl+Shift+Q (⌘Q on macOS) | Quit. |
 
