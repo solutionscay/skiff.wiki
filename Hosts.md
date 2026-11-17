@@ -115,6 +115,7 @@ New session on a Host opens a menu of folders on that Host: the focused session'
 
 Settings › Agents, Settings › Skippers and Settings › Task types show the settings of the Host in the window, under a band with its name. Changes go to that Host. A Host with an older Skiff shows them read-only.
 
+- Settings › Usage shows the plan limits of the Host's agents. Settings › Schedules shows the Host's schedules, which its `skiffd` runs. A Host with an older Skiff shows one line in place of each page.
 - **Program** in Settings › Agents shows where that Host found the program. **Change…** opens the folder picker on the Host, then a menu of the programs in that folder. A Host with an older Skiff has no such menu.
 
 - Admiral runs on the Host, in a folder on the Host. **Change…** opens the folder picker with **Use this folder**.

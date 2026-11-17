@@ -10,6 +10,8 @@ You can also use the [Skiff agent](Skiff-agent), Admiral, from a phone. Connect
 to the computer that owns the sessions with an SSH app, for example Termius.
 Then use the `skiff` command in that SSH shell. You see the sessions on that Host.
 
+From another computer that has Skiff, `skiff attach SESSION --host HOST` attaches to a session on a Host from Settings › Hosts. See [CLI](CLI#terminal-commands).
+
 ## Before you start
 
 You need these items:

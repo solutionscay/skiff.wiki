@@ -67,6 +67,7 @@ One daemon runs on each computer. Release and debug builds use the same socket a
 | Log, when the app starts the daemon | Beside the socket: `skiffd.log` |
 | Workspace | `<state dir>/skiff/workspace.json` |
 | Settings | `<config dir>/skiff/projects.toml` |
+| Settings of this computer: keys, appearance and Open with | Beside `projects.toml`: `client.toml`. Skiff makes it at the first such setting, from a copy of those tables in `projects.toml`. |
 | Watcher log and lock | Beside the socket: `skiffd.watch.log`, `skiffd.watch.lock` |
 | Start lock for `skiff skipper` | Beside the socket: `skiffd.start.lock` |
 | Projects service socket and log | Beside the socket: `skiffd-host.sock`, `skiffd-host.log` |

@@ -75,6 +75,27 @@ Themes are location cues. One look tells you which project or session you are in
 - Keep the tone plain and dry. Leave out hype.
 - Words come from the catalog: `t("key")` from `i18n`. Add each new line to `i18n/en.ts` and to the other catalogs (`es.ts`, `zh.ts`); a catalog without the line shows English. Fill names with `{name}` placeholders and counts with `tn()` plural lines, not string joins. Match code on ids, never on the words.
 
+## Word catalog
+
+The UI words are in `apps/desktop/src/i18n`. Each language is one file:
+
+| File | Language |
+|---|---|
+| `en.ts` | English. The source catalog: it has every key. |
+| `es.ts` | Español |
+| `zh.ts` | 简体中文 (Simplified Chinese) |
+
+- A key names one line, grouped by owner: `section.*` for the menu bar menus and F1 sections, `cmd.*` for menu and palette items, `key.*` for the F1 line of each keymap action, `fixed.*` for the F1 lines of fixed keys.
+- `t("key")` gives the line in the current language. A key that a catalog does not have shows the English line.
+- `{name}` in a line is a value that the code fills in: `t("palette.openProject", { name })`.
+- `tn("key", count)` picks a plural form by the language's rules: `key#one`, `key#other`, and forms such as `key#few` where the language has them.
+- `sentences()` joins whole sentences with the language's join. Chinese uses no space.
+- The typecheck fails when code asks for a key that `en.ts` does not have.
+- Each other catalog is a `Partial<Messages>`: a key can be missing. To add a language, add a catalog file and add it to `catalogs` in `i18n/index.ts`. Its `language.name` line is the name in the Language picker.
+- Skipper, Ledger and worktree stay in English in every catalog. The first two are names. Worktree is Git's word.
+
+The window picks the catalog when it opens, from Settings › Appearance › Language. See [Settings › Language](Settings#language). The wiki uses the English UI words.
+
 ## Before you ship a UI change
 
 - Lines align with the row grid and the 1px rules.

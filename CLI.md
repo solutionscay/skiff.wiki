@@ -41,8 +41,8 @@ Inside a Skiff terminal, `.` means the current session. For commands that accept
 | `skiff ls [--json]` | List sessions. STATE adds what a program reports about itself (OSC 7501): `waiting (permission)`, `waiting (question)` or `waiting (auth)`, `idle (done)` or `idle (failed)`, `working 40%`, and `working (no output)` after 5 minutes without output. `--json` adds `program_status` while the program reports, and `waiting_cause` while the session waits. See [Waiting causes](#waiting-causes). |
 | `skiff new [--name NAME] [--cwd DIR]` | Start a shell session. From a Skipper, `new` needs `--name`. Without it, the command exits 2 and starts nothing. |
 | `skiff new -- CMD [ARGS...]` | Start a program in a terminal. |
-| `skiff new --agent ID [--name NAME]` | Start an installed agent. Use `skiff agents` to list IDs. |
-| `skiff new --type TYPE [--model MODEL] [--cwd DIR]` | Start a [task type](Skiff-agent#task-types): its agent, its model and its instruction file. A type whose agent cannot take its file exits 1 and starts nothing. Without `--name`, the session takes the type's name: `review`, then `review 2`. `--model` replaces the type's model. A custom agent refuses `--model`. |
+| `skiff new --agent ID [--name NAME] [--model MODEL]` | Start an installed agent. Use `skiff agents` to list IDs. `--model` adds the agent's model flag to its command. A custom agent, `opencode` and `hermes` take their model in the command, so they refuse `--model`: the command exits 1 and starts nothing. |
+| `skiff new --type TYPE [--model MODEL] [--cwd DIR]` | Start a [task type](Skiff-agent#task-types): its agent, its model and its instruction file. A type whose agent cannot take its file exits 1 and starts nothing. Without `--name`, the session takes the type's name: `review`, then `review 2`. `--model` replaces the type's model. A type that has no row exits 1. `gemini`, `hermes` and custom agents cannot take an instruction file, so `--type` with them exits 1. |
 | `skiff new ... --role ROLE` | Set the role of the session: `agent`, `task`, `server` or `shell`. The default is `agent` with `--agent` or `--type`, else `shell`. |
 | `skiff new ... --group GROUP [--split SIDE]` | Put the new session in a group. Without `--cwd`, it starts in the group's folder. A full group refuses, and nothing starts. |
 | `skiff new ... --json` | Print the new session as JSON. |
@@ -189,9 +189,9 @@ The Skiff agent is one agent session in a folder of its own. It sends tasks to o
 | `skiff skipper template apply SCOPE` | Replace a file with its template. The old file goes to `<name>.bak`. `SCOPE` is `agents`, `project:NAME` or `fleet:NAME`. |
 | `skiff watch SESSION [--no-notify]` | Follow the open tasks in the ledger for the Skiff agent in `SESSION`. Skiff starts it for you. |
 | `skiff ledger add --pane PANE --task TEXT [options]` | Add a task and make its work folder. It prints the row ID, the uid, the folder and the result path. For a task in a plan, it also prints the plan's uid. |
-| `skiff ledger add --pane PANE --task TEXT --send [--enter]` | Add the task as `pending` and send it at once, as `ledger send` does. |
+| `skiff ledger add --pane PANE --task TEXT --send [--enter] [--shell] [--replace]` | Add the task as `pending` and send it at once, as `ledger send` does. |
 | `skiff ledger handoff SCOPE TASK [--title TEXT] [--parent ID] [--expect EVIDENCE] [--no-brief]` | Give a task to a project Skipper or a fleet Skipper: add a hand-off row, start that Skipper if none runs, and send it the task. The command writes `brief.md` in the hand-off's folder, unless `--no-brief`. `SCOPE` is a project or a fleet. A name that is both is refused: use `project:NAME` or `fleet:NAME`. Exits with the code of `send`. See [Project Skippers](Skiff-agent#project-skippers) and [Fleet Skippers](Skiff-agent#fleet-skippers). |
-| `skiff ledger send ID [--enter] [--shell] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
+| `skiff ledger send ID [--enter] [--shell] [--replace] [TEXT \| -]` | Send a `pending` or `interrupted` task to its pane, then mark it `sent`. |
 | `skiff ledger add --plan --task TEXT [options]` | Add a plan: a row with no pane that holds tasks. |
 | `skiff ledger update ID [options]` | Change a row. Only the given fields change. |
 | `skiff ledger ls [--state STATE] [--all \| --closed \| --unreported] [--json]` | List the work that is not closed: working first, then open, oldest first. Each plan's tasks show under it. The task text shows on one line. |
@@ -242,7 +242,7 @@ Most commands check the daemon first. If `skiffd` speaks another protocol, the c
 | `--all` | `ls` | Every row, closed work included. |
 | `--closed` | `ls` | Only closed work. |
 | `--unreported` | `ls` | Only done tasks not reported yet, under their plans. |
-| `--json` | `ls`, `show` | Print JSON. `ls --json` adds `bucket` (`working`, `open` or `finished`), `closed_at` and `gone_at`. |
+| `--json` | `ls`, `show`, `brief`, `stale` | Print JSON. `ls --json` adds `bucket` (`working`, `open` or `finished`), `closed_at` and `gone_at`. |
 | `--person` | every `ledger` command | From a shell outside Skiff: the caller is a person, not an agent. See [The owner](Skiff-agent#the-owner). |
 | `--project NAME` | `add`, `update` | The default is the project that holds the pane's folder. |
 | `--result PATH` | `add`, `update` | Where the child writes its result. The default is `result.md` in the row's work folder. |
@@ -253,6 +253,7 @@ Most commands check the daemon first. If `skiffd` speaks another protocol, the c
 | `--send` | `add` | Add the task as `pending` and send it. It cannot go with `--plan` or `--state`. |
 | `--enter` | `add --send`, `send` | Press Enter after the text. |
 | `--shell` | `add --send`, `send` | As `skiff send --shell`. |
+| `--replace` | `add --send`, `send` | Close the `sent` or `blocked` task that holds the pane as `done`, outcome `interrupted`, and reported, after the new task is sent. |
 
 `ID` is the row number or the 8-character uid that `add` prints. Skiff never gives a row number or a uid again, also after `rm`.
 
@@ -273,6 +274,8 @@ It runs every `skiff send` check and exits with the same code. Then it records t
 | 0 | `sent`, with the pane's current program recorded |
 | 8 | `blocked`: the text can be in the input box |
 | any refusal | no change |
+
+A pane works on one task. A send to a pane that holds another of your tasks, `sent` or `blocked`, exits 1, names that task and sends nothing. Set that task `done` first, or add `--replace`. `add --send` refuses in the same way and adds no row. A hand-off and a schedule step hold no pane.
 
 `rm` refuses a plan that still has tasks. Remove the tasks first.
 

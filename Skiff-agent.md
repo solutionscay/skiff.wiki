@@ -22,7 +22,7 @@ The page is one table, with one row for each Skipper. Task types have their own 
 
 The Skiff agent's folder is on Settings › Disk use. See [The folder](#the-folder).
 
-The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent`, `project_model` and `skippers_order` under `[skiff_agent]` in `projects.toml`. `[skiff_agent.skippers]` holds each Skipper's own agent and model, by project name or `fleet:<fleet>`:
+The keys are `name`, `skipper_name`, `agent`, `model`, `continue_on_restore`, `project_agent`, `project_model`, `skippers_order`, `folder` and `cache_days` under `[skiff_agent]` in the Host's `projects.toml`. `[skiff_agent.tasks]` holds the [task types](#task-types). `[skiff_agent.skippers]` holds each Skipper's own agent and model, by project name or `fleet:<fleet>`:
 
 ```toml
 [skiff_agent.skippers]
@@ -106,7 +106,7 @@ If the session is a bare shell, an open starts the agent in it again. This occur
 | Claude Code, opencode, Grok, Gemini | `<command> --continue` |
 | Codex | `<command> resume --last` |
 | Hermes | `<command> --resume latest --in .` |
-| A custom agent | No continue line. A new conversation starts. |
+| Kimi, or a custom agent | No continue line. A new conversation starts. |
 
 For 15 seconds after Skiff types a start line, a second open types nothing.
 
@@ -139,6 +139,7 @@ Setup writes only the parts that are missing. It keeps your edits.
 | `results/` | One work folder for each ledger row, with the result of the child session. See [Work folders](#work-folders). |
 | `cache/` | The [Images](Images) library: images dropped or pasted on a pane, and `images.json` with their names and pins. |
 | `types/` | One instruction file per [task type](#task-types): `types/<type>.md`. Edit in Settings › Task types makes it. |
+| `schedules/` | One prompt file per [schedule](Schedules): `schedules/<uid>.md`. |
 | `ledger.db` | The task ledger. Skiff makes it on first use. |
 | `avatar.toml` | Admiral's face. Each `fleets/<fleet>/` and `projects/<project>/` has its own. Skiff writes a random face the first time the app reads the folder. |
 | `projects/<project>/`, `fleets/<fleet>/` | A project or fleet Skipper's `SKIPPER.md`, `results/` and `avatar.toml`. |
@@ -151,7 +152,24 @@ Skiff keeps its copy of the skill in `skills/skiff-cli` beside `projects.toml`. 
 
 Tree | Skippers at the top of the side panel switches the panel between the tree and the Skippers list. Ctrl+Alt+Shift+S, View › Show Skippers, and Ctrl+Shift+L on Admiral's pane do the same. Skiff keeps the choice on this computer.
 
-The list has Admiral first, then each fleet Skipper and project Skipper that runs, in the list's own order. A mouse drag moves a fleet or project Skipper row. Admiral stays first. A row with no stored place goes after the stored rows, in tree order. `skippers_order` stores the order. A row shows the Skipper's face, its number key, its agent icon, its project or fleet, the time of its last output, and its newest open hand-off or task. The Skippers tab shows the number of Skippers that wait. A click or Enter opens the pane. Ctrl+Shift+1 to 9 opens fleet or project Skipper 1 to 9. Admiral has no number. See [Glossary › Skippers list](Glossary#screen-areas).
+The list has Admiral first, then each fleet Skipper and project Skipper that runs, in the list's own order. A mouse drag moves a fleet or project Skipper row. Admiral stays first. A row with no stored place goes after the stored rows, in tree order. `skippers_order` stores the order.
+
+A row has two lines. Line 1 shows the Skipper's face, its agent icon, its name and its fleet. Line 2 shows one state word, then its newest open hand-off or task. The number key shows only while Ctrl+Shift is held. The tooltip shows the time of the last output. The Skippers tab shows the number of Skippers that wait.
+
+The state word is the most urgent state:
+
+| Word | Meaning |
+|---|---|
+| Needs you | The Skipper waits for the person. |
+| Watcher failed | The Skipper's watcher does not run or failed, and Skiff's own tries to start it again failed. |
+| Working | The Skipper works. |
+| Waiting on N | The Skipper is idle, its watcher runs, and N of its ledger rows are open. |
+| Done | The Skipper ended its turn, and you did not read it yet. |
+| Idle | The Skipper is idle. |
+| Agent exited | The agent exited. A shell is left. |
+| Not running | Admiral does not run. |
+
+A click or Enter opens the pane. Ctrl+Shift+1 to 9 opens fleet or project Skipper 1 to 9. Admiral has no number. See [Glossary › Skippers list](Glossary#screen-areas).
 
 ## The ledger
 
@@ -208,6 +226,8 @@ A shell pane in Skiff is a person, so it can change rows. A shell outside Skiff,
 
 `skiff ledger add --pane PANE --task TEXT --send --enter` adds a task and sends it in one step. `skiff ledger send UID --enter` sends a `pending` or `interrupted` task. Both send the task text with its result path, run every `skiff send` check, and exit with the same code. The task becomes `sent` on exit 0 and `blocked` on exit 8. A refusal leaves it as it was. See [CLI](CLI#ledger-send).
 
+Each send records an attempt in the ledger before the text goes in, then what came of it: turn started, text accepted, no turn, refused, or uncertain. A report that the watcher types into a parent Skipper is recorded on its hand-off the same way. Skiff never sends an attempt again by itself. `skiff ledger show ID` lists the attempts.
+
 `--ref` stores free text, such as a URL or a ticket key. Skiff does not read it. The ledger does not need a tracker, git, or a network.
 
 ### Work folders
@@ -228,16 +248,19 @@ When `add` gets no `--result`, it stores and prints `result.md` in the work fold
 ### Older ledgers
 
 - A ledger from before version 3 moves aside to `ledger.db.old` on first use. A new, empty ledger starts. Skiff prints one line that says so.
-- A ledger from version 3 to 13 gets each new column in place, with its rows, on the first `skiff ledger` command. A row from before work folders keeps its result path and has no folder.
+- A ledger from version 3 on gets each new column and table in place, with its rows, on the first `skiff ledger` command. A row from before work folders keeps its result path and has no folder.
+- Version 13 adds the `deliveries` table: the send attempts. See [Sending a task](#sending-a-task).
 - Version 14 adds the `schedules` table and the `schedule` column of a task. See [Schedules](Schedules).
 - Version 15 moves the prompt of each schedule to its file, `schedules/<uid>.md`. A file that is already there stays.
-- The app reads a ledger from version 13 on. Until a command updates the file, the panel shows an error.
+- The app reads a ledger from version 10 on. With an older file, the panel shows an error until a `skiff ledger` command updates the file.
 
 ## The Ledger panel
 
 The Ledger panel shows the ledger at the right of the Skiff agent's pane. It shows only while that pane is the one pane on screen, or the left pane of its [Skipper split](#the-skipper-split). Focus mode keeps it. Maximize hides it. When you maximize from focus mode, a second press goes back to focus mode.
 
-The panel has three sections: Working, Open and Finished. A section shows only when it has work.
+The panel has two tabs: **Tasks** and **Schedules**. Each tab shows its count. This section is about the Tasks tab. See [Schedules › The Ledger panel](Schedules#the-ledger-panel) for the other tab.
+
+The Tasks tab has three sections: Working, Open and Finished. A section shows only when it has work.
 
 - **Working** holds work with a `sent` task whose pane works or ended its turn.
 - **Open** holds the rest of the work that is not closed. Rows that need the person come first and turn amber. Done tasks come next.
@@ -452,7 +475,15 @@ A fleet whose Skipper runs does not dissolve when a drag leaves one project in i
 
 ## Task types
 
-Settings › Task types is the page after Settings › Skippers. It names the agent and the model that Admiral starts for each kind of task. **Add task type…** in the page head asks for the name. Admiral picks the type and runs `skiff new --type TYPE`. Skiff reads no task text.
+Settings › Task types is the page after Settings › Skippers. It names the agent and the model that Admiral starts for each kind of task. **Add task type…** in the page head asks for the name. Admiral picks the type and runs `skiff new --type TYPE`. Skiff reads no task text. A [schedule](Schedules) can also start a session of a type with `skiff schedule --to type`.
+
+The types are under `[skiff_agent.tasks]` in the Host's `projects.toml`, in the order the page shows:
+
+```toml
+[skiff_agent.tasks]
+review = { agent = "claude", model = "opus" }
+fix = { agent = "codex" }
+```
 
 | Column | Content |
 |---|---|
