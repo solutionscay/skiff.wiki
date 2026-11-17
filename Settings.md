@@ -20,7 +20,7 @@ Ctrl+Shift+Up and Ctrl+Shift+Down go to the previous or next page. Ctrl+Shift+Ri
 
 ## Usage
 
-Settings › Usage shows the plan limits of each agent that the Host has. Open it with Ctrl+Alt+Shift+U (⌘+Shift+U on macOS), View › Usage or the palette. Press the key again on the page to close Settings. On Linux, Ctrl+Shift+U is the input method's Unicode key, so the Usage key adds Alt there.
+Settings › Usage shows the plan limits of each agent that the Host has. Open it with Ctrl+Shift+. (⌘+Shift+. on macOS), View › Usage or the palette. Press the key again on the page to close Settings.
 
 Each installed agent has a band with its name and program. The band also shows the plan and the time of the last read. Under the band, each row is one limit window, with the columns **Limit**, **Used** and **Resets**. Every number is percent used.
 
