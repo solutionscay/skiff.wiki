@@ -41,7 +41,7 @@ The page shows the agents of the Host in the window, one row for each.
 | Switch | Offers the agent in the + menu. An agent that is not found stays off. |
 | Agent | The name. |
 | Program | Where the Host found the program. **Change…** or **Choose…** picks another. On this computer, it opens the file picker. On a remote Host, it opens the folder picker, then a menu of the programs in that folder. |
-| Flags | **Ask for approvals** or **Skip approvals**, for an agent that Skiff knows the flag of: claude, codex, gemini, grok and opencode. Any other flag stays in `projects.toml`, and the row shows it. |
+| Flags | **Ask for approvals** or **Skip approvals**, for an agent that Skiff knows the flag of: claude, codex, grok and opencode. Any other flag stays in `projects.toml`, and the row shows it. |
 | Status | Installed or Not found, and what starts the agent. An agent in use has its − off. |
 
 The Flags menu uses these flags:
@@ -49,7 +49,6 @@ The Flags menu uses these flags:
 | Agent | Flags |
 |---|---|
 | claude | `--dangerously-skip-permissions`, `--permission-mode bypassPermissions` |
-| gemini | `--dangerously-skip-permissions` |
 | codex | `--dangerously-bypass-approvals-and-sandbox`, `--yolo`, `--ask-for-approval never`, `-a never` |
 | grok | `--always-approve`, `--yolo`, `--permission-mode bypassPermissions` |
 | opencode | `--auto` |
@@ -103,7 +102,7 @@ If the session is a bare shell, an open starts the agent in it again. This occur
 
 | Agent | Line |
 |---|---|
-| Claude Code, opencode, Grok, Gemini | `<command> --continue` |
+| Claude Code, opencode, Grok | `<command> --continue` |
 | Codex | `<command> resume --last` |
 | Hermes | `<command> --resume latest --in .` |
 | Kimi, or a custom agent | No continue line. A new conversation starts. |
@@ -507,7 +506,7 @@ The agent gets the file when the type starts. The file adds to the agent's own p
 | grok | `--rules <text of the file>`. 64 KiB at most. |
 | opencode | `OPENCODE_CONFIG_CONTENT='{"instructions":["<file>"]}'`. opencode adds it to the `instructions` of its own config. |
 | kimi | `--agent-file <wrapper>`. Skiff writes the wrapper in `cache/types/`: kimi's own prompt, then the file. |
-| gemini, hermes, custom agents | None. `skiff agents --json` gives the row the error "gemini cannot take an instruction file. Empty the file or change the agent." `skiff new --type` exits 1 and starts nothing. |
+| hermes, custom agents | None. `skiff agents --json` gives the row the error "hermes cannot take an instruction file. Empty the file or change the agent." `skiff new --type` exits 1 and starts nothing. |
 
 `skiff agents --json` gives each type its `command`, with the flag and the file, not the text. A type with no file starts the plain command.
 

@@ -30,7 +30,6 @@ The Host reads usage with each agent's own command. It opens no credential file 
 |---|---|
 | Claude Code | `claude -p /usage --output-format json --no-session-persistence` |
 | Codex | `codex app-server`, then `account/rateLimits/read` |
-| Antigravity | `agy -p /usage --output-format json` |
 | Grok | `grok agent stdio`, then `_x.ai/billing` |
 
 An agent with no reader shows "No usage read." A read that fails shows its error line under the band. A changed output format is a failed read. Skiff does not guess a number.
