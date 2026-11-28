@@ -25,7 +25,7 @@ On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so
 
 1. `.md` and `.markdown` files use **Markdown**.
 2. `.html` and `.htm` files use **HTML**.
-3. Image files (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.tif`, `.tiff`, `.heic`, `.avif`, `.svg`) use **Images**. This row always opens an external app. The [Images](Images) library uses it too.
+3. Image files (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.tif`, `.tiff`, `.heic`, `.avif`, `.svg`) use **Images**. This row always opens an external app. The Files library ([Images](Images)) uses it for images too.
 4. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
 5. Other files, and files whose row is empty, open in the system's default app.
 
