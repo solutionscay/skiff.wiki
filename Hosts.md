@@ -1,9 +1,13 @@
 A Host is a computer and account that runs Skiff sessions and data services.
 **This computer** is always the first Host. You can add servers that you reach over
-SSH. A window shows one Host at a time. The top bar shows the Host, and the
-window title reads "Skiff — <Host>". Sessions, projects, Git, files, images,
-ledger, Skipper and agents come from that Host through the same capability-gated
-contract.
+SSH. A window can connect to more than one Host at a time. The sidebar shows a
+tree for each connected Host. The Host whose tree has focus is the focused Host.
+The top bar shows the focused Host, and the window title reads "Skiff — <Host>".
+Sessions, projects, Git, files, ledger, Skipper and agents come from each Host
+through the same capability-gated contract.
+
+When Skiff starts, it connects again to the Hosts that were connected when it
+stopped. It keeps that list in `connected-hosts.json` beside `hosts.toml`.
 
 ## Settings › Hosts
 
@@ -11,7 +15,7 @@ Open Settings and select **Hosts**. The list has these columns:
 
 | Column | Content |
 |---|---|
-| Name | The Host's name. A check mark shows the Host in this window. |
+| Name | The Host's name. A check mark shows the focused Host. |
 | Server | The SSH server. |
 | Skiff | The Skiff version on the server. **Update…** shows when an update is available. |
 | Auto update | A switch. When it is on, an older install that Skiff made updates as the app connects, if every session survives. |
@@ -22,13 +26,39 @@ Open Settings and select **Hosts**. The list has these columns:
 - **Rename…** changes the name only. The server stays the same.
 - **Remove…** removes the Host from this computer. Its sessions keep running on the server. If Skiff installed Skiff there, a switch can also uninstall it, and the dialog names the sessions that end. An install that Skiff did not make stays.
 
-The **Host** menu in the top bar selects the Host for the window. The window then reloads. A Host that needs attention shows "Needs attention". Select it to open its check list. The menu also has **Add SSH Host…** and **Manage Hosts…**. When the shown Host is disconnected, the menu has **Check <Host>…**. For a server, the menu has an item that allows or blocks clipboard writes from it. Skiff blocks these writes until you allow them, and it asks first.
+## The Hosts panel
 
-When the connection to a server stops, the top bar shows the Host as disconnected, and input is off. Skiff connects again by itself. It waits 1 second, then twice as long each time, up to 30 seconds. If the server answers as another Skiff install, Skiff stops. Check the server. Then select **Accept new identity…** in the top bar. Clipboard writes from that Host are then blocked again.
+Click the Host in the top bar to open the Hosts panel. It has a row for **This computer** and for each server, with its state and a button.
+
+| State | Button |
+|---|---|
+| Disconnected | **Connect** connects the Host and adds its tree to the sidebar. |
+| Connecting to <Host> | **Cancel** stops the connection. The panel shows the last lines of the connection output and the seconds since it started. |
+| Connected | **Disconnect** closes the Host's tree. Its sessions keep running on the Host. For the focused Host, the panel also shows the number of panes in the view that close. |
+| Needs attention | **Cancel** stops the tries. The panel shows the connection output, "Cannot connect to <Host>" and "Next try in N s", with **Check…** (for a server), **Try again** and **Copy output**. |
+
+**Disconnect** is off for the last connected Host. When you disconnect the focused Host, the connected Host that you used last gets focus. At the bottom of the panel are **Add SSH Host…** and **Manage Hosts…**. Esc closes the panel.
+
+## Host trees
+
+Each connected Host has a section in the sidebar. When two or more Hosts are connected, each section has a head with the Host's icon, its name, its state and a fold mark. A click on the head folds or opens the tree. A folded head shows the counts of waiting, working and unread sessions. With one connected Host, the head does not show.
+
+A click in a Host's tree makes it the focused Host. The terminal area, the top bar and the Host pages of Settings then show that Host. While a Host connects, its tree shows "Waiting for <Host>".
+
+The head's ⋯ opens the Host menu:
+
+- **Check <Host>…** opens the server's check list in Settings › Hosts.
+- **Allow clipboard writes from this Host…** or **Block clipboard writes from this Host**, for a connected server. Skiff blocks these writes until you allow them, and it asks first.
+- **Disconnect**, as in the Hosts panel.
+- **Manage Hosts…** opens Settings › Hosts.
+
+**Next waiting** and a click on a notification go to a session on any connected Host. When two Hosts have an item with the same name, the palette adds the Host's name to it. [Mission control](Mission-control) shows a frame for each connected Host.
+
+When the connection to a server stops, the top bar shows the focused Host as disconnected, and input is off. The head of its tree shows "Connecting to <Host>" or "Needs attention". Skiff connects again by itself. It waits 1 second, then twice as long each time, up to 30 seconds. If the server answers as another Skiff install, Skiff stops. Check the server. Then select **Accept new identity…** in the top bar. Clipboard writes from that Host are then blocked again.
 
 ## Add a server
 
-1. In Settings › Hosts, select **Add SSH Host…**. Or open the **Host** menu in the top bar and select **Add SSH Host…**.
+1. In Settings › Hosts, select **Add SSH Host…**. Or open the Hosts panel in the top bar and select **Add SSH Host…**.
 2. The page lists the hosts in your SSH config, with where each one goes. Select **Connect** on a row. Skiff saves the Host and runs the check list.
 3. For a server that is not in your SSH config, select **Other server…**, and type its name or address. **Name**, **User** and **Port** are optional. A line under **Server** shows the user, the port and any jump host. Then select **Connect**.
 
@@ -49,7 +79,7 @@ The check list shows one row for each check, in order. A row after a failed row 
 | Projects service (skiff-host) | **Start**. Without it, sessions work, and projects do not show. |
 | Keeps running after logout | **Turn on…**, **Start** |
 
-At the bottom are **Check again**, **Switch to <Host>** when the checks pass, and **Done**.
+At the bottom are **Check again**, **Connect to <Host>** when the checks pass and the Host is not the focused Host, and **Done**.
 
 A changed host key shows the key that Skiff knows and the key that answers now. Skiff does not connect until you replace the key. **Replace the key…** asks again before it changes it.
 
@@ -81,7 +111,7 @@ To install from a shell on the server, run `curl -fsSL https://github.com/soluti
 
 **Auto update** in the Host list is on by default. On connect, Skiff then updates an older install that it made. An automatic update never ends sessions.
 
-When the versions differ, the top bar shows a badge. For an older Skiff that Skiff installed, the badge is **Update available**, and its panel has **Update Skiff…**. For a newer Skiff on the Host, the panel tells you to update Skiff on this computer. When the Host speaks a different protocol, the window shows its sessions, and you can type in them. You cannot start or end sessions there. Update the older side. Skiff never changes a Skiff that it did not install.
+When the versions of this computer and the focused Host differ, the top bar shows a badge. For an older Skiff that Skiff installed, the badge is **Update available**, and its panel has **Update Skiff…**. For a newer Skiff on the Host, the panel tells you to update Skiff on this computer. When the Host speaks a different protocol, its tree shows its sessions, and you can type in them. You cannot start or end sessions there. Update the older side. Skiff never changes a Skiff that it did not install.
 
 ## Keeps running after logout
 
@@ -95,7 +125,7 @@ A Mac that has the Skiff app uses that app's Skiff. Skiff does not install a sec
 
 ## Projects on a Host
 
-To add a project, select **Add project** while the window shows the Host. A folder picker opens on the Host's Git repositories.
+To add a project, select **Add project** while the Host is the focused Host. A folder picker opens on the Host's Git repositories.
 
 - The left side has **Home**, **Recent** and **Git repos**.
 - The right side lists the folders, with **Filter**, **Hidden** and **New folder…**. The footer shows the full path.
@@ -113,7 +143,7 @@ New session on a Host opens a menu of folders on that Host: the focused session'
 
 ## Skipper and agents on a Host
 
-Settings › Agents, Settings › Skippers and Settings › Task types show the settings of the Host in the window, under a band with its name. Changes go to that Host. A Host with an older Skiff shows them read-only.
+Settings › Agents, Settings › Skippers and Settings › Task types show the settings of the focused Host, under a band with its name. Changes go to that Host. A Host with an older Skiff shows them read-only.
 
 - Settings › Usage shows the plan limits of the Host's agents. Settings › Schedules shows the Host's schedules, which its `skiffd` runs. A Host with an older Skiff shows one line in place of each page.
 - **Program** in Settings › Agents shows where that Host found the program. **Change…** opens the folder picker on the Host, then a menu of the programs in that folder. A Host with an older Skiff has no such menu.
