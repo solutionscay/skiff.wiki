@@ -14,13 +14,17 @@ You can close the window and leave agents at work. When you open Skiff again, it
 
 The daemon keeps a terminal screen and up to 2,000 lines of scrollback per session in memory. A client first receives a snapshot, then live output.
 
+## Schedules
+
+Every 30 seconds, `skiffd` runs `skiff schedule tick` with the `skiff` beside its own binary. That command starts the runs that are due and sends the pending agent steps again. Thus schedules run while the app is closed. A daemon with no `skiff` beside it runs no schedules. A tick that takes more than 120 seconds stops. See [Schedules](Schedules).
+
 ## Workspace restore
 
 `skiffd` saves groups, layouts, session IDs, names, folders, terminal sizes, and themes in a workspace file. It saves after changes and on normal shutdown.
 
 After a daemon restart, each saved session starts a shell in its folder with its previous ID. If the folder no longer exists, the shell starts in the home folder.
 
-The workspace file does not save running processes, terminal screens, or scrollback. It saves the last agent of each pane and the mark of the Skiff agent's session. After a daemon restart, a pane offers to resume its last agent. You select the conversation. Only Admiral continues without a prompt, and only when **Continue on restore** is on. See [Skiff agent](Skiff-agent).
+The workspace file does not save running processes, terminal screens, or scrollback. It saves the last agent of each pane, the mark of the Skiff agent's session, and the mark of each project or fleet Skipper. A restore marks those panes again, so their ledger writes and their watcher keep working. After a daemon restart, a pane offers to resume its last agent. You select the conversation. Only Admiral continues without a prompt, and only when **Continue on restore** is on. See [Skiff agent](Skiff-agent).
 
 ## Startup and updates
 
@@ -55,7 +59,7 @@ Skiff checks for an app update at launch. **Help › Check for updates…** chec
 
 The status bar shows the daemon version. After a move, it shows "(updated from <old version>)".
 
-The AppImage runs `skiffd` from a copy in `<data dir>/skiff/bin/`. Thus a later reload can still find the binary after the AppImage closes.
+The AppImage runs `skiffd` and `skiff-host` from copies in `<data dir>/skiff/bin/`. Thus a later reload can still find the binary after the AppImage closes.
 
 ## Files and paths
 
@@ -80,7 +84,7 @@ The runtime directory is the same from the desktop and from an SSH login:
 
 - On Linux, it is `$XDG_RUNTIME_DIR`. If that variable is not set, it is `/run/user/<uid>` when that folder exists.
 - On macOS, it is the per-user temporary folder that the desktop gets as `$TMPDIR`. An SSH login can lack `$TMPDIR`.
-- In all other cases, it is the system temporary directory.
+- In all other cases, it is a folder `skiff-<uid>` in the system temporary directory.
 
 On Linux, the default state directory is `$XDG_STATE_HOME`, or `~/.local/state` if unset. The default config directory is `$XDG_CONFIG_HOME`, or `~/.config` if unset.
 
@@ -110,7 +114,8 @@ Set these variables before you start the app or daemon. An existing daemon keeps
 | `SKIFF_CONFIG` | Selects the `projects.toml` settings file. |
 | `SKIFF_LEDGER` | Selects the Skiff agent's `ledger.db`. Read by `skiff ledger` and `skiff watch`. |
 | `SKIFF_SHELL_ENV=0` | Disables the login-shell environment and alias probe. |
-| `RUST_LOG` | Sets the daemon log filter, for example `debug`. The default is `info`. |
+| `SKIFF_SCHEDULES=0` | Stops the schedule clock of the daemon. No schedule runs. |
+| `RUST_LOG` | Sets the daemon log level, for example `debug`. The default is `info`. A value that is not one level gives `info`. |
 
 At startup, the daemon probes the shell in `SHELL` as an interactive login shell. The probe reads environment variables and aliases.
 
