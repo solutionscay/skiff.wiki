@@ -12,7 +12,7 @@ The page list has two groups. The first group has the name of the Host in the wi
 | Host name | Sessions | Every session in `skiffd`. | [skiffd › Settings › Sessions](skiffd#settings--sessions) |
 | Host name | Disk use | The Skiff agent's folder, **Auto flush** and the folder as a tree. | [Skiff agent › Disk use](Skiff-agent#disk-use) |
 | Host name | Images | The image library as a gallery. | [Images](Images) |
-| App | Appearance | Language, Menu, Avatar finish and App theme. | [Appearance](#appearance) |
+| App | Appearance | Language, Time zone, Clock, Menu, Avatar finish and App theme. | [Appearance](#appearance) |
 | App | Open with | The apps and tools that open files and diffs. | [Open with](Open-with) |
 | App | Hosts | The servers that you reach over SSH. | [Hosts](Hosts) |
 
@@ -63,9 +63,11 @@ The page has these rows, top to bottom:
 | Row | Content |
 |---|---|
 | Language | The language of the app. |
+| Time zone | **Auto**, with the system time zone in its name, or a time zone. Times in the app use it. |
+| Clock | **Auto**, **24-hour** or **12-hour**. Auto follows the language. |
 | Menu | On Linux only: **Auto**, **Header bar** or **Menu bar**. Auto selects the header bar on GNOME, and the menu bar on other desktops. The change applies when the window opens again. |
 | Avatar finish | **Plush**, **Gummy** or **Flat**, for every Skipper face. The row shows sample faces. |
-| App theme | The themes, with their count. |
+| App theme | **Apply app theme to workspace**, then the themes. |
 
 ### Language
 
@@ -82,6 +84,8 @@ The words come from the word catalog. See [Design › Word catalog](Design#word-
 ### App theme
 
 Click a theme to use it for the app. A project and a session can use a different theme. See [Design › Theme scope](Design#theme-scope).
+
+**Apply app theme to workspace** clears the project themes and the session themes of the Host in the window, so the app theme applies everywhere. The head of the section then shows how many overrides it cleared.
 
 Skiff has 50 built-in themes. Sixteen of them are quiet themes, with neutral text, muted terminal colors and an accent of their own:
 
@@ -102,7 +106,7 @@ Skiff has 50 built-in themes. Sixteen of them are quiet themes, with neutral tex
 - Sou'wester
 - Wisteria
 
-Above the themes are the search, the color filter, the **Light** and **Dark** filter, **Import themes…**, **Open theme folder** and the count. The color filter shows only the colors of the listed themes. A second click on **Light** or **Dark** clears that filter. `skiff theme ls` lists the same themes. See [CLI › Theme commands](CLI#theme-commands).
+Above the themes are the search, the **Light** and **Dark** filter, the color filter, **Import themes…**, **Open theme folder** and the count. A second click on **Light** or **Dark** clears that filter. The color filter shows only the color families that have themes. The filters and the search work together. `skiff theme ls` lists the same themes. See [CLI › Theme commands](CLI#theme-commands).
 
 ### The `[ui]` table of a theme file
 
