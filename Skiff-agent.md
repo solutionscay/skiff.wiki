@@ -162,7 +162,7 @@ The state word is the most urgent state:
 | Needs you | The Skipper waits for the person. |
 | Watcher failed | The Skipper's watcher does not run or failed, and Skiff's own tries to start it again failed. |
 | Working | The Skipper works. |
-| Waiting on N | The Skipper is idle, its watcher runs, and N of its ledger rows are open. |
+| Waiting on N | The Skipper is idle, its watcher runs, and N of its tasks are sent or pending. Done tasks and needs do not count. |
 | Done | The Skipper ended its turn, and you did not read it yet. |
 | Idle | The Skipper is idle. |
 | Agent exited | The agent exited. A shell is left. |
