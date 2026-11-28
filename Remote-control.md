@@ -1,9 +1,10 @@
 # Remote control
 
-A desktop window shows one Host: **This computer** or a server reached over SSH.
-Add and check a server in Settings › Hosts. Skiff uses strict host-key checking
-and stream-local forwarding. Sessions, projects, files, ledger and Skipper then
-come from that Host. See [Hosts](Hosts) for setup, trust, reconnect and server
+A desktop window connects to **This computer** and to servers reached over SSH.
+The sidebar shows a tree for each connected Host. Add and check a server in
+Settings › Hosts. Skiff uses strict host-key checking and stream-local
+forwarding. Sessions, projects, files, ledger and Skipper then come from that
+Host. See [Hosts](Hosts) for setup, trust, reconnect and server
 installation.
 
 You can also use the [Skiff agent](Skiff-agent), Admiral, from a phone. Connect
@@ -193,6 +194,7 @@ skiff events
 | 6 | The session is `done`. Its program exited. | Start a new session. |
 | 8 | The text went to a known agent, but no turn started in 5 seconds. | Run `skiff peek S`. The text can be in the input box. |
 | 9 | The agent's input box has text, or the agent is busy. Skiff typed nothing. | Read the screen. Clear the text in the pane, or wait until the agent is not busy. |
+| 11 | The text did not show on a known agent's screen. Skiff did not push Enter. | Run `skiff peek S`. The pane waits for a person. |
 
 `--shell` changes only the exit 5 check. A program that you started with `skiff new -- CMD` shows a shell in the pane. A custom agent also shows a shell. To send text to them, add `--shell`.
 
