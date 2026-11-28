@@ -83,16 +83,26 @@ The words come from the word catalog. See [Design › Word catalog](Design#word-
 
 Click a theme to use it for the app. A project and a session can use a different theme. See [Design › Theme scope](Design#theme-scope).
 
-Skiff has 40 built-in themes. Six of them are quiet themes, with neutral text, muted terminal colors and an accent of their own:
+Skiff has 50 built-in themes. Sixteen of them are quiet themes, with neutral text, muted terminal colors and an accent of their own:
 
+- Apricot
 - Chart Room
+- Clear Sky
 - Engine Room
+- Fog Bank
 - Kelp
+- Midnight Pool
 - Morning Watch
+- Peppermint
 - Plumb Line
+- Red Ensign
 - Sailcloth
+- Sea Pink
+- Shallows
+- Sou'wester
+- Wisteria
 
-Above the themes are the search, the color filter, **Import themes…**, **Open theme folder** and the count. `skiff theme ls` lists the same themes. See [CLI › Theme commands](CLI#theme-commands).
+Above the themes are the search, the color filter, the **Light** and **Dark** filter, **Import themes…**, **Open theme folder** and the count. The color filter shows only the colors of the listed themes. A second click on **Light** or **Dark** clears that filter. `skiff theme ls` lists the same themes. See [CLI › Theme commands](CLI#theme-commands).
 
 ### The `[ui]` table of a theme file
 
