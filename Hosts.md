@@ -79,7 +79,7 @@ The check list shows one row for each check, in order. A row after a failed row 
 | Projects service (skiff-host) | **Start**. Without it, sessions work, and projects do not show. |
 | Keeps running after logout | **Turn on…**, **Start** |
 
-At the bottom are **Check again**, **Connect to <Host>** when the checks pass and the Host is not the focused Host, and **Done**.
+At the bottom are **Check again**, **Connect to <Host>** when the checks pass and the Host has no connection, and **Done**.
 
 A changed host key shows the key that Skiff knows and the key that answers now. Skiff does not connect until you replace the key. **Replace the key…** asks again before it changes it.
 

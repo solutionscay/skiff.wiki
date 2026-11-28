@@ -325,13 +325,13 @@ These commands read and set the rows of Settings › Open with. See [Open with](
 
 | Command | Description |
 |---|---|
-| `skiff open-with ls [--json]` | List each key, its command, and where it opens (OPENS IN). `--json` adds `opens`. |
-| `skiff open-with set KEY [COMMAND] [--peek \| --app]` | Set a key's command, where it opens, or both. |
-| `skiff open-with clear KEY` | Clear a key. The default applies. |
+| `skiff open-with ls [--json]` | List each key, its command, and where it opens (OPENS IN). `--json` adds `opens`, and `program` for a key with a program under `[open.commands]`. |
+| `skiff open-with set KEY [COMMAND] [--peek \| --app]` | Set a key's command line, where it opens, or both. An empty command is refused: use `clear`. |
+| `skiff open-with clear KEY` | Clear a key: its command line and its program. The default applies. |
 
 `KEY` is `diff`, `text`, `markdown`, `html` or `image`. Quote the command as one argument.
 
-OPENS IN tells what a selection does. `peek` runs the command in the peek. `app` shows an Open button. An explicit open always runs the command. A `diff` command always starts in the peek and `image` always opens an app, so `set diff` and `set image` refuse `--peek` and `--app`. A program saved under `[open.commands.<key>]` shows as its words. `set KEY COMMAND` and `clear KEY` replace it, and `--peek` or `--app` changes where it opens. A change applies to the next file or diff that the app opens.
+OPENS IN tells what a selection does. `peek` runs the command in the peek. `app` shows an Open button. An explicit open always runs the command. A `diff` command always starts in the peek and `image` always opens an app, so `set diff` and `set image` refuse `--peek` and `--app`. Each key has one setting, as in Settings › Open with. A program saved under `[open.commands.<key>]` shows as its words. `set KEY COMMAND` saves the command line under `[open]` and removes the program. `--peek` or `--app` alone changes where the key opens and keeps its command. In the `diff` command, `{target}` decides what it gets: with `{target}`, the Git target goes there; without it, the command gets the patch on standard input. In the other keys, the file goes at `{path}`, or at the end. A command that fails shows its error, and nothing runs in its place. See [Open with › What a diff command gets](Open-with#what-a-diff-command-gets). A change applies to the next file or diff that the app opens.
 
 ## Theme commands
 
