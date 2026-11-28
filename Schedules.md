@@ -63,13 +63,15 @@ The Schedules tab shows each schedule in two lines:
 |---|---|
 | A dot for the last run, the name, the next run, the last outcome | The When words and the Skipper, such as "Harbor Skipper" |
 
+The tab shows the next run in the time zone of this computer. The schedule runs on the clock of its Host.
+
 The dot is grey for succeeded, blue for running, red for failed, and hollow for no run yet or skipped. A paused schedule shows dim, with "paused" in place of the next run.
 
 A click or Enter opens the schedule's runs, newest first. A click on a run opens its result. A click on a hand-off opens the Skipper's pane while the hand-off is open, and its result after that. ← or Esc goes back to the list. The tab changes nothing.
 
 ## Settings › Schedules
 
-Settings › Schedules is a page of the Host. It lists each schedule with its state, name, When, target, next run and last run.
+Settings › Schedules is a page of the focused Host. It lists each schedule with its state, name, When, target, next run and last run.
 
 | Action | Result |
 |---|---|
@@ -78,6 +80,8 @@ Settings › Schedules is a page of the Host. It lists each schedule with its st
 | **Pause** / **Resume** | Stops the runs, or starts them again from the next time. |
 | **Edit** | Opens the edit page. |
 | **−** | Deletes the schedule. Skiff asks first. The runs stay in the ledger, and so does the prompt file. |
+
+The head of the edit page has **Run now**, **Pause** or **Resume**, and **Delete…**. **Delete…** asks first, as **−** does. A new schedule has none of them.
 
 The edit page has two bands:
 
