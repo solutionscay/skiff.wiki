@@ -306,7 +306,7 @@ These commands read and set the rows of Settings › Open with. See [Open with](
 
 `KEY` is `diff`, `text`, `markdown`, `html` or `image`. Quote the command as one argument.
 
-OPENS IN tells what a selection does. `peek` runs the command in the peek. `app` shows an Open button. An explicit open always runs the command. A `diff` command always starts in the peek and `image` always opens an app, so `set diff` and `set image` refuse `--peek` and `--app`. A change applies to the next file or diff that the app opens.
+OPENS IN tells what a selection does. `peek` runs the command in the peek. `app` shows an Open button. An explicit open always runs the command. A `diff` command always starts in the peek and `image` always opens an app, so `set diff` and `set image` refuse `--peek` and `--app`. A program saved under `[open.commands.<key>]` shows as its words. `set KEY COMMAND` and `clear KEY` replace it, and `--peek` or `--app` changes where it opens. A change applies to the next file or diff that the app opens.
 
 ## Theme commands
 
