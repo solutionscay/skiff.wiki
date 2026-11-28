@@ -1,6 +1,6 @@
 Settings holds the app's pages. It covers the side panel and the terminal area. Open it with Ctrl+Shift+, or File › Settings. On macOS, use the app menu.
 
-The page list has two groups. The first group has the name of the Host in the window, and its pages read and change that Host. The **App** group stays on this computer.
+The page list has two groups. The first group has the name of the focused Host, and its pages read and change that Host. With more than one Host connected, the focused Host is the Host of the last tree that you clicked or moved the keys into. The **App** group stays on this computer.
 
 | Group | Page | Content | See |
 |---|---|---|---|
@@ -11,7 +11,7 @@ The page list has two groups. The first group has the name of the Host in the wi
 | Host name | Schedules | The schedules: when each one runs, the Skipper that takes the run, and the prompt file. | [Schedules › Settings › Schedules](Schedules#settings--schedules) |
 | Host name | Sessions | Every session in `skiffd`. | [skiffd › Settings › Sessions](skiffd#settings--sessions) |
 | Host name | Disk use | The Skiff agent's folder, **Auto flush** and the folder as a tree. | [Skiff agent › Disk use](Skiff-agent#disk-use) |
-| Host name | Images | The image library as a gallery. | [Images](Images) |
+| Host name | Files | The Files library as a gallery, and the **Size limit** of one cached file. | [Images](Images) |
 | App | Appearance | Language, Time zone, Clock, Menu, Avatar finish and App theme. | [Appearance](#appearance) |
 | App | Open with | The apps and tools that open files and diffs. | [Open with](Open-with) |
 | App | Hosts | The servers that you reach over SSH. | [Hosts](Hosts) |
@@ -22,7 +22,7 @@ Ctrl+Shift+Up and Ctrl+Shift+Down go to the previous or next page. Ctrl+Shift+Ri
 
 Settings › Usage shows the plan limits of each agent that the Host has. Open it with Ctrl+Shift+. (⌘+Shift+. on macOS), View › Usage or the palette. Press the key again on the page to close Settings.
 
-Each installed agent has a band with its name and program. The band also shows the plan and the time of the last read. Under the band, each row is one limit window, with the columns **Limit**, **Used** and **Resets**. Every number is percent used.
+Each installed agent has a band with its name and program. The band also shows the plan and the time of the last read. Under the band, each row is one limit window, with the columns **Limit**, **Used** and **Resets**. Every number is percent used. A tick on the bar shows how much of the window has gone. An agent with credits also has a **Credits** row: the balance, or **Unlimited**.
 
 The Host reads usage with each agent's own command. It opens no credential file and calls no vendor endpoint.
 
@@ -32,7 +32,7 @@ The Host reads usage with each agent's own command. It opens no credential file 
 | Codex | `codex app-server`, then `account/rateLimits/read` |
 | Grok | `grok agent stdio`, then `_x.ai/billing` |
 
-An agent with no reader shows "No usage read." A read that fails shows its error line under the band. A changed output format is a failed read. Skiff does not guess a number.
+An agent with no reader shows "No usage read. NAME has no usage command." A read that fails shows its error line under the band. A changed output format is a failed read. Skiff does not guess a number.
 
 The Host reads an agent at these times:
 
