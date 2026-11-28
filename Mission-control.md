@@ -1,4 +1,4 @@
-Mission control shows the Host's whole agent hierarchy as a graph, over the whole window: Admiral at the top, the fleet and project Skippers under it, each project a cluster of session cards, and the connectors between them from the ledger. Use it to see who works, who waits, who gave what to whom, and to go to one of them.
+Mission control shows the whole agent hierarchy of each connected Host as a graph, over the whole window: Admiral at the top, the fleet and project Skippers under it, each project a cluster of session cards, and the connectors between them from the ledger. Use it to see who works, who waits, who gave what to whom, and to go to one of them.
 
 The keys on this page are the defaults. On macOS, Ctrl+Shift is ⌘+Shift. `[keys]` in `client.toml` can change them, and F1 shows the keys in use.
 
@@ -15,13 +15,14 @@ The board opens fitted to the whole graph, then closer on the focused session wh
 - **Admiral and each Skipper** are terminal windows. A window has the pane header (the agent icon, the name, the state mark and the program's note) and a body. The body has two columns with a 1px rule between them. The face is in the left column. The state is in the right column. The body wears the theme of the pane: the session theme, else the project theme, else the app theme.
 - The **state column** has three lines. First, the state word in its state color, with a detail: the time in the state when it works, the cause when it waits (bell, approval, action or blocked), or the clock time when it is done. Second, the current ledger task: the open hand-off to the Skipper, else the first open task it owns, else "no task". Third, the counts: Admiral's open hand-offs and tasks, or a Skipper's open tasks, then how many of their panes wait.
 - The windows have three sizes, set by the face: Admiral 88 px, a fleet Skipper 72 px and a project Skipper 56 px.
-- A Skipper's header shows the number of its 1..9 key. The numbers follow the Skippers list, so a Skipper has the same number in both places. The clusters stay in tree order.
+- A Skipper's header shows the number of its 1..9 key. The numbers follow the Skippers list, so a Skipper has the same number in both places. With more than one Host, the numbers go on from one frame to the next, up to 9. The clusters stay in tree order.
 - A **cluster** is a tidy tree: a fleet, a project in no fleet, or **Other**. The Skipper's window is on top. Its projects and sessions hang under it, indented, on a rail from the bottom of the face. A fleet is also a frame. A project in a fleet that has its own Skipper hangs its sessions on that Skipper's rail inside the frame. Projects with no sessions are left out. **Other** is the last cluster: the sessions in no project.
 - A **card** is one session: a head with a light tint of the project color and the time in its state, then the state mark, the agent icon, the title and a line with its ledger task and uid, or the shell's program, or its state. A waiting card's head fills with the waiting color.
 - A **connector** links a parent to a child, from the bottom middle of the parent's face (or a card's foot). It has right angles and rounded corners. Admiral to a Skipper is a hand-off. A Skipper to a pane is a task. Admiral to a pane is its own task. A plain session has no connector. A connector is solid while work runs on the child's side. It is dotted while the parent waits on the child: Admiral on a sent hand-off, or a Skipper on a task whose child ended its turn. A done result that the parent has not reported keeps a dotted line in the done color until the parent reports it. When a result arrives, one dot runs once along the line from the child to the parent. Reduced motion skips the dot. A connector takes the child's state color: blue while it works, amber while it waits, grey when it is idle or done. A child with work under it that needs you draws amber, so the line to its Skipper and to Admiral shows it. Admiral's connectors go down the lane to the left of the target's cluster and come in through the cluster's edge. They cross no card and no cluster head. A connector is 2px wide while it works or waits, and 1.5px when it is idle or done. Where connectors share a run, waiting shows over working, and working over idle.
 - A **plan** is a caption above its cards in the cluster, with the number of its tasks that are done.
 - The **panel** under the canvas shows the lit card: the last 12 lines of its screen, read-only text from `skiffd` once a second, and its task, owner, state and result, or a Skipper's hand-offs. **Ctrl+Alt+Shift+L**, or the chevron in its head, folds the panel to a rail.
 - The top bar counts the sessions on the board and the sessions that wait.
+- With more than one Host connected, each Host is a frame with a 40px head: the Host icon, the name, and the counts of its sessions that wait and work. A Host that is not up shows "Connecting to HOST" or "Needs attention" in its head, and its frame is dim and takes no clicks. The frames are in two columns: this computer first, then the other Hosts in the order of the Hosts list. With one Host up, the board has no frame and no head.
 
 A Host whose Skiff has no ledger shows the cards and no connectors, with one line under the top bar that says so.
 
@@ -60,7 +61,7 @@ Skiff keeps the panel's fold on this computer, for each Host.
 
 ## Search
 
-Press **Ctrl+Shift+P** to search the cards on the board. The search matches the project, the agent, the title, the task and the state. The cards that do not match dim.
+Press **Ctrl+Shift+P** to search the cards on the board. The search matches the project, the agent, the title, the task and the state. With more than one Host, it also matches the Host name. The cards that do not match dim.
 
 - Up, Down, Enter and the action keys work in the search. Left and Right move the cursor in the search text.
 - The first **Esc** clears the search. The next **Esc** closes mission control.
