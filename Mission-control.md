@@ -37,15 +37,13 @@ The data sets the layout. Nothing on the board is dragged, and no setting change
 - A new session can change the height of a row. Nothing else moves.
 - The background is plain. It has no dot grid.
 
-## Running / All
+## Dimming
 
-The search cell in the top bar has two parts at its right: **Running** and **All**.
+The board has one view. Idle, working and waiting cards show as they are, and a waiting card keeps its amber head.
 
-- **Running** dims every card, cluster and connector that does not work or wait. Nothing moves. Running is the default.
-- **All** shows every card as it is.
-- Each part shows how many sessions it has. The count includes only the sessions that the search finds.
-- Click a part, or press **Ctrl+Shift+E**, to change it.
-- Skiff keeps the choice in `client.toml`, `[appearance] mission_filter`. Mission control opens with the last choice, also after a restart.
+- A card dims only when its session is done: its program and its shell exited. Its connector dims with it.
+- A cluster or a plan dims only when all its sessions are done.
+- The search also dims the cards that do not match. See [Search](#search).
 
 A waiting card out of view shows as an amber square at the edge of the view, toward it. Click the square to bring the card into view.
 
@@ -77,7 +75,6 @@ The board is read-only. Keys do not go to the sessions, and the panes keep their
 | Enter | Close mission control and go to the lit session. |
 | Home | Fit the graph. |
 | = / - | Zoom in or out. |
-| Ctrl+Shift+E | Running or All. |
 | Ctrl+Shift+P | Search the cards on the board. Press it again to go back to the board. |
 | Ctrl+Shift+Enter | Go to the lit session, maximized. Press it again to go back to mission control. |
 | Ctrl+Shift+J | Light the next waiting card and bring it into view. |
