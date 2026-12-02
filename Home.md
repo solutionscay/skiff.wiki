@@ -2,7 +2,7 @@ The Skiff guide: how to use the app, and how it works. It adds to the [README](h
 
 - [Settings](Settings): the pages of Settings, and where each one is described. Settings › Usage shows each agent's plan limits. Language, Time zone, Clock, Menu, Avatar finish and the themes are on Settings › Appearance. `[keys]` changes an action key.
 - [Glossary](Glossary): the terms this codebase uses for its screen areas, session-tree contents, and keyboard navigation.
-- [Mission control](Mission-control): the agent hierarchy of each connected Host as a graph. Admiral, the Skippers, and each project's session cards, with connectors from the ledger. Its keys and mouse use.
+- [Mission control](Mission-control): the agent hierarchy of each connected Host as a graph. Admiral, the Skippers, and each project's session cards, with connectors from the ledger. The Recorder: each session's work on a time axis, from the session log. Its keys and mouse use.
 - [Glossary › Tree contents](Glossary#tree-contents): projects and plain folders, fleets, worktrees, groups, sessions, closed projects and workspaces.
 - [Skiff agent › Task types](Skiff-agent#task-types): Settings › Task types.
 - [Schedules](Schedules): prompts that `skiffd` sends to a Skipper at set times, also while the app is closed. The Ledger's Schedules tab, Settings › Schedules and `skiff schedule`.

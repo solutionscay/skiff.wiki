@@ -24,6 +24,8 @@ Every 30 seconds, `skiffd` runs `skiff schedule tick` with the `skiff` beside it
 
 After a daemon restart, each saved session starts a shell in its folder with its previous ID. If the folder no longer exists, the shell starts in the home folder.
 
+Beside the workspace file, `skiffd` writes `session-log.db`: each session's start, exit and state changes. Mission control's Recorder reads it. See [Mission control › Session log](Mission-control#session-log).
+
 The workspace file does not save running processes, terminal screens, or scrollback. It saves the last agent of each pane, the mark of the Skiff agent's session, and the mark of each project or fleet Skipper. A restore marks those panes again, so their ledger writes and their watcher keep working. After a daemon restart, a pane offers to resume its last agent. You select the conversation. Only Admiral continues without a prompt, and only when **Continue on restore** is on. See [Skiff agent](Skiff-agent).
 
 ## Startup and updates

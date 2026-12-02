@@ -15,7 +15,7 @@ The page is one table, with one row for each Skipper. Task types have their own 
 
 | Row | Content |
 |---|---|
-| Admiral | The main Skipper's name, agent, model and file. The default name is Admiral. |
+| Admiral | The main Skipper's name, agent, model and file. The default name is Admiral. Admiral's pane, the menus, the palette and the Ledger show the name from this row. When Admiral's session has another name, such as an old "Skipper", Skiff renames the session to this name, once for each session. A rename that did not take goes again after 30 s. |
 | Continue on restore | Under Admiral. The continue line and its switch. |
 | all | Under **Project and fleet Skippers**. The name for every project and fleet Skipper, and the default agent and model for them. The default name is Skipper. A project session is `<project> Skipper`; a fleet session is `<fleet> Skipper`. The default agent is Same as Admiral: Admiral's agent, with the model in this row. |
 | Each fleet and project Skipper | The Skipper's own agent and model. A row with no agent of its own shows the all row's agent and model dim, and follows the all row and Admiral when they change. Select an agent to give the row its own. The row then shows it in normal text. A change to the all row or to Admiral does not change it. The new agent starts with its default model. **Same as all** in the picker removes the row's own agent. A model typed on a dim row gives the row the all row's agent with that model. If the row's agent is off or removed, the Skipper starts the all row's agent. |
@@ -43,6 +43,8 @@ The page shows the agents of the Host in the window, one row for each.
 | Program | Where the Host found the program. **Change…** or **Choose…** picks another. On this computer, it opens the file picker. On a remote Host, it opens the folder picker, then a menu of the programs in that folder. |
 | Flags | **Ask for approvals** or **Skip approvals**, for an agent that Skiff knows the flag of: claude, codex, gemini, grok and opencode. Any other flag stays in `projects.toml`, and the row shows it. |
 | Status | Installed or Not found, and what starts the agent. An agent in use has its − off. |
+
+Every installed agent is on by default, Antigravity (`agy`) too. `[agents] enabled` in `projects.toml` holds the list once you change a switch.
 
 The Flags menu uses these flags:
 
@@ -526,7 +528,7 @@ The agent gets the file when the type starts. The file adds to the agent's own p
 
 ## Disk use
 
-Settings › Disk use shows the Skiff agent's folder, then **Auto flush**, then the folder as a tree. The columns are Name, Size, Can flush and State. A folder opens and closes. A work folder shows its ledger title.
+Settings › Disk use shows the Skiff agent's folder, then **Auto flush**, then **Session log**, then the folder as a tree. The columns are Name, Size, Can flush and State. A folder opens and closes. A work folder shows its ledger title.
 
 One rule gives each file its state:
 
@@ -545,9 +547,11 @@ If the daemon or the ledger cannot be read, Disk use shows one line that says so
 
 **Auto flush** removes stale items whose last change is older than a number of days when Skiff starts. The default is 30 days. The value is `cache_days` under `[skiff_agent]` in `projects.toml`, and 0 turns it off. It uses the same rule.
 
+**Session log** shows the size of `session-log.db` and the days it keeps. On keeps 30 days. Off keeps all. See [Mission control › Session log](Mission-control#session-log).
+
 ## On a Host
 
-On a Host, Admiral runs on the server, in a folder on the server. Settings › Skippers, Settings › Task types and Settings › Disk use show that Host's settings and files, under a band with the Host's name. Disk use shows only the Host's image cache there, and has no Auto flush row. In the Move… dialog, **Choose…** opens the folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
+On a Host, Admiral runs on the server, in a folder on the server. Settings › Skippers, Settings › Task types and Settings › Disk use show that Host's settings and files, under a band with the Host's name. Disk use shows only the Host's image cache there, and has no Auto flush or Session log row. In the Move… dialog, **Choose…** opens the folder picker on the Host. The Folder row has no Show in file manager. **Edit** opens a copy of the Host's file on this computer, and each save goes back to the Host. See [Hosts › Skipper and agents on a Host](Hosts#skipper-and-agents-on-a-host).
 
 ## Runs apart from the login
 

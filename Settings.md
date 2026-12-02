@@ -10,7 +10,7 @@ The page list has two groups. The first group has the name of the focused Host, 
 | Host name | Task types | The agent, the model and the instruction file for each kind of task. | [Skiff agent › Task types](Skiff-agent#task-types) |
 | Host name | Schedules | The schedules: when each one runs, the Skipper that takes the run, and the prompt file. | [Schedules › Settings › Schedules](Schedules#settings--schedules) |
 | Host name | Sessions | Every session in `skiffd`. | [skiffd › Settings › Sessions](skiffd#settings--sessions) |
-| Host name | Disk use | The Skiff agent's folder, **Auto flush** and the folder as a tree. | [Skiff agent › Disk use](Skiff-agent#disk-use) |
+| Host name | Disk use | The Skiff agent's folder, **Auto flush**, **Session log** and the folder as a tree. | [Skiff agent › Disk use](Skiff-agent#disk-use) |
 | Host name | Files | The Files library as a gallery, and the **Size limit** of one cached file. | [Images](Images) |
 | App | Appearance | Language, Time zone, Clock, Menu, Avatar finish and App theme. | [Appearance](#appearance) |
 | App | Open with | The apps and tools that open files and diffs. | [Open with](Open-with) |
@@ -31,8 +31,11 @@ The Host reads usage with each agent's own command. It opens no credential file 
 | Claude Code | `claude -p /usage --output-format json --no-session-persistence` |
 | Codex | `codex app-server`, then `account/rateLimits/read` |
 | Grok | `grok agent stdio`, then `_x.ai/billing` |
+| Antigravity | `agy -p /usage --output-format json` |
 
-An agent with no reader shows "No usage read. NAME has no usage command." A read that fails shows its error line under the band. A changed output format is a failed read. Skiff does not guess a number.
+An agent with no reader shows "No usage read. NAME has no usage command." A read that fails shows its error line under the band. A changed output format is a failed read. Skiff does not guess a number. A window that has not started shows no reset time.
+
+The Host answers only after `skiffd` has listed the agents, so an agent with a reader never shows as one without. Until then, the page shows the failed read.
 
 The Host reads an agent at these times:
 
