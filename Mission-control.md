@@ -55,7 +55,7 @@ A waiting card out of view shows as an amber square at the edge of the view, tow
 ## Move the view
 
 - Drag empty space, or use the wheel, to pan. Shift+wheel pans sideways.
-- Ctrl+wheel (⌘+wheel on macOS) and a pinch zoom at the pointer. The buttons at the bottom right zoom and fit.
+- Ctrl+wheel (⌘+wheel on macOS) zooms at the pointer. The buttons at the bottom right zoom and fit.
 - Cards and clusters do not move. A drag never reorders them.
 - Click a cluster head to light its first card. Fleet and project clusters stay open.
 - **Ctrl+Shift+M** opens the board menu: **Fit** fits the graph.
@@ -174,7 +174,7 @@ The other keys in [Keys](#keys) work as on Crew. F1 lists the Recorder's keys un
 ### Recorder mouse
 
 - Drag the lanes sideways to move the window. A press that moves less than 4 px is a click.
-- Ctrl+wheel (⌘+wheel on macOS) or a pinch zooms the window at the pointer.
+- Ctrl+wheel (⌘+wheel on macOS) zooms the window at the pointer.
 - Shift+wheel, or a sideways scroll on a trackpad, moves the window. The wheel scrolls the lanes up and down.
 - Click a lane to light it and go to its session. Click a task bracket to light it and do what a click on its Ledger row does.
 
