@@ -115,7 +115,7 @@ The Recorder has one view, with no presets and no filters. It opens at the live 
 - The lanes are in the tree's order, in one block for each Host. With more than one Host, each block has a head with the Host's name.
 - **Admiral** has the first lane, with a 40px face. Then each fleet Skipper (28px face) and each project Skipper (20px face). A Skipper that restarted keeps its lane, with one bar for each of its sessions.
 - Each **agent session** has a lane under its project's head, oldest first. The lane shows the agent icon, the pane name and the first 8 characters of the session id. **Other** is the last group: the sessions in no project. A plain shell gets no lane.
-- When the sessions do not fit in the view, all session lanes go thin and show only the agent icon.
+- When the sessions do not fit in the view, all session lanes go thin: 14px, with the agent icon and the pane name at 11px. A thin lane does not show the session id.
 - A lane that waits now fills its name cell with the waiting color.
 - The lanes are the sessions that run in the window. The set changes only when you move the window, when a session starts (its lane comes at the end of its group), and once a minute while the window follows. The minute check waits while the pointer is over the lanes. Lanes never jump while you read them.
 - Nothing folds.
@@ -146,8 +146,9 @@ Amber shows only waits.
 
 The foot of the Recorder holds the window's range and length, with "follows now" while it follows, and the navigator.
 
-- The navigator's strip is at the window's scale: it shows about 8 windows, with hour or day marks, the session starts, now, and the window as a box. The time outside the box is shaded.
-- Drag the box to move the window back or forward. Drag an edge of the box to widen or narrow the window. The shortest window is 1 minute. At an end of the strip, the box pans the strip.
+- The navigator's strip spans 6 hours, 1 day, 7 days or the whole reach. It shows hour or day marks, the session starts, now, and the window as a box. The time outside the box is shaded. The box shows the window's length.
+- The strip takes the shortest span in which the window fills less than half the strip. It picks the span when the Recorder opens, when you let go of the box or an edge, after **=** or **-**, and when Ctrl+wheel stops. The span never changes during a drag.
+- Drag the box to move the window back or forward. Drag an edge of the box to widen or narrow the window. The shortest window is 1 minute. At an end of the strip, the box pans the strip, and the span stays. When you let go, the strip picks its span.
 - Click the strip outside the box to center the window there.
 - The window goes back as far as the session log keeps rows: 30 days by default. See [Session log](#session-log).
 - A window that ends at now follows now at a fixed scale.
