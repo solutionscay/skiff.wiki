@@ -1,10 +1,10 @@
-A worktree is a Git checkout of one branch in its own folder, `<project>-worktrees/<branch>` next to the project. A `/` in the branch name becomes `-`. Skiff shows a row for each worktree when a project has more than a bare worktree. See the [Glossary](Glossary).
+A worktree is a Git checkout of one branch in its own folder, `<project>-worktrees/<branch>` next to the project. A `/` in the branch name becomes `-`. A project with only its main worktree, on the default branch, shows no worktree row. See the [Glossary](Glossary).
 
-A plain folder project has no Git, so it has no worktrees. New worktree… does not show, and Ctrl+Shift+N does nothing.
+A plain folder project has no Git, so it has no worktrees.
 
 ## New worktree
 
-1. In the project menu or the **File** menu, select **New worktree…** (Ctrl+Shift+N). The palette also has it.
+1. In the project menu or the **File** menu, select **New worktree…** (Ctrl+Shift+N, or ⌘+Shift+N on macOS). The palette also has it.
 2. Type a new branch name, or pick a branch under **Branches without a worktree**. A branch that is only on a remote shows by its short name.
 3. For a new branch, select its start in **From**. The list shows the local and remote branches, newest first. It starts on the branch of the project folder, or on HEAD when HEAD is detached.
 4. Select **Create**.

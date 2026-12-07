@@ -22,7 +22,7 @@ Ctrl+Shift+Up and Ctrl+Shift+Down go to the previous or next page. Ctrl+Shift+Ri
 
 Settings › Usage shows the plan limits of each agent that the Host has. Open it with Ctrl+Shift+. (⌘+Shift+. on macOS), View › Usage or the palette. Press the key again on the page to close Settings.
 
-Each installed agent has a band with its name and program. The band also shows the plan and the time of the last read. Under the band, each row is one limit window, with the columns **Limit**, **Used** and **Resets**. Every number is percent used. A tick on the bar shows how much of the window has gone. An agent with credits also has a **Credits** row: the balance, or **Unlimited**.
+Each installed agent has a band with its name, program, plan and the time of the last read. Each row under it is one limit window, with **Limit**, **Used** and **Resets**. Every number is percent used. A tick on the bar shows how much of the window has gone. An agent with credits also has a **Credits** row.
 
 The Host reads usage with each agent's own command. It opens no credential file and calls no vendor endpoint.
 
@@ -31,22 +31,18 @@ The Host reads usage with each agent's own command. It opens no credential file 
 | Claude Code | `claude -p /usage --output-format json --no-session-persistence` |
 | Codex | `codex app-server`, then `account/rateLimits/read` |
 | Grok | `grok agent stdio`, then `_x.ai/billing` |
-| Antigravity | `agy -p /usage --output-format json` |
+| Antigravity | `agy -p /usage --output-format json --print-timeout 20s` |
 
-An agent with no reader shows "No usage read. NAME has no usage command." A read that fails shows its error line under the band. A changed output format is a failed read. Skiff does not guess a number. A window that has not started shows no reset time.
-
-The Host answers only after `skiffd` has listed the agents, so an agent with a reader never shows as one without. Until then, the page shows the failed read.
+An agent with no usage command shows "No usage read. NAME has no usage command." A failed read shows its error under the band.
 
 The Host reads an agent at these times:
 
-- The page opens: each agent whose last read is older than 60 seconds.
-- **Read now**: every agent.
-- A pane of the agent ends a turn: at most once in 60 seconds.
-- An agent with a running pane: 15 minutes after its last read. After a failed read, the wait doubles, up to 30 minutes.
+- When the page opens, if the last read is older than 60 seconds.
+- When you select **Read now**.
+- When a pane of the agent ends a turn, at most once in 60 seconds.
+- Every 15 minutes while the agent has a running pane. After a failed read, the wait doubles, up to 30 minutes.
 
-An agent with no running pane is read only when the page opens and on **Read now**.
-
-A window is near its limit at 90% used for a window of 5 hours or less, and at 80% for a longer window. While a window is near or at its limit, the top bar shows a usage cell after Waiting and Unread. The cell shows the agent and the highest percent. At 100%, it also shows the reset time. "+N" counts the other agents near a limit. Click the cell to open Settings › Usage. The cell sets no session state and rings nothing.
+A window is near its limit at 90% used (5 hours or less) or 80% (longer). The top bar then shows a usage cell with the agent and the highest percent. At 100%, the cell also shows the reset time. "+N" counts the other agents near a limit. Click the cell to open Settings › Usage.
 
 ## Keys
 
@@ -74,42 +70,17 @@ The page has these rows, top to bottom:
 
 ### Language
 
-Select **Language** in Settings › Appearance. The list has **Auto**, **English**, **Español** and **简体中文**. Auto shows the system language in its name, and uses it.
+The list has **Auto**, **English**, **Español** and **简体中文**. Auto uses the system language. A change applies when the window opens again. Until then, the row shows "On restart".
 
-The window reads the language when it opens. Until the window opens again, the row shows "On restart".
-
-Skiff saves the choice as `language` under `[appearance]` in `client.toml`. Auto removes the key. You can write a code by hand. Skiff uses the language part of it: `es-MX` selects Español. A language with no catalog shows English. Traditional Chinese (`zh-TW`, `zh-HK`, `zh-MO`, `zh-Hant`) shows English.
-
-Dates, times and numbers follow the system locale when it has the same language. Otherwise they follow the language.
-
-The words come from the word catalog. See [Design › Word catalog](Design#word-catalog).
+Skiff saves the choice as `language` under `[appearance]` in `client.toml`. You can write a code by hand: `es-MX` selects Español. A language with no catalog shows English. Traditional Chinese also shows English.
 
 ### App theme
 
 Click a theme to use it for the app. A project and a session can use a different theme. See [Design › Theme scope](Design#theme-scope).
 
-**Apply app theme to workspace** clears the project themes and the session themes of the Host in the window, so the app theme applies everywhere. The head of the section then shows how many overrides it cleared.
+**Apply app theme to workspace** clears the project and session themes of the focused Host.
 
-Skiff has 50 built-in themes. Sixteen of them are quiet themes, with neutral text, muted terminal colors and an accent of their own:
-
-- Apricot
-- Chart Room
-- Clear Sky
-- Engine Room
-- Fog Bank
-- Kelp
-- Midnight Pool
-- Morning Watch
-- Peppermint
-- Plumb Line
-- Red Ensign
-- Sailcloth
-- Sea Pink
-- Shallows
-- Sou'wester
-- Wisteria
-
-Above the themes are the search, the **Light** and **Dark** filter, the color filter, **Import themes…**, **Open theme folder** and the count. A second click on **Light** or **Dark** clears that filter. The color filter shows only the color families that have themes. The filters and the search work together. `skiff theme ls` lists the same themes. See [CLI › Theme commands](CLI#theme-commands).
+Skiff has 50 built-in themes. Above the themes, you can search, filter by **Light**, **Dark** or color, select **Import themes…** and select **Open theme folder**. `skiff theme ls` lists the same themes. See [CLI › Theme commands](CLI#theme-commands).
 
 ### The `[ui]` table of a theme file
 

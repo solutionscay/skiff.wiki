@@ -2,15 +2,14 @@ Skiff opens files in the apps you choose and shows diff command output in a read
 
 ## How it works
 
-- Each row's **Opens with** cell is a command field with a list. The field shows the command that runs. An empty field shows the default in grey.
-- Type a command in the field, or open the list with **▾**, **Alt+Down** (**Option+Down** on macOS) or **F4**. The list holds the default, the terminal tools and the apps found on this computer, then **Choose app…**, which opens the file picker. On Linux, Skiff reads the `.desktop` files. On macOS, it reads each `.app`. The list holds the apps that say they open that kind of file.
-- A pick from the list saves at once. A typed command saves when you press **Enter**, or when you leave the field after you change it. **Esc** puts back the saved command. An empty field saves the default.
-- A command that Skiff cannot save shows its error in the cell, and nothing is saved. See [Commands](#commands).
-- **Opens in** follows the pick: a terminal tool opens in the peek, and an app opens its own window. A typed command keeps the row's **Opens in**. `skiff open-with set KEY --peek` or `--app` changes it.
-- Each row has one setting. A command that you set in `client.toml` or with `skiff open-with` shows as it is. If `client.toml` has the key both under `[open]` and under `[open.commands]`, Skiff uses the program under `[open.commands]`. The next save writes one of the two and removes the other.
-- In the file rows, `{path}` becomes the file. If the command has no `{path}`, Skiff adds the file at the end.
-- In the Diffs row, `{target}` decides what the command gets. See [What a diff command gets](#what-a-diff-command-gets).
-- Skiff saves the rows under `[open]` in `client.toml`, beside `projects.toml`. Until Skiff saves a first client setting, it reads `[open]` from `projects.toml`. The default folder is `~/.config/skiff` on Linux and `~/Library/Application Support/skiff` on macOS. On Linux, `XDG_CONFIG_HOME` changes the config folder. `SKIFF_CONFIG` sets the path of `projects.toml`, and `client.toml` follows it:
+- Type a command in the **Opens with** field, or open its list with **▾**, **Alt+Down** (**Option+Down** on macOS) or **F4**.
+- The list has the default, the terminal tools and apps found on this computer, and **Choose app…**.
+- A pick from the list saves at once. A typed command saves on **Enter**, or when you leave the field. **Esc** puts back the saved command. An empty field saves the default.
+- **Opens in** follows the pick: a terminal tool opens in the peek, and an app opens its own window. A typed command keeps the row's **Opens in**.
+- In the file rows, `{path}` becomes the file. Without `{path}`, Skiff adds the file at the end.
+- In the Diffs row, see [What a diff command gets](#what-a-diff-command-gets).
+
+Skiff saves the rows in `client.toml`, beside `projects.toml`. The default folder is `~/.config/skiff` on Linux and `~/Library/Application Support/skiff` on macOS.
 
 ```toml
 [open]
@@ -31,28 +30,28 @@ On macOS, use `open -a "App Name" {path}` for apps. It finds the app by name, so
 4. Other text files use **Text files**. A file is text if its first 8 KB contain no NUL byte. Git uses the same test.
 5. Other files, and files whose row is empty, open in the system's default app.
 
-Select a file in **Files** to preview it. The **Opens in** column of each row tells what a selection does:
+Select a file in **Files** to preview it. The **Opens in** column tells what a selection does:
 
 - **Peek**: the command runs in the peek at once. Use it for a terminal tool.
-- **External app**: Skiff waits. Press **Enter** or the **Open in** button. Use it for an app with its own window.
+- **External app**: Skiff waits. Press **Enter** or the **Open in** button.
 
-Double-click a file, or press **Shift+Enter** on a change in **Changes**, to open it. A diff command always starts in the peek.
+Double-click a file, or press **Shift+Enter** on a change in **Changes**, to open it.
 
-`skiff open-with ls` shows the same rows, and `skiff open-with set KEY --peek` or `--app` sets the column. `skiff open-with set KEY COMMAND` saves a command line and removes the row's program. `skiff open-with clear KEY` removes both: the default applies. See [CLI](CLI#open-with-commands).
+From a shell, `skiff open-with ls`, `set` and `clear` read and change the same rows. See [CLI › Open with commands](CLI#open-with-commands).
 
 ## Commands
 
-A command that you type is a program and its arguments, on one line. Spaces part the words, and single or double quotes group them. Skiff runs the program with no shell and saves it under `[open.commands.<key>]`.
+A typed command is a program and its arguments, on one line. Single or double quotes group words. Skiff runs the program with no shell.
 
-The cell shows the error and saves nothing when:
+The field shows an error and saves nothing when:
 
 - a quote is not closed;
-- a word is a shell sign (`|`, `||`, `&`, `&&`, `;`, `<`, `>`, `>>`, `2>`);
+- a word is a shell sign, such as `|`, `&&`, `;` or `>`;
 - the program is not found. Install it, or type its full path.
 
-A Diffs command of the form `git diff OPTIONS {target} | PROGRAM ARGS` is the exception: Skiff saves it as the program, with the Git options. The field shows it as that line.
+The Diffs row also accepts `git diff OPTIONS {target} | PROGRAM ARGS`.
 
-A command line that needs the shell is set in `client.toml` or with `skiff open-with set`. The field shows it as it is. An edit of it that still needs the shell saves as a shell line.
+For a command that needs the shell, use `client.toml` or `skiff open-with set`. A program with arguments looks like this in `client.toml`:
 
 ```toml
 [open.commands.diff]
@@ -62,26 +61,18 @@ args = ["--side-by-side"]
 
 ## What a diff command gets
 
-- **With `{target}`**: Skiff puts the Git target, what to compare, at `{target}`, and runs the command in the shell.
-- **Without `{target}`**: the command gets the patch on its standard input. Skiff runs `git diff` and writes the patch to the program. A command line that needs the shell runs as `sh -c`.
-- A command line that runs `git` without `{target}` gets the target at the end.
+- **With `{target}`**: Skiff puts what Git compares at `{target}`, and runs the command in the shell.
+- **Without `{target}`**: the command reads the patch on its standard input.
+- A command that runs `git` without `{target}` gets the target at the end.
 - **Choose app…** in the Diffs row saves the app with `{target}`.
-
-An older `client.toml` with `input = "target"` and no `{target}` reads as the command with `{target}` at the end. The next save writes it so.
 
 ## Diffs
 
-Select a file in **Changes** to see its diff in the peek, over the terminals. Select the **Changes** row to see all changes. Press **Enter** to give the keys to the diff. Quit the diff command, or press any key after it ends, to close the peek. A terminal tool must print the diff to standard output. The row's list also holds Meld and KDiff3 when they are on `PATH`. They open their own window, and **Opens in** shows External app.
+Select a file in **Changes** to see its diff in the peek, over the terminals. Press **Enter** to give the keys to the diff. For all changes, select the **Changes** row and press **Enter**. To close the peek, quit the diff command, or press any key after it ends.
 
-A renderer is a diff command without `{target}`: it reads the patch on standard input. The row's list holds delta when it is on `PATH`. Skiff runs a renderer through the `skiff` CLI in the peek: Git writes the patch, and the renderer reads it and keeps the peek's terminal. Its pager reads the keys and the size of the peek. A saved `git diff OPTIONS {target} | PROGRAM ARGS` or `git -c core.pager=PROGRAM diff OPTIONS {target}` runs in the same way. A command with `{target}` runs in the shell.
+A terminal tool must print the diff to standard output. The row's list also has delta, Meld and KDiff3 when they are on `PATH`. Meld and KDiff3 open their own window.
 
-On a branch, a tracked file compares against the branch's fork point. The fork point is the commit where the branch left the default branch: `origin/HEAD`, else `main` or `master`. The diff includes the branch's commits and its staged and unstaged changes. **Changes** lists the same files.
-
-On the default branch, with a detached HEAD, or with no commit in common, tracked files compare against HEAD, including staged and unstaged changes.
-
-A plain folder project has no Changes, so it has no diffs.
-
-An untracked file compares against an empty file. The whole-worktree diff leaves untracked files out.
+On a branch, a tracked file compares against the commit where the branch left the default branch. The diff includes commits, staged changes and unstaged changes. On the default branch, with a detached HEAD, or with no commit in common, tracked files compare against HEAD. An untracked file compares against an empty file. The whole-worktree diff leaves untracked files out. A plain folder project has no diffs.
 
 **Linux**
 
@@ -103,7 +94,7 @@ Skiff started from Finder does not see Homebrew's folder, so give Homebrew tools
 
 ## Text files
 
-Terminal editors open in the peek, over the terminals. The peek closes when you quit the editor. **Ctrl+Shift+W** also closes the peek, with any terminal tool, and the keycap at the right of the peek's header names it. Esc stays with the editor.
+Terminal editors open in the peek, over the terminals. The peek closes when you quit the editor. **Ctrl+Shift+W** (**⌘+Shift+W** on macOS) also closes the peek. Esc stays with the editor.
 
 **Linux**
 
@@ -172,16 +163,14 @@ Leave the row empty to use the system's default browser.
 
 ## When a command fails
 
-If the app does not start, Skiff shows the error when you open the file. The usual cause is a misspelled command. For Diffs, the peek closes and Skiff shows the error.
+If an app does not start, Skiff shows the error. The usual cause is a misspelled command.
 
-If the shell cannot find the program (exit 127), the peek closes and Skiff shows "<program> not found", with **Find a tool**, which opens this page. Skiff takes the name from the shell's message, so in a pipeline it names the program that is missing.
+If the shell cannot find the program, Skiff shows "<program> not found" with **Find a tool**, which opens this page.
 
-A renderer that ends with an error keeps the peek open with its own error and the step that failed: Git could not make the diff, the folder is gone, the program was stopped by a signal, or the program cannot start. Otherwise the line gives the renderer's exit code. Press any key to close the peek.
+A diff renderer that fails keeps the peek open with its error. Press any key to close the peek.
 
-Nothing runs in place of a command that fails. If `client.toml` cannot be read, Skiff shows the error and does not open the file or the diff with the default.
-
-If the row is empty and the system has no app for the file, Skiff shows "No app opens FILE." with **Find a tool**.
+Skiff runs nothing in place of a command that fails. If the row is empty and the system has no app for the file, Skiff shows "No app opens FILE." with **Find a tool**.
 
 ## A slow terminal tool
 
-Skiff starts each command in a hidden terminal. A command that stays quiet for 3 seconds is treated as an app with its own window, but Skiff keeps its hidden terminal. If the command then takes the terminal, it shows in the peek. This occurs only if its row is still selected and nothing else opened since. In other cases the command ends. A kept command that exits ends with no message.
+Skiff treats a command that stays quiet for 3 seconds as an app with its own window. If the command then takes the terminal, it shows in the peek. Keep its row selected until then.
