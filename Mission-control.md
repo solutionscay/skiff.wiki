@@ -18,7 +18,7 @@ To change the view, select **Crew** or **Recorder** at the right of the search, 
   - the state, with the time at work, the cause of a wait (bell, approval, action or blocked) or the time it ended;
   - the current task, or "no task";
   - the number of open tasks (for Admiral, also open hand-offs) and of panes that wait.
-- A number in a Skipper's header is its 1..9 key. It is the same number as in the Skippers list.
+- A number in a Skipper's header is its 1..9 key. It can differ from the number in the Skippers list, which counts [pinned Skippers](Skiff-agent#pinned-skippers) first.
 - A **cluster** is a fleet, a project in no fleet, or **Other** (the sessions in no project). The Skipper is on top, with its sessions under it. Projects with no sessions do not show.
 - A **card** is one session. It shows the time in its state, the state mark, the agent, the title and the task. A waiting card has an amber head.
 - A **connector** links Admiral or a Skipper to the work that it gave out.

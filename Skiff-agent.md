@@ -151,9 +151,21 @@ A row shows the face, agent, name and fleet of the Skipper. The second line show
 | Done | The Skipper ended its turn, and you did not read it. |
 | Idle | The Skipper is idle. |
 | Agent exited | The agent exited. A shell is left. |
-| Not running | Admiral does not run. |
+| Not running | Admiral or a pinned Skipper does not run. |
+| Offline | The Host of a pinned Skipper is not connected. |
+| Connecting | Skiff connects to the Host of a pinned Skipper. |
 
 Click a row, or press Enter, to open its pane. Ctrl+Shift+1 to 9 opens fleet or project Skipper 1 to 9. Hold Ctrl+Shift to see the numbers.
+
+### Pinned Skippers
+
+Right-click a Skipper in the list and click **Pin**. It moves to the **Pinned** section at the top. **Unpin** puts it back in its old place. The tree has no pins.
+
+- The section stays at the top while the Host lists scroll. With many pins, its own rows scroll.
+- It can hold Skippers of more than one [Host](Hosts). Each row then shows its Host. A click on a Skipper of another Host shows that Host and opens the pane.
+- A click on a Skipper that does not run starts it. A click on one whose Host is disconnected connects the Host.
+- Ctrl+Shift+1 to 9 counts the pinned Skippers first, then the list of the shown Host. Admiral has no number.
+- Pins stay on this computer, in the order you add them. They follow **Rename fleet…**. Remove a Host in Settings and its pins go too.
 
 ## The ledger
 
