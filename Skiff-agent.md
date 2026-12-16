@@ -165,7 +165,8 @@ Right-click a Skipper in the list and click **Pin**. It moves to the **Pinned** 
 - It can hold Skippers of more than one [Host](Hosts). Each row then shows its Host. A click on a Skipper of another Host shows that Host and opens the pane.
 - A click on a Skipper that does not run starts it. A click on one whose Host is disconnected connects the Host.
 - Ctrl+Shift+1 to 9 counts the pinned Skippers first, then the list of the shown Host. Admiral has no number.
-- Pins stay on this computer, in the order you add them. They follow **Rename fleet…**. Remove a Host in Settings and its pins go too.
+- Drag a row to move it in the section. Every row moves, Admiral too. The lists of the Hosts keep their own order.
+- Pins stay on this computer. A new pin goes last. They follow **Rename fleet…**. Remove a Host in Settings and its pins go too.
 
 ## The ledger
 
