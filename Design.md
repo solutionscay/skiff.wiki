@@ -50,7 +50,7 @@ Test every change with three questions:
   - Only light layers move, with opacity and transform only: the Mission control content fades in on open, Ledger rows move, come and go, one row flashes, the Mission control result dot runs, and Recorder lanes move when a lane enters or leaves.
   - Timings come from `--motion-fade` (100ms), `--motion-move` (120ms) and `--motion-ease`. A move takes at most 120ms. The result dot takes 5 moves.
   - The Recorder's following window is no animation: each frame sets its marks from the time (once a second with reduced motion). A window change by the person shows at once.
-  - Mission control's root is opaque. The panes under it do not paint or fit. A pane gets its WebGL renderer before it shows.
+  - Mission control's root is opaque. The panes under it do not paint or fit. A pane shows first and gets its WebGL renderer later.
   - Status loops use `steps()`: the working skiff rocks, the model icon of an idle tree Skipper row with a watcher turns once in 8 s, and a Skipper's face blinks and turns its head. A done face does not move. Bells and flags stay still.
   - Reduced motion stops every loop and every one-off motion.
 - **Icons.** The Rune Icons outline set, stroke `currentColor`, 14px in menus. Add only the icons that the code uses.
