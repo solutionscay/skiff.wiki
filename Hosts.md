@@ -129,7 +129,7 @@ To add a project, select **Add project** while the Host is the focused Host. A f
 
 Select a folder, then **Add project**. A folder that is not in a Git repository becomes a plain folder project. It has no worktrees and no **Changes**. A Host with an older Skiff shows **Initialize repository…** for such a folder. For a folder that is a project already, the button is **Show it**.
 
-On a Host, the project menu has no Show in file manager, no project icon or background, and no workspace items. Skipper **Avatar…** is off. A file from a Host opens as a read-only copy on this computer, as Settings › [Open with](Open-with) says. The Files tree on a Host does not follow links.
+On a Host, the project menu has no Show in file manager, no project icon or background, and no workspace items. Skipper **Avatar…** works on a Host too. This computer keeps the choice, and Skiff writes nothing on the Host. A file from a Host opens as a read-only copy on this computer, as Settings › [Open with](Open-with) says. The Files tree on a Host does not follow links.
 
 ## New sessions on a Host
 

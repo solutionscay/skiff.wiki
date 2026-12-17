@@ -24,7 +24,7 @@ The page is one table, with one row for each Skipper.
 
 | Column | Content |
 |---|---|
-| Skipper | The face and the name. Click the face of a fleet or project Skipper to change it. Admiral wears the head of the Skiff mascot. You cannot change the faces of a remote Host here. See [Glossary › Skipper face](Glossary#screen-areas). |
+| Skipper | The face and the name. Click the face of a fleet or project Skipper to change it. This works for a remote Host too. This computer keeps that choice. Admiral wears the head of the Skiff mascot. See [Glossary › Skipper face](Glossary#screen-areas). |
 | Agent | The agent. |
 | Model | One word. Empty: the agent's default. A custom agent takes its model in its command. |
 | Instructions | The state of the Skipper's file, **Edit** and **Reset…**. See [Instructions](#instructions). |
