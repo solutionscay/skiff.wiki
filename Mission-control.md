@@ -1,4 +1,4 @@
-Mission control shows the agents of each connected Host over the whole window. Use it to see who works, who waits and who gave a task to whom, and to go to a session.
+Mission control fills the window between the top bar and the status bar, so the `skiffd` status stays in view. It shows the agents of each connected Host. Use it to see who works, who waits and who gave a task to whom, and to go to a session.
 
 It has two views. **Crew** is a graph. The **Recorder** puts the sessions on a time axis. See [Recorder](#recorder).
 

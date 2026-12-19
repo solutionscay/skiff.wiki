@@ -42,7 +42,7 @@ Names match the code (`apps/desktop/src`), so a term here should always be grep-
 - **Empty slot** (`slot:`, `layoutSlots.ts`) — a place in a group layout that has no session yet. Its picker starts a session there.
 - **Focus mode** (`S.focusMode`, `modes.ts`, Ctrl+Shift+E) — the side panel, top bar and status bar hide, and the panes of the current view fill the window. The Ledger panel stays. A move to another view ends it.
 - **Maximize** (`S.maximized`, `modes.ts`, Ctrl+Shift+Enter) — only the focused pane shows, with the same parts and the Ledger panel hidden. Pressed after focus mode, it goes back to focus mode. With one pane, maximize and focus mode are the same, except on Admiral's pane.
-- **Mission control** (`#mission-control`, `workspace/missionControl.ts`) — the agent hierarchy of each Host as a graph over the whole window. It has two views, **Crew** (the graph) and the **Recorder**. See [Mission control](Mission-control).
+- **Mission control** (`#mission-control`, `workspace/missionControl.ts`) — the agent hierarchy of each Host as a graph, between the top bar and the status bar. It has two views, **Crew** (the graph) and the **Recorder**. See [Mission control](Mission-control).
 - **Recorder** (`workspace/missionControl/recorder.ts`) — Mission control's second view: one lane for each session on a time axis. See [Mission control › Recorder](Mission-control#recorder).
 
 ## Hosts
