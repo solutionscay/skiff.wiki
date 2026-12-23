@@ -9,11 +9,11 @@ Its row is always at the top of the tree. No Skipper starts by itself. The first
 
 `skiff skipper` attaches to Admiral's session. It starts the session and `skiffd` if they do not run. Press `Ctrl+\` to detach. The agent keeps running. While you are attached, the session takes the size of your terminal. See [CLI](CLI#skiff-agent-commands).
 
-If the session is a bare shell, an open starts the agent in it again. After a restore, with **Continue on restore** on, the agent continues its last conversation:
+If the session is a bare shell, an open starts the agent in it again. This also occurs after the agent crashed at start, and after you looked at the pane. A pane where you typed text and did not press Enter stays as it is. After a restore, with **Continue on restore** on, the agent continues its last conversation:
 
 | Agent | Line |
 |---|---|
-| Claude Code, opencode, Grok, gemini | `<command> --continue` |
+| Claude Code, opencode, Grok, gemini, pi | `<command> --continue` |
 | Codex | `codex resume --last`, then the flags of the command |
 | Hermes | `<command> --resume latest --in .` |
 | Kimi, or a custom agent | No continue line. A new conversation starts. |
@@ -116,7 +116,7 @@ Or run `skiff skipper --move-to PATH`. `PATH` is the new path of the folder. Add
 - The move ends the Skipper sessions. Admiral then starts a new conversation.
 - The folder moves whole. Nothing stays at the old path.
 
-Skiff refuses these folders: the root, the home folder, the config folder and folders in it, a project and folders in or above it, a folder in a Git repository, an agent's own home (such as `~/.claude` or `~/.codex`) and a Hermes profile. A move also refuses a folder in or above the current agent folder.
+Skiff refuses these folders: the root, the home folder, the config folder and folders in it, a project and folders in or above it, a folder in a Git repository, an agent's own home (such as `~/.claude`, `~/.codex` or `~/.pi`) and a Hermes profile. A move also refuses a folder in or above the current agent folder.
 
 Skiff writes only the parts that are missing. It keeps your edits.
 
@@ -401,7 +401,7 @@ For a follow-up, add `--parent` with the earlier hand-off. A project Skipper can
 
 `handoff` writes `brief.md` in the hand-off's folder, unless you add `--no-brief`. It shows the related rows and the open work of the scope. `skiff ledger brief UID` prints it.
 
-After a restore, a project or fleet Skipper is a plain shell. When Skiff next finds or starts it, its open hand-offs become `pending` again. Admiral gets a notice with the command that sends them.
+After a restore, or after its agent exits, a project or fleet Skipper is a plain shell. When Skiff next finds or starts it, the agent starts in that shell again, and its open hand-offs become `pending` again. Admiral gets a notice with the command that sends them.
 
 ## Fleet Skippers
 
@@ -504,6 +504,7 @@ The agent gets the file when the type starts. The file adds to the agent's own p
 | grok | `--rules <text>`. 64 KiB maximum. |
 | opencode | The `instructions` list in `OPENCODE_CONFIG_CONTENT` |
 | kimi | `--agent-file <wrapper>` |
+| pi | `--append-system-prompt <file>` |
 | gemini, hermes, custom agents | Not possible. `skiff new --type` starts nothing. Empty the file or change the agent. |
 
 ## Disk use
